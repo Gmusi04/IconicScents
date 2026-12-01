@@ -1,22 +1,22 @@
 /* Iconic Scents
-   Paleta: verde #1b4d2e, dorado #b8923a, crema #fbf7ec */
+   Paleta: negro, blanco, grises y toques de dorado #b8923a */
 
 :root {
-  --verde: #1b4d2e;
-  --verde-hondo: #123620;
-  --verde-suave: #e4ece2;
+  --negro: #111111;
+  --negro-hondo: #000000;
+  --gris-suave: #efefef;
   --dorado: #b8923a;
-  --dorado-texto: #7b5d1d; /* dorado legible sobre crema */
-  --dorado-claro: #efe2c0;
-  --crema: #fbf7ec;
-  --papel: #f3ecda;
-  --papel-hondo: #e9dfc5;
-  --blanco: #fffdf7;
-  --tinta: #1d2620;
-  --gris: #5b5f57;
-  --linea: #e0d5b9;
+  --dorado-texto: #8a6a22; /* dorado legible sobre blanco */
+  --dorado-claro: #f3ead6;
+  --fondo: #ffffff;
+  --papel: #f5f5f5;
+  --papel-hondo: #ececec;
+  --blanco: #ffffff;
+  --tinta: #111111;
+  --gris: #5e5e5e;
+  --linea: #e3e3e3;
   --peligro: #9b2c1f;
-  --logo: #1e1e1e; /* el logo siempre va en negro */
+  --logo: #111111; /* el logo siempre va en negro */
 
   --serif: 'Fraunces Variable', 'Fraunces', 'Iowan Old Style', Georgia, serif;
   --sans: 'Instrument Sans Variable', 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
@@ -44,7 +44,7 @@ html.sin-scroll {
 
 body {
   margin: 0;
-  background: var(--crema);
+  background: var(--fondo);
   color: var(--tinta);
   font: 400 1rem/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -94,7 +94,7 @@ p {
   margin: 0;
 }
 :focus-visible {
-  outline: 2px solid var(--verde);
+  outline: 2px solid var(--negro);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -111,8 +111,8 @@ p {
   left: 12px;
   top: -60px;
   z-index: 100;
-  background: var(--verde);
-  color: var(--crema);
+  background: var(--negro);
+  color: var(--fondo);
   padding: 10px 16px;
   border-radius: 8px;
 }
@@ -148,16 +148,16 @@ p {
   transform: scale(0.97);
 }
 .btn-verde {
-  background: var(--verde);
-  color: var(--crema);
+  background: var(--negro);
+  color: var(--fondo);
 }
 .btn-linea {
-  border-color: var(--verde);
-  color: var(--verde);
+  border-color: var(--negro);
+  color: var(--negro);
 }
 .btn-whatsapp {
-  background: var(--verde);
-  color: var(--crema);
+  background: var(--negro);
+  color: var(--fondo);
 }
 .btn-whatsapp svg {
   width: 18px;
@@ -174,11 +174,11 @@ p {
 }
 .btn.listo {
   background: var(--dorado);
-  color: var(--verde-hondo);
+  color: var(--negro-hondo);
 }
 .btn-texto {
   font-weight: 600;
-  color: var(--verde);
+  color: var(--negro);
   text-decoration: underline;
   text-decoration-color: var(--dorado);
   text-underline-offset: 4px;
@@ -203,14 +203,14 @@ p {
 @media (hover: hover) {
   .btn-verde:hover,
   .btn-whatsapp:hover {
-    background: var(--verde-hondo);
+    background: var(--negro-hondo);
   }
   .btn-linea:hover {
-    background: var(--verde);
-    color: var(--crema);
+    background: var(--negro);
+    color: var(--fondo);
   }
   .btn-texto:hover {
-    text-decoration-color: var(--verde);
+    text-decoration-color: var(--negro);
   }
   .btn-icono:hover {
     background: var(--papel);
@@ -219,8 +219,8 @@ p {
 
 /* ---------- Barra de mensajes ---------- */
 .barra-mensajes {
-  background: var(--verde);
-  color: var(--crema);
+  background: var(--negro);
+  color: var(--fondo);
   text-align: center;
   font-size: 0.8rem;
   letter-spacing: 0.04em;
@@ -296,7 +296,7 @@ p {
   width: 22px;
   height: 22px;
   fill: none;
-  stroke: var(--verde);
+  stroke: var(--negro);
   stroke-width: 1.6;
   stroke-linejoin: round;
 }
@@ -309,7 +309,7 @@ p {
   padding: 0 5px;
   border-radius: 10px;
   background: var(--dorado);
-  color: var(--verde-hondo);
+  color: var(--negro-hondo);
   font-size: 0.72rem;
   font-weight: 700;
   display: grid;
@@ -360,7 +360,7 @@ p {
 /* Al hacer scroll en escritorio, la cabecera lleva fondo */
 @media (min-width: 960px) {
   .cabecera {
-    background: color-mix(in srgb, var(--crema) 92%, transparent);
+    background: color-mix(in srgb, var(--fondo) 92%, transparent);
     backdrop-filter: blur(8px);
     max-width: none;
     padding-inline: max(var(--margen), calc((100vw - var(--ancho)) / 2));
@@ -408,7 +408,7 @@ main > section {
   font-weight: 350;
   letter-spacing: -0.03em;
   margin: 16px 0 24px;
-  color: var(--verde);
+  color: var(--negro);
   text-wrap: balance;
 }
 .portada h1 em {
@@ -420,7 +420,7 @@ main > section {
 .portada-intro {
   max-width: 34em;
   font-size: 1.06rem;
-  color: #3b423c;
+  color: #3a3a3a;
 }
 .portada-acciones {
   display: flex;
@@ -433,7 +433,7 @@ main > section {
 .ficha {
   position: relative;
   background: var(--blanco);
-  border: 1px solid var(--verde);
+  border: 1px solid var(--negro);
   padding: 26px 24px 22px;
   box-shadow: 8px 8px 0 var(--papel-hondo);
 }
@@ -449,7 +449,7 @@ main > section {
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.5rem;
-  color: var(--verde);
+  color: var(--negro);
   margin-bottom: 14px;
 }
 .ficha-datos {
@@ -519,7 +519,7 @@ main > section {
 }
 @media (hover: hover) {
   .lista-sellados button:hover span:first-child {
-    color: var(--verde);
+    color: var(--negro);
     text-decoration: underline;
     text-decoration-color: var(--dorado);
     text-underline-offset: 3px;
@@ -587,8 +587,8 @@ main > section {
   border-radius: 40px 4px 4px 4px;
 }
 .ocasion-0 {
-  background: var(--verde);
-  color: var(--crema);
+  background: var(--negro);
+  color: var(--fondo);
 }
 .ocasion-1 {
   background: var(--papel-hondo);
@@ -652,8 +652,8 @@ main > section {
 }
 .pestanas [aria-selected='true'],
 .formato [aria-selected='true'] {
-  background: var(--verde);
-  color: var(--crema);
+  background: var(--negro);
+  color: var(--fondo);
 }
 
 .carrusel-tarjetas .tarjeta {
@@ -673,7 +673,7 @@ main > section {
   font-size: clamp(2.6rem, 8vw, 4.6rem);
   font-style: italic;
   font-weight: 300;
-  color: var(--verde);
+  color: var(--negro);
 }
 .buscador {
   position: relative;
@@ -702,8 +702,8 @@ main > section {
 }
 .buscador input:focus {
   outline: none;
-  border-color: var(--verde);
-  box-shadow: 0 0 0 3px var(--verde-suave);
+  border-color: var(--negro);
+  box-shadow: 0 0 0 3px var(--gris-suave);
 }
 .catalogo-barra {
   display: flex;
@@ -718,11 +718,11 @@ main > section {
   gap: 8px;
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid var(--verde);
+  border: 1px solid var(--negro);
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.92rem;
-  color: var(--verde);
+  color: var(--negro);
 }
 .btn-filtros svg {
   width: 20px;
@@ -736,8 +736,8 @@ main > section {
   min-width: 22px;
   height: 22px;
   border-radius: 11px;
-  background: var(--verde);
-  color: var(--crema);
+  background: var(--negro);
+  color: var(--fondo);
   font-size: 0.75rem;
   display: inline-grid;
   place-items: center;
@@ -763,8 +763,8 @@ main > section {
   min-height: 34px;
   padding: 0 12px;
   border-radius: 999px;
-  background: var(--verde-suave);
-  color: var(--verde);
+  background: var(--gris-suave);
+  color: var(--negro);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -817,8 +817,8 @@ main > section {
 .campo :is(input, select, textarea):focus,
 .rango input:focus {
   outline: none;
-  border-color: var(--verde);
-  box-shadow: 0 0 0 3px var(--verde-suave);
+  border-color: var(--negro);
+  box-shadow: 0 0 0 3px var(--gris-suave);
 }
 .opcion {
   display: flex;
@@ -830,7 +830,7 @@ main > section {
 .opcion input {
   width: 20px;
   height: 20px;
-  accent-color: var(--verde);
+  accent-color: var(--negro);
   margin: 0;
 }
 .cuenta {
@@ -902,7 +902,7 @@ main > section {
     transform: translateY(105%);
     visibility: hidden;
     transition: transform 0.36s var(--sale), visibility 0s 0.36s;
-    box-shadow: 0 -10px 40px rgb(18 54 32 / 0.18);
+    box-shadow: 0 -10px 40px rgb(0 0 0 / 0.18);
   }
   .filtros.abierto {
     transform: none;
@@ -926,7 +926,7 @@ main > section {
     position: fixed;
     inset: 0;
     z-index: 59;
-    background: rgb(18 40 27 / 0.42);
+    background: rgb(0 0 0 / 0.42);
     animation: aparecer 0.3s ease;
   }
 }
@@ -1023,7 +1023,7 @@ main > section {
   text-align: center;
   padding: 18px 16px;
   background: var(--papel);
-  color: var(--verde);
+  color: var(--negro);
 }
 .placa::before {
   content: '';
@@ -1041,8 +1041,8 @@ main > section {
   box-shadow: inset 0 0 0 1px var(--linea);
 }
 .placa-nicho {
-  background: var(--verde);
-  color: var(--crema);
+  background: var(--negro);
+  color: var(--fondo);
 }
 .placa-otro {
   background: var(--dorado-claro);
@@ -1083,7 +1083,7 @@ main > section {
   display: grid;
   place-items: center;
   background: rgb(255 253 247 / 0.92);
-  color: var(--verde);
+  color: var(--negro);
 }
 .btn-fav svg {
   width: 20px;
@@ -1132,7 +1132,7 @@ main > section {
 }
 .tarjeta-familia {
   font-size: 0.84rem;
-  color: var(--verde);
+  color: var(--negro);
   font-style: italic;
   font-family: var(--serif);
 }
@@ -1164,7 +1164,7 @@ main > section {
   display: grid;
   place-content: center;
   gap: 1px;
-  background: var(--crema);
+  background: var(--fondo);
   transition: background-color 0.18s, border-color 0.18s, color 0.18s;
 }
 .tamano-ml {
@@ -1177,9 +1177,9 @@ main > section {
   font-variant-numeric: tabular-nums;
 }
 .tamano[aria-checked='true'] {
-  background: var(--verde);
-  border-color: var(--verde);
-  color: var(--crema);
+  background: var(--negro);
+  border-color: var(--negro);
+  color: var(--fondo);
 }
 .tamano[aria-checked='true'] .tamano-precio {
   color: var(--dorado-claro);
@@ -1188,7 +1188,7 @@ main > section {
   cursor: not-allowed;
   background: transparent;
   border-style: dashed;
-  color: #8f9189;
+  color: #8f8f8f;
 }
 .tamano:disabled .tamano-ml {
   text-decoration: line-through;
@@ -1199,7 +1199,7 @@ main > section {
 }
 @media (hover: hover) {
   .tamano:not(:disabled):not([aria-checked='true']):hover {
-    border-color: var(--verde);
+    border-color: var(--negro);
   }
 }
 .frasco-opciones {
@@ -1220,14 +1220,14 @@ main > section {
   font-weight: 500;
 }
 .frasco-opciones [aria-checked='true'] {
-  border-color: var(--verde);
-  background: var(--verde-suave);
-  color: var(--verde);
+  border-color: var(--negro);
+  background: var(--gris-suave);
+  color: var(--negro);
 }
 .frasco-incluido {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--verde);
+  color: var(--negro);
   min-height: 40px;
   display: flex;
   align-items: center;
@@ -1339,10 +1339,10 @@ main > section {
   width: 40px;
   height: 100%;
   font-size: 1.2rem;
-  color: var(--verde);
+  color: var(--negro);
 }
 .cantidad button[aria-disabled='true'] {
-  color: #b5b3a8;
+  color: #b5b5b5;
 }
 .cantidad output {
   min-width: 22px;
@@ -1366,15 +1366,15 @@ main > section {
   vertical-align: middle;
 }
 .sello-stock {
-  background: var(--verde-suave);
-  color: var(--verde);
+  background: var(--gris-suave);
+  color: var(--negro);
 }
 .sello-stock::before {
   content: '';
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--verde);
+  background: var(--negro);
 }
 .sello-pedido {
   border: 1px solid var(--dorado);
@@ -1386,13 +1386,13 @@ main > section {
 }
 .sello-ahorro {
   background: var(--dorado);
-  color: var(--verde-hondo);
+  color: var(--negro-hondo);
 }
 
 /* Nota que rompe la rejilla */
 .nota-rejilla {
-  background: var(--verde);
-  color: var(--crema);
+  background: var(--negro);
+  color: var(--fondo);
   border-radius: var(--radio);
   padding: 28px 24px;
   display: flex;
@@ -1411,7 +1411,7 @@ main > section {
   opacity: 0.88;
 }
 .nota-rejilla .btn-texto {
-  color: var(--crema);
+  color: var(--fondo);
   margin-top: 6px;
 }
 .nota-rejilla :focus-visible {
@@ -1432,7 +1432,7 @@ main > section {
   font-family: var(--serif);
   font-size: 1.6rem;
   font-style: italic;
-  color: var(--verde);
+  color: var(--negro);
 }
 
 /* Cargando */
@@ -1587,11 +1587,11 @@ main > section {
 }
 .botella-svg .vidrio {
   fill: var(--blanco);
-  stroke: var(--verde);
+  stroke: var(--negro);
   stroke-width: 1.5;
 }
 .botella-svg .tapa {
-  fill: var(--verde);
+  fill: var(--negro);
 }
 .botella-svg .cuello {
   fill: var(--dorado);
@@ -1627,7 +1627,7 @@ main > section {
 .botella-ml {
   font-family: var(--serif);
   font-size: 1.5rem;
-  color: var(--verde);
+  color: var(--negro);
 }
 .botella-veces {
   font-size: 0.76rem;
@@ -1651,7 +1651,7 @@ main > section {
   font-weight: 600;
 }
 .botella-agotada .liquido {
-  fill: #c9c4b4;
+  fill: #c9c9c9;
 }
 .botella-agotada .botella-ml::after {
   content: ' · agotado';
@@ -1695,7 +1695,7 @@ main > section {
   font-style: italic;
   font-weight: 350;
   line-height: 1;
-  color: var(--verde);
+  color: var(--negro);
 }
 .set-perfumes {
   list-style: none;
@@ -1723,7 +1723,7 @@ main > section {
 }
 @media (hover: hover) {
   .set-perfumes button:hover {
-    color: var(--verde);
+    color: var(--negro);
     text-decoration: underline;
     text-decoration-color: var(--dorado);
     text-underline-offset: 3px;
@@ -1751,7 +1751,7 @@ main > section {
   width: 100%;
 }
 .set-agotado {
-  background: var(--crema);
+  background: var(--fondo);
 }
 .set-agotado .set-nombre,
 .set-agotado .set-precio {
@@ -1791,12 +1791,12 @@ main > section {
     grid-column: span 3;
   }
   .set:nth-child(1) {
-    background: var(--verde);
-    color: var(--crema);
-    border-color: var(--verde);
+    background: var(--negro);
+    color: var(--fondo);
+    border-color: var(--negro);
   }
   .set:nth-child(1) .set-nombre {
-    color: var(--crema);
+    color: var(--fondo);
     font-size: 2.6rem;
   }
   .set:nth-child(1) .set-para {
@@ -1811,8 +1811,8 @@ main > section {
     color: rgb(251 247 236 / 0.75);
   }
   .set:nth-child(1) .btn-verde {
-    background: var(--crema);
-    color: var(--verde);
+    background: var(--fondo);
+    color: var(--negro);
   }
   .set:nth-child(1) :focus-visible {
     outline-color: var(--dorado);
@@ -1823,8 +1823,8 @@ main > section {
 main > section.como {
   max-width: none;
   margin-top: clamp(56px, 10vw, 120px);
-  background: var(--verde);
-  color: var(--crema);
+  background: var(--negro);
+  color: var(--fondo);
   padding-bottom: clamp(48px, 8vw, 96px);
   padding-inline: max(var(--margen), calc((100vw - var(--ancho)) / 2));
 }
@@ -1977,7 +1977,7 @@ main > section.como {
   top: 50%;
   width: 16px;
   height: 1.5px;
-  background: var(--verde);
+  background: var(--negro);
   transition: transform 0.25s var(--sale);
 }
 .acordeon summary::before {
@@ -1988,7 +1988,7 @@ main > section.como {
 }
 .acordeon details p {
   padding: 0 0 22px;
-  color: #3b423c;
+  color: #3a3a3a;
   max-width: 40em;
 }
 .acordeon details[open] p {
@@ -2058,7 +2058,7 @@ main > section.como {
 .contacto-valor {
   font-family: var(--serif);
   font-size: clamp(1.3rem, 3.6vw, 1.8rem);
-  color: var(--verde);
+  color: var(--negro);
 }
 @media (hover: hover) {
   .contacto-lista a:hover .contacto-valor {
@@ -2146,7 +2146,7 @@ main > section.como {
     inset: auto 0 0 0;
     z-index: 40;
     padding: 10px var(--margen) calc(10px + env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--crema) 94%, transparent);
+    background: color-mix(in srgb, var(--fondo) 94%, transparent);
     backdrop-filter: blur(10px);
     border-top: 1px solid var(--linea);
   }
@@ -2189,12 +2189,12 @@ dialog {
   padding: 0;
   border: 0;
   color: var(--tinta);
-  background: var(--crema);
+  background: var(--fondo);
   max-width: none;
   max-height: none;
 }
 dialog::backdrop {
-  background: rgb(18 40 27 / 0.45);
+  background: rgb(0 0 0 / 0.45);
 }
 dialog[open]::backdrop {
   animation: aparecer 0.3s ease;
@@ -2222,7 +2222,7 @@ dialog.cerrando::backdrop {
   height: 100dvh;
   display: none;
   flex-direction: column;
-  box-shadow: -20px 0 60px rgb(18 54 32 / 0.15);
+  box-shadow: -20px 0 60px rgb(0 0 0 / 0.15);
 }
 .panel-carrito[open] {
   display: flex;
@@ -2252,7 +2252,7 @@ dialog.cerrando::backdrop {
   font-size: 1.9rem;
   font-style: italic;
   font-weight: 300;
-  color: var(--verde);
+  color: var(--negro);
 }
 .carrito-cuerpo {
   flex: 1;
@@ -2288,12 +2288,12 @@ dialog.cerrando::backdrop {
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.2rem;
-  color: var(--verde);
+  color: var(--negro);
   border: 1px solid var(--linea);
 }
 .mini-set {
-  background: var(--verde);
-  color: var(--crema);
+  background: var(--negro);
+  color: var(--fondo);
   font-size: 0.95rem;
 }
 .linea-marca {
@@ -2361,7 +2361,7 @@ dialog.cerrando::backdrop {
 .carrito-total-valor {
   font-family: var(--serif);
   font-size: 2.2rem;
-  color: var(--verde);
+  color: var(--negro);
 }
 .aviso-pedido {
   background: var(--dorado-claro);
@@ -2405,7 +2405,7 @@ dialog.cerrando::backdrop {
 }
 .nota-envio {
   font-size: 0.84rem;
-  color: var(--verde);
+  color: var(--negro);
   margin-top: -4px;
 }
 .entrega legend {
@@ -2438,12 +2438,12 @@ dialog.cerrando::backdrop {
   transition: border-color 0.18s, background-color 0.18s, color 0.18s;
 }
 .entrega input:checked + span {
-  border-color: var(--verde);
-  background: var(--verde-suave);
-  color: var(--verde);
+  border-color: var(--negro);
+  background: var(--gris-suave);
+  color: var(--negro);
 }
 .entrega input:focus-visible + span {
-  outline: 2px solid var(--verde);
+  outline: 2px solid var(--negro);
   outline-offset: 2px;
 }
 .campo textarea {
@@ -2485,7 +2485,7 @@ dialog.cerrando::backdrop {
   font-style: italic;
   font-size: 1.6rem;
   line-height: 1.15;
-  color: var(--verde);
+  color: var(--negro);
   max-width: 14em;
 }
 .carrito-vacio > p:not(.carrito-vacio-titulo) {
@@ -2526,7 +2526,7 @@ dialog.cerrando::backdrop {
   float: right;
   margin: 10px 10px 0 0;
   z-index: 2;
-  background: var(--crema);
+  background: var(--fondo);
 }
 .modal-rejilla {
   display: grid;
@@ -2543,7 +2543,7 @@ dialog.cerrando::backdrop {
   font-size: clamp(2rem, 5vw, 2.8rem);
   line-height: 1;
   margin: 6px 0 14px;
-  color: var(--verde);
+  color: var(--negro);
 }
 .modal-datos {
   display: flex;
@@ -2584,7 +2584,7 @@ dialog.cerrando::backdrop {
 }
 .modal-descripcion {
   margin: 10px 0 14px;
-  color: #3b423c;
+  color: #3a3a3a;
 }
 .piramide {
   margin: 0;
@@ -2688,12 +2688,12 @@ dialog.cerrando::backdrop {
   pointer-events: none;
 }
 .aviso {
-  background: var(--verde-hondo);
-  color: var(--crema);
+  background: var(--negro-hondo);
+  color: var(--fondo);
   padding: 12px 16px;
   border-radius: 12px;
   font-size: 0.9rem;
-  box-shadow: 0 10px 30px rgb(18 54 32 / 0.25);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
   animation: entra-aviso 0.3s var(--sale);
 }
 .aviso.saliendo {

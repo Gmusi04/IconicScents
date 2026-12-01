@@ -18,10 +18,10 @@ export const sinMovimiento = () => window.matchMedia('(prefers-reduced-motion: r
 
 // Fotos en public/img: se encuentran por nombre de archivo, por ejemplo
 // "lattafa-khamrah.jpg" o "Lattafa Khamrah.jpg".
-const mapaFotos = new Map(fotos.map((f) => [slug(f.replace(/\.[a-z0-9]+$/i, '')), f]));
+const mapaFotos = new Map(fotos.map(([f, v]) => [slug(f.replace(/\.[a-z0-9]+$/i, '')), `${encodeURIComponent(f)}?v=${v}`]));
 export function fotoDe(p) {
   const opciones = [p.id, slug(p.nombreExcel), slug(`${p.marca} ${p.nombre}`), slug(p.nombre)];
-  for (const o of opciones) if (mapaFotos.has(o)) return `img/${encodeURIComponent(mapaFotos.get(o))}`;
+  for (const o of opciones) if (mapaFotos.has(o)) return `img/${mapaFotos.get(o)}`;
   return null;
 }
 
