@@ -1,5 +1,5 @@
 // Portada, ocasiones, más vendidos, comparador de tamaños y discovery sets.
-import { MENSAJES_BARRA, NEGOCIO, PREMIUM_EXTRA, TAMANOS, TIEMPO_BAJO_PEDIDO } from './config.js';
+import { MENSAJES_BARRA, NEGOCIO, PREMIUM_EXTRA, TAMANOS, TIEMPO_BAJO_PEDIDO, FORMAS_DE_PAGO, ENVIO_GRATIS_DESDE } from './config.js';
 import { estado, precioDesde, unidadesStock, hayDecantDisponible, setDisponible, agregarSet, tamanoEnInventario } from './store.js';
 import { tarjeta, pintarPrecios } from './tarjeta.js';
 import { enlaceWhatsApp } from './whatsapp.js';
@@ -35,9 +35,12 @@ export function textosFijos() {
   document.querySelectorAll('[data-tiempo-pedido]').forEach(
     (e) =>
       (e.textContent = TIEMPO_BAJO_PEDIDO
-        ? `Normalmente tardo ${TIEMPO_BAJO_PEDIDO}.`
+        ? `Normalmente lo consigo en ${TIEMPO_BAJO_PEDIDO}, a veces antes.`
         : 'El tiempo de entrega te lo confirmo por WhatsApp según el perfume.'),
   );
+  const pagos = FORMAS_DE_PAGO.length > 1 ? `${FORMAS_DE_PAGO.slice(0, -1).join(', ')} o ${FORMAS_DE_PAGO.at(-1)}` : FORMAS_DE_PAGO[0];
+  document.querySelectorAll('[data-formas-pago]').forEach((e) => (e.textContent = pagos));
+  document.querySelectorAll('[data-envio-gratis]').forEach((e) => (e.textContent = dinero(ENVIO_GRATIS_DESDE)));
   document.querySelectorAll('[data-whatsapp-visible]').forEach((e) => (e.textContent = NEGOCIO.whatsappVisible));
   document.querySelectorAll('[data-whatsapp-directo]').forEach((a) => {
     a.href = enlaceWhatsApp('Hola, tengo una duda sobre los perfumes.');

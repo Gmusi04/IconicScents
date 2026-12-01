@@ -118,12 +118,16 @@
   },
   "Blue Artisan Teal": {
     "id": "blue-artisan-teal",
-    "nombre": "Blue Artisan Teal",
-    "marca": "",
-    "tipo": "",
+    "nombre": "XX Artisan Teal",
+    "marca": "John Varvatos",
+    "tipo": "diseñador",
     "genero": "hombre",
-    "familia": [],
-    "notas": null
+    "familia": ["acuático", "aromático", "fresco"],
+    "notas": {
+      "salida": ["limón", "romero"],
+      "corazon": ["pimienta rosa", "nenúfar"],
+      "fondo": ["madera flotante", "sal marina", "almizcle"]
+    }
   },
   "Bvlgari Aqva": {
     "id": "bvlgari-aqva",
@@ -214,12 +218,16 @@
   },
   "Forbidden Fruit": {
     "id": "forbidden-fruit",
-    "nombre": "Forbidden Fruit",
-    "marca": "",
-    "tipo": "",
-    "genero": "",
-    "familia": [],
-    "notas": null
+    "nombre": "Aromatix Forbidden Fruit",
+    "marca": "French Avenue",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["afrutado", "dulce", "ámbar"],
+    "notas": {
+      "salida": ["bergamota", "naranja sanguina", "cardamomo"],
+      "corazon": ["manzana roja", "margarita", "durazno", "rosa"],
+      "fondo": ["vainilla", "benjuí", "ámbar", "sándalo", "cedro", "almizcle"]
+    }
   },
   "Game of Spades King": {
     "id": "game-of-spades-king",

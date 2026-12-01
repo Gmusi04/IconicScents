@@ -329,6 +329,47 @@
     "ranking": null
   },
   {
+    "id": "forbidden-fruit",
+    "nombreExcel": "Forbidden Fruit",
+    "nombre": "Aromatix Forbidden Fruit",
+    "marca": "French Avenue",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": [
+      "afrutado",
+      "dulce",
+      "ámbar"
+    ],
+    "notas": {
+      "salida": [
+        "bergamota",
+        "naranja sanguina",
+        "cardamomo"
+      ],
+      "corazon": [
+        "manzana roja",
+        "margarita",
+        "durazno",
+        "rosa"
+      ],
+      "fondo": [
+        "vainilla",
+        "benjuí",
+        "ámbar",
+        "sándalo",
+        "cedro",
+        "almizcle"
+      ]
+    },
+    "precios": {
+      "5": 130,
+      "10": 260
+    },
+    "mlDisponibles": 10,
+    "frascoCompleto": null,
+    "ranking": 13
+  },
+  {
     "id": "lattafa-art-of-universe",
     "nombreExcel": "Lattafa Art of Universe",
     "nombre": "Art of Universe",
@@ -453,24 +494,6 @@
       "unidades": 0
     },
     "ranking": 15
-  },
-  {
-    "id": "blue-artisan-teal",
-    "nombreExcel": "Blue Artisan Teal",
-    "nombre": "Blue Artisan Teal",
-    "marca": "",
-    "tipo": "",
-    "genero": "hombre",
-    "familia": [],
-    "notas": null,
-    "precios": {
-      "5": 100,
-      "10": 200,
-      "30": 500
-    },
-    "mlDisponibles": 60,
-    "frascoCompleto": null,
-    "ranking": null
   },
   {
     "id": "chanel-chance-eau-fraiche",
@@ -690,23 +713,6 @@
       "unidades": 0
     },
     "ranking": 9
-  },
-  {
-    "id": "forbidden-fruit",
-    "nombreExcel": "Forbidden Fruit",
-    "nombre": "Forbidden Fruit",
-    "marca": "",
-    "tipo": "",
-    "genero": "",
-    "familia": [],
-    "notas": null,
-    "precios": {
-      "5": 130,
-      "10": 260
-    },
-    "mlDisponibles": 10,
-    "frascoCompleto": null,
-    "ranking": 13
   },
   {
     "id": "game-of-spades-king",
@@ -2118,6 +2124,42 @@
     "mlDisponibles": 60,
     "frascoCompleto": null,
     "ranking": 30
+  },
+  {
+    "id": "blue-artisan-teal",
+    "nombreExcel": "Blue Artisan Teal",
+    "nombre": "XX Artisan Teal",
+    "marca": "John Varvatos",
+    "tipo": "diseñador",
+    "genero": "hombre",
+    "familia": [
+      "acuático",
+      "aromático",
+      "fresco"
+    ],
+    "notas": {
+      "salida": [
+        "limón",
+        "romero"
+      ],
+      "corazon": [
+        "pimienta rosa",
+        "nenúfar"
+      ],
+      "fondo": [
+        "madera flotante",
+        "sal marina",
+        "almizcle"
+      ]
+    },
+    "precios": {
+      "5": 100,
+      "10": 200,
+      "30": 500
+    },
+    "mlDisponibles": 60,
+    "frascoCompleto": null,
+    "ranking": null
   },
   {
     "id": "lattafa-yara",

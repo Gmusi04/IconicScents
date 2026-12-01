@@ -39,7 +39,8 @@ export function armarMensaje({ nombre, entrega, notas }) {
   r.push(`*Total: ${dinero(totalCarrito())}*`);
   if (hayBajoPedido()) r.push('_Lleva frascos bajo pedido, el total lo confirmamos aquí._');
   r.push('');
-  r.push(`Entrega: ${entrega === 'entrega' ? 'Entrega a domicilio en Mérida' : 'Paso a recoger'}`);
+  const entregas = { entrega: 'Entrega a domicilio en Mérida', republica: 'Envío a otra ciudad', recoger: 'Paso a recoger' };
+  r.push(`Entrega: ${entregas[entrega] ?? entregas.recoger}`);
   if (notas.trim()) r.push(`Notas: ${notas.trim()}`);
   return r.join('\n');
 }

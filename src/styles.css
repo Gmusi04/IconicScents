@@ -16,6 +16,7 @@
   --gris: #5b5f57;
   --linea: #e0d5b9;
   --peligro: #9b2c1f;
+  --logo: #1e1e1e; /* el logo siempre va en negro */
 
   --serif: 'Fraunces Variable', 'Fraunces', 'Iowan Old Style', Georgia, serif;
   --sans: 'Instrument Sans Variable', 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
@@ -260,7 +261,7 @@ p {
   font-weight: 500;
   letter-spacing: 0.26em;
   font-size: 0.95rem;
-  color: var(--verde);
+  color: var(--logo);
 }
 .nav {
   display: flex;
@@ -2061,8 +2062,9 @@ main > section.como {
 
 /* ---------- Pie ---------- */
 .pie {
-  background: var(--verde-hondo);
-  color: var(--crema);
+  background: var(--papel);
+  color: var(--tinta);
+  border-top: 1px solid var(--linea);
   padding: 44px var(--margen) calc(44px + env(safe-area-inset-bottom));
   display: grid;
   gap: 18px;
@@ -2079,9 +2081,7 @@ main > section.como {
   gap: 12px;
   font-family: var(--serif);
   letter-spacing: 0.26em;
-}
-.pie-marca img {
-  filter: brightness(0) invert(0.96) sepia(0.2);
+  color: var(--logo);
 }
 .pie-aviso {
   opacity: 0.85;
@@ -2089,7 +2089,7 @@ main > section.como {
   line-height: 1.6;
 }
 .pie-legal {
-  opacity: 0.6;
+  color: var(--gris);
 }
 
 /* ---------- Barra fija en celular ---------- */
@@ -2361,6 +2361,14 @@ dialog.cerrando::backdrop {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+}
+.entrega label:last-child {
+  grid-column: span 2;
+}
+.nota-envio {
+  font-size: 0.84rem;
+  color: var(--verde);
+  margin-top: -4px;
 }
 .entrega legend {
   font-size: 0.88rem;

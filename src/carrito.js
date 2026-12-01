@@ -1,5 +1,5 @@
 // Panel lateral del carrito, formulario y envío por WhatsApp.
-import { TIEMPO_BAJO_PEDIDO } from './config.js';
+import { TIEMPO_BAJO_PEDIDO, ENVIO_GRATIS_DESDE } from './config.js';
 import {
   estado,
   alCambiar,
@@ -76,6 +76,17 @@ function lineaHTML(l) {
   </li>`;
 }
 
+function notaEnvio(entrega) {
+  if (entrega === 'entrega') {
+    const falta = ENVIO_GRATIS_DESDE - totalCarrito();
+    return falta <= 0
+      ? 'Tu envío en Mérida va gratis.'
+      : `Te faltan ${dinero(falta)} para envío gratis en Mérida. Si no, te digo el costo según tu zona.`;
+  }
+  if (entrega === 'republica') return 'El envío a otras ciudades tiene costo extra; te lo confirmo por WhatsApp. Pon tu ciudad en las notas.';
+  return 'Te paso la dirección por WhatsApp.';
+}
+
 const frasesVacio = [
   'Aquí todavía no huele a nada.',
   'Todavía no escoges ni un perfume.',
@@ -102,7 +113,7 @@ function pintarCuerpo() {
       <p>Total</p>
       <p class="carrito-total-valor">${dinero(totalCarrito())}</p>
     </div>
-    ${hayBajoPedido() ? `<p class="aviso-pedido">Llevas frascos bajo pedido: el total final te lo confirmo por WhatsApp.${TIEMPO_BAJO_PEDIDO ? ` Tardo ${esc(TIEMPO_BAJO_PEDIDO)} en conseguirlos.` : ''}</p>` : ''}
+    ${hayBajoPedido() ? `<p class="aviso-pedido">Llevas frascos bajo pedido: el total final te lo confirmo por WhatsApp.${TIEMPO_BAJO_PEDIDO ? ` Los consigo en ${esc(TIEMPO_BAJO_PEDIDO)}, a veces antes.` : ''}</p>` : ''}
     <form class="pedido" id="form-pedido" novalidate>
       <p class="pedido-titulo">Para mandar tu pedido</p>
       <label class="campo">
@@ -112,12 +123,14 @@ function pintarCuerpo() {
       </label>
       <fieldset class="entrega">
         <legend>¿Cómo lo quieres?</legend>
-        <label><input type="radio" name="entrega" value="recoger" ${c.entrega !== 'entrega' ? 'checked' : ''}/> <span>Paso a recoger</span></label>
+        <label><input type="radio" name="entrega" value="recoger" ${!['entrega', 'republica'].includes(c.entrega) ? 'checked' : ''}/> <span>Paso a recoger</span></label>
         <label><input type="radio" name="entrega" value="entrega" ${c.entrega === 'entrega' ? 'checked' : ''}/> <span>Entrega en Mérida</span></label>
+        <label><input type="radio" name="entrega" value="republica" ${c.entrega === 'republica' ? 'checked' : ''}/> <span>Envío a otra ciudad</span></label>
       </fieldset>
+      <p class="nota-envio" id="nota-envio" aria-live="polite">${notaEnvio(c.entrega)}</p>
       <label class="campo">
         <span>Notas para mí <small>(opcional)</small></span>
-        <textarea name="notas" rows="2" placeholder="Colonia, horario, si es regalo…">${esc(c.notas)}</textarea>
+        <textarea name="notas" rows="2" placeholder="Colonia o ciudad, horario, si es regalo…">${esc(c.notas)}</textarea>
       </label>
       <button type="submit" class="btn btn-whatsapp btn-enviar">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /></svg>
@@ -210,6 +223,7 @@ export function iniciarCarrito() {
     if (!form) return;
     const datos = Object.fromEntries(new FormData(form));
     guardarCliente(datos);
+    if (e.target.name === 'entrega') form.querySelector('#nota-envio').textContent = notaEnvio(datos.entrega);
     if (e.target.name === 'nombre' && e.target.value.trim()) {
       form.querySelector('#error-nombre').hidden = true;
       e.target.removeAttribute('aria-invalid');

@@ -28,13 +28,18 @@ export const ESTILOS_FILTRO = ['fresco', 'dulce', 'afrutado', 'amaderado', 'espe
 // ml que lleva cada perfume dentro de un discovery set.
 export const ML_POR_PERFUME_EN_SET = 5;
 
-// TODO: escribe aquí cuánto tardas en conseguir un frasco bajo pedido,
-// por ejemplo 'de 3 a 7 días'. Mientras esté vacío, la página dice que lo
-// confirmas por WhatsApp.
-export const TIEMPO_BAJO_PEDIDO = '';
+// Cuánto tardas en conseguir un frasco completo bajo pedido.
+export const TIEMPO_BAJO_PEDIDO = 'entre 1 semana y 1 semana y media';
+
+// Formas de pago (se acuerdan por WhatsApp).
+export const FORMAS_DE_PAGO = ['transferencia', 'efectivo', 'tarjeta con terminal'];
+
+// Envío gratis dentro de Mérida a partir de este total, en pesos.
+export const ENVIO_GRATIS_DESDE = 500;
 
 export const MENSAJES_BARRA = [
-  'Entregas en Mérida o recoges conmigo, tú eliges',
-  'Pagas y confirmas por WhatsApp, sin tarjetas en línea',
+  'Envío gratis en Mérida desde $500',
+  'También envío a toda la República',
+  'Pagas por transferencia, en efectivo o con terminal',
   'Decants de 5, 10 y 30 ml rellenados a mano',
 ];
