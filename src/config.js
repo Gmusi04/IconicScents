@@ -1,0 +1,34 @@
+// Todo lo que vas a querer cambiar sin buscar en el código vive aquí.
+
+export const NEGOCIO = {
+  nombre: 'Iconic Scents',
+  ciudad: 'Mérida, Yucatán',
+  // Número con código de país (52) y sin espacios ni signos.
+  whatsapp: '529997664077',
+  whatsappVisible: '999 766 4077',
+  instagram: 'iconic._scents',
+};
+
+// Recargo por frasco premium (atomizador de aluminio) en decants que no lo
+// traen incluido. Se suma por cada decant, sin importar el tamaño.
+export const PREMIUM_EXTRA = 20;
+
+// Tipos de perfume que ya incluyen el frasco premium en su precio.
+export const PREMIUM_INCLUIDO_EN = ['diseñador'];
+
+// Tamaños de decant que vendes, en ml.
+export const TAMANOS = [5, 10, 30];
+
+// ml que lleva cada perfume dentro de un discovery set.
+export const ML_POR_PERFUME_EN_SET = 5;
+
+// TODO: escribe aquí cuánto tardas en conseguir un frasco bajo pedido,
+// por ejemplo 'de 3 a 7 días'. Mientras esté vacío, la página dice que lo
+// confirmas por WhatsApp.
+export const TIEMPO_BAJO_PEDIDO = '';
+
+export const MENSAJES_BARRA = [
+  'Entregas en Mérida o recoges conmigo, tú eliges',
+  'Pagas y confirmas por WhatsApp, sin tarjetas en línea',
+  'Decants de 5, 10 y 30 ml rellenados a mano',
+];

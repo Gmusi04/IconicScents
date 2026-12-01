@@ -1,0 +1,98 @@
+[
+  {
+    "id": "vacaciones-hombre",
+    "nombre": "Vacaciones Hombre",
+    "para": "Hombre",
+    "ocasion": "Vacaciones, verano, climas cálidos",
+    "precioSeparado": 330,
+    "precio": 280,
+    "perfumes": [
+      "rasasi-hawas-tropical",
+      "khadlaj-island",
+      "ahmed-al-maghribi-kaaf"
+    ]
+  },
+  {
+    "id": "veraniego-hombre",
+    "nombre": "Veraniego Hombre",
+    "para": "Hombre",
+    "ocasion": "Primavera y verano, de día, fresco",
+    "precioSeparado": 490,
+    "precio": 415,
+    "perfumes": [
+      "bvlgari-aqva",
+      "blue-artisan-teal",
+      "mancera-wave-musk",
+      "tag-him-uomo-rosso"
+    ]
+  },
+  {
+    "id": "diario-y-oficina-hombre",
+    "nombre": "Diario y Oficina Hombre",
+    "para": "Hombre",
+    "ocasion": "Uso diario y oficina",
+    "precioSeparado": 460,
+    "precio": 390,
+    "perfumes": [
+      "odyssey-mega",
+      "lattafa-art-of-universe",
+      "afnan-9am-dive",
+      "nautica-voyage",
+      "ralphs-club"
+    ]
+  },
+  {
+    "id": "eventos-hombre",
+    "nombre": "Eventos Hombre",
+    "para": "Hombre",
+    "ocasion": "Eventos formales y ocasiones especiales",
+    "precioSeparado": 420,
+    "precio": 360,
+    "perfumes": [
+      "aether-extrait",
+      "game-of-spades-king",
+      "club-de-nuit-milestone",
+      "nitro-green"
+    ]
+  },
+  {
+    "id": "noche-hombre",
+    "nombre": "Noche Hombre",
+    "para": "Hombre",
+    "ocasion": "Noche (ámbar, especiado, dulce)",
+    "precioSeparado": 310,
+    "precio": 265,
+    "perfumes": [
+      "lattafa-his-confession",
+      "khadlaj-island",
+      "club-de-nuit-iconic"
+    ]
+  },
+  {
+    "id": "vacaciones-mujer",
+    "nombre": "Vacaciones Mujer",
+    "para": "Mujer",
+    "ocasion": "Primavera y verano, vacaciones",
+    "precioSeparado": 300,
+    "precio": 255,
+    "perfumes": [
+      "armaf-island-bliss",
+      "lattafa-yara-tous",
+      "turathi-electric"
+    ]
+  },
+  {
+    "id": "citas-mujer",
+    "nombre": "Citas Mujer",
+    "para": "Mujer",
+    "ocasion": "Citas y uso diario",
+    "precioSeparado": 390,
+    "precio": 330,
+    "perfumes": [
+      "rasasi-hawas-for-her",
+      "rome-pour-femme",
+      "hooked-pour-femme",
+      "tag-donna-di-terra"
+    ]
+  }
+]

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Iconic Scents · Decants y perfumes en Mérida</title>
+    <meta
+      name="description"
+      content="Decants de 5, 10 y 30 ml y frascos completos de perfumes de diseñador, árabes y nicho en Mérida, Yucatán. Arma tu pedido y mándalo por WhatsApp."
+    />
+    <meta name="theme-color" content="#1b4d2e" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="Iconic Scents" />
+    <meta property="og:title" content="Iconic Scents · Decants y perfumes en Mérida" />
+    <meta
+      property="og:description"
+      content="Prueba tu próximo perfume en 5 ml. Decants y frascos completos, pedidos por WhatsApp."
+    />
+    <!-- TODO: cuando publiques, cambia esta ruta por la dirección completa, p. ej. https://iconicscents.netlify.app/og.jpg -->
+    <meta property="og:image" content="og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="saltar" href="#catalogo">Saltar al catálogo</a>
+
+    <div class="barra-mensajes" role="region" aria-label="Avisos">
+      <p id="mensaje-rotativo" aria-live="off"></p>
+    </div>
+
+    <header class="cabecera">
+      <a class="marca-logo" href="#inicio" aria-label="Iconic Scents, ir al inicio">
+        <img src="logo-is.png" alt="" width="22" height="36" />
+        <span>ICONIC SCENTS</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#sets">Discovery sets</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <button class="btn-carrito" type="button" data-abrir-carrito data-destino-carrito aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" /><path d="M9 8a3 3 0 0 1 6 0" /></svg>
+        <span class="btn-carrito-total" id="cabecera-total">$0</span>
+        <span class="burbuja" id="cabecera-piezas" hidden>0</span>
+      </button>
+    </header>
+
+    <main id="inicio">
+      <!-- Portada -->
+      <section class="portada">
+        <div class="portada-texto">
+          <p class="antetitulo">Decants y frascos · Mérida, Yucatán</p>
+          <h1>Tu próximo perfume, <em>primero en 5&nbsp;ml.</em></h1>
+          <p class="portada-intro">
+            Vendo decants de 5, 10 y 30 ml de perfumes de diseñador, árabes y nicho, y también frascos completos. Armas tu
+            pedido aquí, me lo mandas por WhatsApp y ahí mismo quedamos en el pago y la entrega.
+          </p>
+          <div class="portada-acciones">
+            <a class="btn btn-verde" href="#catalogo">Ver perfumes</a>
+            <a class="btn-texto" href="#como-funciona">¿Cómo pido?</a>
+          </div>
+        </div>
+
+        <aside class="ficha" aria-label="Lo que hay hoy">
+          <p class="ficha-titulo">Hoy en la repisa</p>
+          <dl class="ficha-datos">
+            <div><dt>Perfumes</dt><dd id="dato-perfumes">…</dd></div>
+            <div><dt>Decants desde</dt><dd id="dato-desde">…</dd></div>
+            <div><dt>Discovery sets</dt><dd id="dato-sets">…</dd></div>
+          </dl>
+          <div class="ficha-sellados">
+            <p class="ficha-sub">Frascos sellados en stock</p>
+            <ul id="lista-sellados" class="lista-sellados"><li class="cargando-linea"></li></ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Ocasiones -->
+      <section class="ocasiones" aria-labelledby="t-ocasiones">
+        <div class="seccion-cabeza">
+          <h2 id="t-ocasiones">¿Para cuándo lo quieres?</h2>
+          <p>Atajos según la ocasión. Te filtran el catálogo con los perfumes de cada set.</p>
+        </div>
+        <div class="carrusel" id="ocasiones" tabindex="0" aria-label="Ocasiones, desliza para ver más"></div>
+      </section>
+
+      <!-- Más vendidos -->
+      <section class="vendidos" aria-labelledby="t-vendidos">
+        <div class="seccion-cabeza seccion-cabeza-fila">
+          <div>
+            <h2 id="t-vendidos">Los que más se llevan</h2>
+            <p>Ordenados según lo que de verdad he vendido en decant.</p>
+          </div>
+          <div class="pestanas" role="tablist" aria-label="Más vendidos por género">
+            <button role="tab" aria-selected="true" aria-controls="fila-vendidos" data-genero="hombre">Para él</button>
+            <button role="tab" aria-selected="false" aria-controls="fila-vendidos" data-genero="mujer">Para ella</button>
+          </div>
+        </div>
+        <div class="carrusel carrusel-tarjetas" id="fila-vendidos" role="tabpanel" tabindex="0"></div>
+      </section>
+
+      <!-- Catálogo -->
+      <section class="catalogo" id="catalogo" aria-labelledby="t-catalogo">
+        <div class="catalogo-cabeza">
+          <h2 id="t-catalogo">Catálogo</h2>
+          <div class="formato" role="tablist" aria-label="Formato">
+            <button role="tab" aria-selected="true" data-modo="decant">Decants</button>
+            <button role="tab" aria-selected="false" data-modo="frasco">Frascos completos</button>
+          </div>
+        </div>
+
+        <div class="buscador">
+          <label class="sr" for="buscar">Buscar</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+          <input id="buscar" type="search" placeholder="Busca por perfume o marca…" autocomplete="off" enterkeyhint="search" />
+        </div>
+
+        <div class="catalogo-barra">
+          <button class="btn-filtros" type="button" id="abrir-filtros" aria-controls="filtros" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
+            Filtrar y ordenar <span id="filtros-activos" class="contador" hidden></span>
+          </button>
+          <p class="resultados" id="resultados" aria-live="polite"></p>
+        </div>
+
+        <div class="catalogo-cuerpo">
+          <form class="filtros" id="filtros" aria-label="Filtros">
+            <div class="filtros-cabeza">
+              <p class="filtros-titulo">Filtrar y ordenar</p>
+              <button type="button" class="btn-icono" id="cerrar-filtros" aria-label="Cerrar filtros">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+              </button>
+            </div>
+            <div class="filtros-scroll">
+              <fieldset>
+                <legend>Ordenar</legend>
+                <select name="orden" aria-label="Ordenar">
+                  <option value="relevancia">Recomendados</option>
+                  <option value="nombre">Nombre, A a Z</option>
+                  <option value="precio-asc">Precio, menor a mayor</option>
+                  <option value="precio-desc">Precio, mayor a menor</option>
+                </select>
+              </fieldset>
+              <fieldset>
+                <legend>Disponibilidad</legend>
+                <label class="opcion"><input type="checkbox" name="disponibles" /> <span>Solo disponibles</span> <span class="cuenta" data-cuenta="disponibles"></span></label>
+                <label class="opcion"><input type="checkbox" name="favoritos" /> <span>Mis favoritos</span> <span class="cuenta" data-cuenta="favoritos"></span></label>
+              </fieldset>
+              <fieldset>
+                <legend>Tipo</legend>
+                <label class="opcion"><input type="checkbox" name="tipo" value="diseñador" /> <span>Diseñador</span> <span class="cuenta" data-cuenta="diseñador"></span></label>
+                <label class="opcion"><input type="checkbox" name="tipo" value="árabe" /> <span>Árabes</span> <span class="cuenta" data-cuenta="árabe"></span></label>
+                <label class="opcion"><input type="checkbox" name="tipo" value="nicho" /> <span>Nicho</span> <span class="cuenta" data-cuenta="nicho"></span></label>
+              </fieldset>
+              <fieldset>
+                <legend>Género</legend>
+                <label class="opcion"><input type="checkbox" name="genero" value="hombre" /> <span>Para él</span> <span class="cuenta" data-cuenta="hombre"></span></label>
+                <label class="opcion"><input type="checkbox" name="genero" value="mujer" /> <span>Para ella</span> <span class="cuenta" data-cuenta="mujer"></span></label>
+              </fieldset>
+              <fieldset>
+                <legend>Precio <span class="leyenda-nota" id="nota-precio">(precio desde)</span></legend>
+                <div class="rango">
+                  <label>De <span class="campo-pesos"><input type="number" name="min" inputmode="numeric" min="0" step="10" placeholder="0" /></span></label>
+                  <label>Hasta <span class="campo-pesos"><input type="number" name="max" inputmode="numeric" min="0" step="10" placeholder="3000" /></span></label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="filtros-pie">
+              <button type="button" class="btn btn-linea" id="limpiar-filtros">Limpiar</button>
+              <button type="submit" class="btn btn-verde" id="aplicar-filtros">Aplicar</button>
+            </div>
+          </form>
+
+          <div class="catalogo-lista">
+            <div class="chips-activos" id="chips-activos"></div>
+            <div class="rejilla" id="rejilla" aria-busy="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparador -->
+      <section class="comparador" aria-labelledby="t-comparador">
+        <div class="comparador-texto">
+          <p class="antetitulo">Tamaños</p>
+          <h2 id="t-comparador">¿Cuánto rinde un decant de 5, 10 y 30&nbsp;ml?</h2>
+          <p>
+            Un 10 ml es el doble de un 5 ml, y un 30 ml equivale a seis de 5 ml. Cuántos días te dure depende de cuántas
+            veces te pongas, así que no te voy a prometer números. Lo que sí te enseño es cuánto pagas por cada mililitro.
+          </p>
+          <label class="campo">
+            <span>Compara con</span>
+            <select id="comparador-perfume"></select>
+          </label>
+        </div>
+        <div class="botellas" id="botellas"></div>
+      </section>
+
+      <!-- Discovery sets -->
+      <section class="sets" id="sets" aria-labelledby="t-sets">
+        <div class="seccion-cabeza">
+          <p class="antetitulo">Cajitas para probar varios</p>
+          <h2 id="t-sets">Discovery sets</h2>
+          <p>Varios perfumes en 5 ml cada uno, a mejor precio que comprándolos por separado. Van en atomizador normal.</p>
+        </div>
+        <div class="sets-lista" id="sets-lista" tabindex="0" aria-label="Discovery sets, desliza para ver más"></div>
+      </section>
+
+      <!-- Cómo funciona -->
+      <section class="como" id="como-funciona" aria-labelledby="t-como">
+        <h2 id="t-como">Cómo funciona</h2>
+        <ol class="pasos">
+          <li>
+            <span class="paso-num" aria-hidden="true">1</span>
+            <h3>Arma tu pedido</h3>
+            <p>Escoge el tamaño y el frasco en cada perfume y ve llenando tu carrito. Se queda guardado aunque cierres la página.</p>
+          </li>
+          <li>
+            <span class="paso-num" aria-hidden="true">2</span>
+            <h3>Mándalo por WhatsApp</h3>
+            <p>Pones tu nombre y si pasas a recoger o te lo llevo. El botón te abre WhatsApp con todo el pedido ya escrito.</p>
+          </li>
+          <li>
+            <span class="paso-num" aria-hidden="true">3</span>
+            <h3>Pagas y recibes</h3>
+            <p>Por WhatsApp te confirmo que todo está, quedamos en el pago y en la entrega. Aquí en la página no se cobra nada.</p>
+          </li>
+        </ol>
+        <div class="como-notas">
+          <p class="nota-honesta">
+            Los decants son porciones del perfume original: los relleno yo a mano, con jeringa, directo del frasco.
+          </p>
+          <div class="frascos-explica">
+            <div>
+              <h3>Frasco normal</h3>
+              <p>El atomizador de siempre. Es el que llevan los árabes y los nicho si no pides otro.</p>
+            </div>
+            <div>
+              <h3>Frasco premium</h3>
+              <p>Atomizador de aluminio, más bonito y resistente. En los de diseñador ya va incluido; en los demás suma <span data-premium-extra></span> por decant.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preguntas -->
+      <section class="preguntas" id="preguntas" aria-labelledby="t-preguntas">
+        <h2 id="t-preguntas">Preguntas frecuentes</h2>
+        <div class="acordeon">
+          <details>
+            <summary>¿Hacen envíos en Mérida?</summary>
+            <!-- TODO: si cobras el envío, pon aquí el costo o cómo se calcula. -->
+            <p>Sí. Puedes pasar a recoger o te lo llevo dentro de Mérida. Cuando me mandes tu pedido por WhatsApp quedamos en el lugar, el día y, si aplica, el costo del envío según tu zona.</p>
+          </details>
+          <details>
+            <summary>¿Cómo pago?</summary>
+            <!-- TODO: escribe aquí tus formas de pago (transferencia, efectivo, etc.). -->
+            <p>Todo el pago se hace por WhatsApp. La página no cobra ni te pide datos de tarjeta: solo arma el mensaje con tu pedido. Ya en el chat te confirmo que hay de todo y te paso cómo pagar.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto me dura un decant?</summary>
+            <p>Depende de cuántas veces al día te pongas y de cuántas atomizaciones uses, por eso no te doy un número. Para que el perfume se conserve, guárdalo bien cerrado, lejos del sol y de lugares calientes como el carro.</p>
+          </details>
+          <details>
+            <summary>¿Qué significa “bajo pedido”?</summary>
+            <p>Que ese frasco completo no lo tengo ahorita, pero lo consigo después de que me lo pidas. <span data-tiempo-pedido></span> El precio que ves es de referencia y te lo confirmo por WhatsApp antes de que pagues.</p>
+          </details>
+          <details>
+            <summary>¿Los decants son del perfume original?</summary>
+            <p>Sí. Salen directo de frascos originales que compro, y los paso a cada atomizador con jeringa.</p>
+          </details>
+          <details>
+            <summary>¿Qué diferencia hay entre el frasco normal y el premium?</summary>
+            <p>El perfume es el mismo. Cambia el atomizador: el premium es de aluminio y se ve y se siente mejor. En perfumes de diseñador ya va incluido.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Contacto -->
+      <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+        <div class="contacto-texto">
+          <h2 id="t-contacto">¿Dudas? Escríbeme.</h2>
+          <p>Si no sabes cuál escoger, cuéntame qué te gusta y te recomiendo. Respondo por WhatsApp y por Instagram.</p>
+          <ul class="contacto-lista">
+            <li>
+              <a href="#" data-whatsapp-directo>
+                <span class="contacto-tipo">WhatsApp</span>
+                <span class="contacto-valor" data-whatsapp-visible></span>
+              </a>
+            </li>
+            <li>
+              <a href="#" data-instagram target="_blank" rel="noopener">
+                <span class="contacto-tipo">Instagram</span>
+                <span class="contacto-valor" data-instagram-visible></span>
+              </a>
+            </li>
+            <li>
+              <span class="contacto-tipo">Dónde</span>
+              <span class="contacto-valor">Mérida, Yucatán</span>
+            </li>
+          </ul>
+        </div>
+        <a class="fotos-ig" href="#" data-instagram target="_blank" rel="noopener" aria-label="Ver más fotos en Instagram">
+          <img src="fotos/ig-1.jpg" alt="Foto de Iconic Scents en Instagram" loading="lazy" width="600" height="800" />
+          <img src="fotos/ig-2.jpg" alt="" loading="lazy" width="600" height="800" />
+          <img src="fotos/ig-3.jpg" alt="" loading="lazy" width="600" height="800" />
+        </a>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="pie-marca">
+        <img src="logo-is.png" alt="" width="20" height="33" loading="lazy" />
+        <span>ICONIC SCENTS</span>
+      </div>
+      <p class="pie-aviso">
+        Iconic Scents es un negocio independiente de Mérida. No tengo relación con ninguna de las marcas que vendo ni me
+        patrocinan: uso sus nombres solo para que sepas qué perfume es cada uno. Los decants los relleno yo desde frascos
+        originales, no son muestras de fábrica.
+      </p>
+      <p class="pie-legal">Precios en pesos mexicanos. El pago y la confirmación de cada pedido se hacen por WhatsApp.</p>
+    </footer>
+
+    <!-- Barra fija en celular -->
+    <div class="barra-pedido" id="barra-pedido">
+      <button type="button" class="barra-resumen" data-abrir-carrito data-destino-carrito aria-label="Ver mi pedido">
+        <span class="barra-piezas" id="barra-piezas">Tu pedido está vacío</span>
+        <span class="barra-total" id="barra-total">$0</span>
+      </button>
+      <a class="btn btn-whatsapp" id="barra-whatsapp" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /></svg>
+        <span>Escríbeme</span>
+      </a>
+    </div>
+
+    <!-- Carrito -->
+    <dialog class="panel-carrito" id="carrito" aria-labelledby="t-carrito">
+      <div class="carrito-cabeza">
+        <h2 id="t-carrito">Tu pedido</h2>
+        <button type="button" class="btn-icono" data-cerrar aria-label="Cerrar carrito">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="carrito-cuerpo" id="carrito-cuerpo"></div>
+    </dialog>
+
+    <!-- Vista rápida -->
+    <dialog class="modal" id="modal" aria-labelledby="modal-titulo">
+      <button type="button" class="btn-icono modal-cerrar" data-cerrar aria-label="Cerrar vista rápida">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <div id="modal-contenido"></div>
+    </dialog>
+
+    <div class="avisos" id="avisos" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

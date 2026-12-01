@@ -1,9 +1,10 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Iconic Scents — notas para agentes
 
-# This is NOT the Next.js you know
+Tienda estática hecha con Vite + HTML/CSS/JS sin framework.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+- Datos: `public/data/perfumes.json` y `public/data/discovery-sets.json`, generados con
+  `scripts/excel_a_json.py` desde el Excel del negocio. El script respeta marca/tipo/género editados a mano.
+- Configuración (WhatsApp, recargo premium, tiempo bajo pedido): `src/config.js`.
+- Fotos: `public/img/<nombre-del-perfume>.jpg`; se detectan solas (plugin en `vite.config.js`).
+- Reglas de contenido: no inventar notas, reseñas ni cifras; nunca decir "clon", "inspirado en" o
+  "alternativa a"; textos en español de México, sin guiones largos.
