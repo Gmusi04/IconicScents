@@ -57,6 +57,7 @@ El Excel no trae estos datos, así que viven aparte en `data/fichas.json`, una f
   "tipo": "árabe",
   "genero": "unisex",
   "familia": ["ámbar", "especiado", "dulce"],
+  "ocasiones": ["noche", "citas", "eventos"],
   "notas": {
     "salida": ["canela", "nuez moscada", "bergamota"],
     "corazon": ["dátiles", "praliné", "nardo"],
@@ -66,6 +67,7 @@ El Excel no trae estos datos, así que viven aparte en `data/fichas.json`, una f
 ```
 
 - `genero`: `hombre`, `mujer` o `unisex`.
+- `ocasiones`: en qué atajos de "¿Para cuándo lo quieres?" sale el perfume. Valores: `diario` (día a día y oficina), `calor` (calor y vacaciones), `citas`, `noche` (noche y fiesta) y `eventos` (eventos especiales). Los nombres y textos de cada ocasión están en `src/config.js` (`OCASIONES`).
 - Las notas salen de Parfumo y de tiendas que coinciden entre sí. Si no estás seguro de un perfume, deja `"notas": null` y la página no muestra esa parte.
 - Para que un perfume NO salga en la página aunque esté en tu Excel, su ficha lleva `"ocultar": true` (así está el Grey Vetiver).
 

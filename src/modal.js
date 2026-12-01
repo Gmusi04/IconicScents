@@ -1,6 +1,6 @@
 // Vista rápida de un perfume.
 import { estado, tieneDecants, tieneFrasco, premiumIncluido } from './store.js';
-import { ML_SOLO_VIDRIO } from './config.js';
+import { ML_SOLO_VIDRIO, OCASIONES } from './config.js';
 import { visual, botonFavorito, configDecant, configFrasco, estadoFrasco, pintarPrecios, familiaTexto } from './tarjeta.js';
 import { esc, dinero, bloquearScroll, sinMovimiento, TIPO_ETIQUETA, GENERO_ETIQUETA } from './util.js';
 
@@ -40,6 +40,7 @@ function contenido(p) {
     TIPO_ETIQUETA[p.tipo] && ['Tipo', TIPO_ETIQUETA[p.tipo]],
     GENERO_ETIQUETA[p.genero] && ['Para', p.genero === 'unisex' ? 'Él y ella' : GENERO_ETIQUETA[p.genero].replace('Para ', '')],
     p.familia?.length && ['Estilo', familiaTexto(p)],
+    p.ocasiones?.length && ['Ideal para', p.ocasiones.map((o) => OCASIONES.find((x) => x.id === o)?.nombre ?? o).join(' · ')],
   ].filter(Boolean);
   const pocos = tieneDecants(p) && p.mlDisponibles > 0 && p.mlDisponibles < 30;
 
@@ -53,6 +54,11 @@ function contenido(p) {
       ${tieneDecants(p) ? `<section class="modal-bloque" aria-label="Decant">
         <h3>Decant ${pocos ? '<span class="sello sello-pocos">Quedan pocos ml</span>' : ''}</h3>
         ${configDecant(p, { contexto: 'modal' })}
+        <div class="modal-frascos" aria-hidden="true">
+          ${premiumIncluido(p) ? '' : '<figure><img src="frascos/frasco-normal.jpg" alt="" loading="lazy"><figcaption>Normal</figcaption></figure>'}
+          <figure><img src="frascos/frasco-premium.jpg" alt="" loading="lazy"><figcaption>Premium</figcaption></figure>
+          ${p.precios[30] ? '<figure><img src="frascos/frasco-30ml.jpg" alt="" loading="lazy"><figcaption>30 ml</figcaption></figure>' : ''}
+        </div>
         <p class="modal-nota">${!p.precios[30] ? '' : premiumIncluido(p) ? 'En 5 y 10 ml el frasco premium de aluminio ya va incluido.' : 'El frasco premium es de aluminio y suma lo mismo en 5 o 10 ml.'} ${!p.precios[30] ? '' : ML_SOLO_VIDRIO.map((m) => `El de ${m} ml`).join(' y ')} va en frasco de vidrio.</p>
       </section>` : ''}
 

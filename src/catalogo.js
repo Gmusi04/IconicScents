@@ -8,7 +8,7 @@ import {
 } from './store.js';
 import { tarjeta, pintarPrecios } from './tarjeta.js';
 import { slug, esc, dinero, sinMovimiento, bloquearScroll, mayuscula, TIPO_ETIQUETA, GENERO_ETIQUETA } from './util.js';
-import { ESTILOS_FILTRO } from './config.js';
+import { ESTILOS_FILTRO, OCASIONES } from './config.js';
 
 const f = {
   modo: 'decant',
@@ -21,7 +21,7 @@ const f = {
   min: null,
   max: null,
   orden: 'relevancia',
-  ocasion: null,
+  ocasiones: new Set(),
 };
 
 const $ = (s) => document.querySelector(s);
@@ -50,10 +50,7 @@ function coincide(p, ignorar) {
   const precio = precioDe(p);
   if (f.min != null && precio < f.min) return false;
   if (f.max != null && precio > f.max) return false;
-  if (f.ocasion) {
-    const s = estado.setsPorId.get(f.ocasion);
-    if (!s?.perfumes.includes(p.id)) return false;
-  }
+  if (ignorar !== 'ocasion' && f.ocasiones.size && !(p.ocasiones ?? []).some((o) => f.ocasiones.has(o))) return false;
   return true;
 }
 
@@ -85,6 +82,7 @@ function contar() {
   };
   for (const t of ['diseñador', 'árabe', 'nicho']) poner(t, cuenta((p) => p.tipo === t, 'tipo'));
   for (const g of ['hombre', 'mujer', 'unisex']) poner(g, cuenta((p) => p.genero === g, 'genero'));
+  for (const o of OCASIONES) poner(`ocasion-${o.id}`, cuenta((p) => (p.ocasiones ?? []).includes(o.id), 'ocasion'));
   for (const e of ESTILOS_FILTRO) poner(`estilo-${e}`, cuenta((p) => (p.familia ?? []).includes(e), 'estilo'));
   poner('disponibles', cuenta((p) => disponibleEnCatalogo(p, f.modo), 'disponibles'));
   poner('favoritos', cuenta((p) => estado.favoritos.has(p.id), 'favoritos'));
@@ -94,10 +92,7 @@ function chips() {
   const c = [];
   const chip = (texto, accion) =>
     `<button type="button" class="chip" data-quitar="${accion}" aria-label="Quitar filtro: ${esc(texto)}">${esc(texto)} <span aria-hidden="true">×</span></button>`;
-  if (f.ocasion) {
-    const s = estado.setsPorId.get(f.ocasion);
-    c.push(chip(`Set ${s.nombre}`, 'ocasion'));
-  }
+  f.ocasiones.forEach((o) => c.push(chip(OCASIONES.find((x) => x.id === o)?.nombre ?? o, `ocasion:${o}`)));
   f.tipos.forEach((t) => c.push(chip(TIPO_ETIQUETA[t], `tipo:${t}`)));
   f.generos.forEach((g) => c.push(chip(GENERO_ETIQUETA[g], `genero:${g}`)));
   f.estilos.forEach((e) => c.push(chip(mayuscula(e), `estilo:${e}`)));
@@ -107,7 +102,7 @@ function chips() {
   if (f.max != null) c.push(chip(`Hasta ${dinero(f.max)}`, 'max'));
   if (c.length > 1) c.push(`<button type="button" class="chip chip-limpiar" data-quitar="todo">Quitar todo</button>`);
   $('#chips-activos').innerHTML = c.join('');
-  const activos = f.tipos.size + f.generos.size + f.estilos.size + f.disponibles + f.favoritos + (f.min != null) + (f.max != null);
+  const activos = f.tipos.size + f.generos.size + f.estilos.size + f.ocasiones.size + f.disponibles + f.favoritos + (f.min != null) + (f.max != null);
   const cont = $('#filtros-activos');
   cont.hidden = !activos;
   cont.textContent = activos;
@@ -127,7 +122,7 @@ function vacio() {
 // Una nota editorial que rompe la rejilla de vez en cuando.
 function notaEditorial() {
   return f.modo === 'frasco'
-    ? `<aside class="nota-rejilla"><p class="nota-rejilla-titulo">¿No está el que buscas?</p><p>Si tiene precio de frasco completo te lo consigo bajo pedido. Y si no aparece aquí, pregúntame por WhatsApp.</p></aside>`
+    ? `<aside class="nota-rejilla"><p class="nota-rejilla-titulo">¿No está el que buscas?</p><p>Si tiene precio de frasco completo te lo conseguimos bajo pedido. Y si no aparece aquí, pregúntanos por WhatsApp.</p></aside>`
     : `<aside class="nota-rejilla"><p class="nota-rejilla-titulo">¿Primera vez con un perfume?</p><p>Empieza con 5 ml. Si te enamora, el de 30 ml te sale más barato por mililitro.</p><a class="btn-texto" href="#t-comparador">Comparar tamaños</a></aside>`;
 }
 
@@ -169,6 +164,7 @@ function leerFormulario() {
   f.tipos = new Set(d.getAll('tipo'));
   f.generos = new Set(d.getAll('genero'));
   f.estilos = new Set(d.getAll('estilo'));
+  f.ocasiones = new Set(d.getAll('ocasion'));
   const num = (v) => (v === '' || v == null ? null : Math.max(0, Number(v)));
   f.min = num(d.get('min'));
   f.max = num(d.get('max'));
@@ -183,12 +179,13 @@ function escribirFormulario() {
   form.querySelectorAll('[name="tipo"]').forEach((i) => (i.checked = f.tipos.has(i.value)));
   form.querySelectorAll('[name="genero"]').forEach((i) => (i.checked = f.generos.has(i.value)));
   form.querySelectorAll('[name="estilo"]').forEach((i) => (i.checked = f.estilos.has(i.value)));
+  form.querySelectorAll('[name="ocasion"]').forEach((i) => (i.checked = f.ocasiones.has(i.value)));
   form.min.value = f.min ?? '';
   form.max.value = f.max ?? '';
 }
 
 function limpiar() {
-  Object.assign(f, { q: '', tipos: new Set(), generos: new Set(), estilos: new Set(), disponibles: false, favoritos: false, min: null, max: null, ocasion: null });
+  Object.assign(f, { q: '', tipos: new Set(), generos: new Set(), estilos: new Set(), ocasiones: new Set(), disponibles: false, favoritos: false, min: null, max: null });
   $('#buscar').value = '';
   escribirFormulario();
 }
@@ -213,7 +210,8 @@ export function cambiarModo(modo) {
 
 export function filtrarPorOcasion(setId) {
   limpiar();
-  f.ocasion = setId;
+  f.ocasiones = new Set([setId]);
+  escribirFormulario();
   cambiarModo('decant');
   document.getElementById('catalogo').scrollIntoView({ behavior: sinMovimiento() ? 'auto' : 'smooth' });
 }
@@ -229,6 +227,10 @@ export function verEnFrascos(id) {
 
 export function iniciarCatalogo() {
   const form = $('#filtros');
+  $('#opciones-ocasion').innerHTML = OCASIONES.map(
+    (o) =>
+      `<label class="opcion"><input type="checkbox" name="ocasion" value="${o.id}" /> <span>${esc(o.nombre)}</span> <span class="cuenta" data-cuenta="ocasion-${o.id}"></span></label>`,
+  ).join('');
   $('#opciones-estilo').innerHTML = ESTILOS_FILTRO.map(
     (e) =>
       `<label class="opcion"><input type="checkbox" name="estilo" value="${e}" /> <span>${mayuscula(e)}</span> <span class="cuenta" data-cuenta="estilo-${e}"></span></label>`,
@@ -301,7 +303,7 @@ export function iniciarCatalogo() {
     else if (k === 'tipo') f.tipos.delete(v);
     else if (k === 'genero') f.generos.delete(v);
     else if (k === 'estilo') f.estilos.delete(v);
-    else if (k === 'ocasion') f.ocasion = null;
+    else if (k === 'ocasion') f.ocasiones.delete(v);
     else f[k] = k === 'min' || k === 'max' ? null : false;
     escribirFormulario();
     pintar();

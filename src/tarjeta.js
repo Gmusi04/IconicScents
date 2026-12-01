@@ -86,7 +86,7 @@ export function configDecant(p, { contexto = 'tarjeta' } = {}) {
 
   if (!disponible) {
     return `<div class="config config-agotado" data-config="${p.id}">
-      <p class="agotado-nota">Se me acabó para decants.</p>
+      <p class="agotado-nota">Se nos acabó para decants.</p>
       ${tieneFrasco(p) ? `<button type="button" class="btn-texto" data-ver-frasco="${p.id}">Pídelo en frasco completo</button>` : ''}
     </div>`;
   }
@@ -117,7 +117,7 @@ export function configFrasco(p) {
   const sel = seleccion(p);
   const n = unidadesStock(p);
   return `<div class="config config-frasco" data-config-frasco="${p.id}">
-    <p class="frasco-nota">${n > 0 ? `${n === 1 ? 'Me queda 1 sellado' : `Me quedan ${n} sellados`}. Si pides más, el resto va bajo pedido.` : 'Lo consigo cuando me lo pidas. El precio es de referencia y te lo confirmo por WhatsApp.'}</p>
+    <p class="frasco-nota">${n > 0 ? `${n === 1 ? 'Nos queda 1 sellado' : `Nos quedan ${n} sellados`}. Si pides más, el resto va bajo pedido.` : 'Lo conseguimos cuando nos lo pidas. El precio es de referencia y te lo confirmamos por WhatsApp.'}</p>
     <div class="config-pie">
       <p class="precio precio-fijo">${dinero(p.frascoCompleto.precio)}</p>
       <div class="cantidad" role="group" aria-label="Cantidad">

@@ -22,6 +22,15 @@ export const TAMANOS = [5, 10, 30];
 // Tamaños que solo van en frasco de vidrio (sin opción premium de aluminio).
 export const ML_SOLO_VIDRIO = [30];
 
+// Ocasiones: cada perfume trae las suyas en data/fichas.json ("ocasiones").
+export const OCASIONES = [
+  { id: 'diario', nombre: 'Día a día y oficina', texto: 'Para llevar de diario sin cansar a nadie.' },
+  { id: 'calor', nombre: 'Calor y vacaciones', texto: 'Frescos, para el clima de Mérida y la playa.' },
+  { id: 'citas', nombre: 'Citas', texto: 'Para cuando quieres que se acerquen.' },
+  { id: 'noche', nombre: 'Noche y fiesta', texto: 'Más dulces e intensos, para salir.' },
+  { id: 'eventos', nombre: 'Eventos especiales', texto: 'Bodas, graduaciones y ocasiones formales.' },
+];
+
 // Estilos que aparecen como filtro en el catálogo (salen de la "familia" de cada ficha).
 export const ESTILOS_FILTRO = ['fresco', 'dulce', 'afrutado', 'amaderado', 'especiado', 'floral', 'acuático', 'cítrico', 'aromático'];
 

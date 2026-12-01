@@ -1881,6 +1881,46 @@ main > section.como {
   display: grid;
   gap: 20px;
 }
+.frasco-foto {
+  background: #fff;
+  border-radius: var(--radio);
+  height: 220px;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.frasco-foto img {
+  height: 184px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.modal-frascos {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.modal-frascos figure {
+  margin: 0;
+  flex: 1;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  padding: 8px 6px 6px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.modal-frascos img {
+  height: 70px;
+  width: auto;
+}
+.modal-frascos figcaption {
+  font-size: 0.72rem;
+  color: var(--gris);
+  font-weight: 600;
+}
 .frascos-explica h3 {
   font-size: 1.3rem;
   margin-bottom: 4px;
@@ -1902,9 +1942,7 @@ main > section.como {
     margin-top: 96px;
   }
   .como-notas {
-    grid-template-columns: 1.2fr 1fr;
-    align-items: start;
-    gap: 64px;
+    gap: 48px;
   }
   .frascos-explica {
     grid-template-columns: repeat(3, 1fr);

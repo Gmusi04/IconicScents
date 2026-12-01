@@ -6,6 +6,7 @@
     "tipo": "árabe",
     "genero": "mujer",
     "familia": ["afrutado", "dulce", "floral"],
+    "ocasiones": ["noche", "citas", "diario"],
     "notas": {
       "salida": ["mandarina", "bergamota", "toronja"],
       "corazon": ["grosella negra", "frambuesa"],
@@ -19,6 +20,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["fresco", "verde", "afrutado"],
+    "ocasiones": ["eventos", "calor", "diario"],
     "notas": {
       "salida": ["manzana verde", "bergamota", "mandarina"],
       "corazon": ["cashmeran", "cedro", "petitgrain", "violeta"],
@@ -32,6 +34,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["fresco", "acuático", "cítrico"],
+    "ocasiones": ["diario", "calor"],
     "notas": {
       "salida": ["menta", "grosella negra", "limón", "pimienta rosa"],
       "corazon": ["manzana", "cedro", "incienso"],
@@ -45,6 +48,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["dulce", "afrutado", "gourmand"],
+    "ocasiones": ["noche", "citas"],
     "notas": {
       "salida": ["manzana", "canela", "lavanda", "bergamota"],
       "corazon": ["azahar", "lirio de los valles"],
@@ -58,6 +62,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["afrutado", "dulce", "amaderado"],
+    "ocasiones": ["noche", "citas", "eventos"],
     "notas": {
       "salida": ["piña", "manzana verde", "mandarina"],
       "corazon": ["vainilla", "cedro", "musgo de roble"],
@@ -71,6 +76,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["fresco", "acuático", "afrutado"],
+    "ocasiones": ["calor", "diario"],
     "notas": {
       "salida": ["naranja", "frutos rojos", "sandía"],
       "corazon": ["jazmín", "lirio de los valles"],
@@ -84,6 +90,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["fresco", "cítrico"],
+    "ocasiones": ["calor", "diario"],
     "notas": {
       "salida": ["bergamota", "jengibre", "petitgrain"],
       "corazon": ["té negro", "geranio", "incienso"],
@@ -97,6 +104,7 @@
     "tipo": "árabe",
     "genero": "mujer",
     "familia": ["dulce", "afrutado", "cremoso"],
+    "ocasiones": ["calor", "noche", "citas"],
     "notas": {
       "salida": ["bayas", "notas verdes"],
       "corazon": ["coco", "lactona", "azahar", "nenúfar"],
@@ -110,6 +118,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["dulce", "afrutado", "cítrico"],
+    "ocasiones": ["calor", "diario", "citas"],
     "notas": {
       "salida": ["bergamota", "limón", "naranja"],
       "corazon": ["notas afrutadas"],
@@ -123,6 +132,7 @@
     "tipo": "diseñador",
     "genero": "hombre",
     "familia": ["acuático", "aromático", "fresco"],
+    "ocasiones": ["calor", "diario", "eventos"],
     "notas": {
       "salida": ["limón", "romero"],
       "corazon": ["pimienta rosa", "nenúfar"],
@@ -136,6 +146,7 @@
     "tipo": "diseñador",
     "genero": "hombre",
     "familia": ["acuático", "fresco", "cítrico"],
+    "ocasiones": ["calor", "diario"],
     "notas": {
       "salida": ["mandarina", "petitgrain"],
       "corazon": ["algas marinas", "santolina"],
@@ -149,6 +160,7 @@
     "tipo": "diseñador",
     "genero": "mujer",
     "familia": ["fresco", "cítrico", "floral"],
+    "ocasiones": ["calor", "diario", "citas"],
     "notas": {
       "salida": ["cítricos", "cedro"],
       "corazon": ["jazmín", "jacinto de agua", "pimienta rosa"],
@@ -162,6 +174,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["fresco", "cítrico"],
+    "ocasiones": ["noche", "diario", "calor"],
     "notas": {
       "salida": ["toronja", "limón", "menta", "cilantro", "pimienta rosa"],
       "corazon": ["nuez moscada", "jengibre", "jazmín", "melón"],
@@ -175,6 +188,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["cítrico", "ahumado", "afrutado"],
+    "ocasiones": ["diario", "eventos", "noche"],
     "notas": {
       "salida": ["limón", "bergamota", "grosella negra", "piña", "manzana"],
       "corazon": ["abedul", "jazmín", "rosa"],
@@ -188,6 +202,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["fresco", "acuático", "afrutado"],
+    "ocasiones": ["eventos", "calor", "diario"],
     "notas": {
       "salida": ["notas marinas", "frutos rojos", "bergamota"],
       "corazon": ["sándalo", "violeta", "maderas blancas"],
@@ -201,6 +216,7 @@
     "tipo": "diseñador",
     "genero": "mujer",
     "familia": ["floral", "afrutado"],
+    "ocasiones": ["citas", "diario"],
     "notas": null
   },
   "Eter Arabian Sky": {
@@ -210,6 +226,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["cítrico", "amaderado", "cuero"],
+    "ocasiones": ["calor", "diario", "eventos"],
     "notas": {
       "salida": ["toronja", "bergamota", "limón", "naranja", "pimienta", "piña"],
       "corazon": ["caramelo", "geranio", "lavanda", "ylang-ylang"],
@@ -223,6 +240,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["afrutado", "dulce", "ámbar"],
+    "ocasiones": ["noche", "citas"],
     "notas": {
       "salida": ["bergamota", "naranja sanguina", "cardamomo"],
       "corazon": ["manzana roja", "margarita", "durazno", "rosa"],
@@ -236,6 +254,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["cítrico", "afrutado", "dulce"],
+    "ocasiones": ["eventos", "calor", "diario"],
     "notas": {
       "salida": ["bergamota", "lima", "naranja"],
       "corazon": ["notas afrutadas"],
@@ -252,6 +271,7 @@
     "tipo": "árabe",
     "genero": "mujer",
     "familia": ["floral", "cremoso", "afrutado"],
+    "ocasiones": ["citas", "noche", "diario"],
     "notas": {
       "salida": ["bergamota", "zarzamora", "pimienta rosa"],
       "corazon": ["ciprés", "rosa", "maderas"],
@@ -265,6 +285,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["dulce", "afrutado"],
+    "ocasiones": ["calor", "noche", "citas"],
     "notas": {
       "salida": ["piña", "ciprés", "iris", "jengibre"],
       "corazon": ["coco", "notas amaderadas"],
@@ -278,6 +299,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["afrutado", "dulce", "floral"],
+    "ocasiones": ["noche", "citas", "diario"],
     "notas": {
       "salida": ["bergamota", "durazno", "pimienta rosa"],
       "corazon": ["jazmín", "azahar", "nardo"],
@@ -291,6 +313,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["afrutado", "fresco", "cítrico"],
+    "ocasiones": ["diario", "calor"],
     "notas": {
       "salida": ["jengibre", "mandarina", "menta", "bergamota"],
       "corazon": ["pera", "azahar"],
@@ -304,6 +327,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["especiado", "ámbar", "amaderado"],
+    "ocasiones": ["noche", "citas", "eventos"],
     "notas": {
       "salida": ["pimienta negra", "piña", "tabaco"],
       "corazon": ["café", "pachulí", "iris"],
@@ -317,6 +341,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["especiado", "dulce", "amaderado"],
+    "ocasiones": ["noche", "citas", "eventos"],
     "notas": {
       "salida": ["pimienta rosa", "toronja", "azafrán"],
       "corazon": ["vainilla", "cedro", "tabaco"],
@@ -330,6 +355,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["dulce", "atalcado", "especiado"],
+    "ocasiones": ["noche", "citas", "eventos"],
     "notas": {
       "salida": ["canela", "mandarina", "lavanda"],
       "corazon": ["iris", "mahonial", "benjuí", "ciprés"],
@@ -343,6 +369,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["especiado", "aromático"],
+    "ocasiones": ["noche", "citas", "eventos"],
     "notas": {
       "salida": ["cardamomo", "bergamota", "canela", "pimienta"],
       "corazon": ["tabaco", "geranio", "lavanda"],
@@ -356,6 +383,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["ámbar", "especiado", "dulce"],
+    "ocasiones": ["noche", "citas", "eventos"],
     "notas": {
       "salida": ["canela", "nuez moscada", "bergamota"],
       "corazon": ["dátiles", "praliné", "nardo"],
@@ -369,6 +397,7 @@
     "tipo": "árabe",
     "genero": "mujer",
     "familia": ["dulce", "afrutado", "cremoso"],
+    "ocasiones": ["noche", "citas"],
     "notas": {
       "salida": ["heliotropo", "orquídea", "mandarina"],
       "corazon": ["notas gourmand", "frutas tropicales"],
@@ -382,6 +411,7 @@
     "tipo": "árabe",
     "genero": "mujer",
     "familia": ["dulce", "afrutado", "cremoso"],
+    "ocasiones": ["calor", "noche", "citas"],
     "notas": {
       "salida": ["mango", "coco", "maracuyá"],
       "corazon": ["azahar", "heliotropo", "jazmín"],
@@ -395,6 +425,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["dulce", "gourmand"],
+    "ocasiones": ["noche", "citas"],
     "notas": {
       "salida": ["azahar", "cardamomo", "canela", "bergamota"],
       "corazon": ["vainilla bourbon", "elemí"],
@@ -408,6 +439,7 @@
     "tipo": "nicho",
     "genero": "unisex",
     "familia": ["fresco", "acuático", "almizclado"],
+    "ocasiones": ["calor", "diario"],
     "notas": {
       "salida": ["toronja", "hierbas", "grosella negra"],
       "corazon": ["agua de mar", "madera flotante", "azahar", "sal"],
@@ -421,6 +453,7 @@
     "tipo": "diseñador",
     "genero": "hombre",
     "familia": ["fresco", "aromático", "amaderado"],
+    "ocasiones": ["diario", "eventos", "calor"],
     "notas": {
       "salida": ["bergamota", "cítricos", "lavanda"],
       "corazon": ["cedro blanco", "jazmín", "rosa"],
@@ -434,6 +467,7 @@
     "tipo": "diseñador",
     "genero": "hombre",
     "familia": ["fresco", "verde", "acuático"],
+    "ocasiones": ["diario", "calor"],
     "notas": {
       "salida": ["manzana", "hojas verdes"],
       "corazon": ["loto", "mimosa"],
@@ -447,6 +481,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["amaderado", "aromático"],
+    "ocasiones": ["eventos", "diario"],
     "notas": {
       "salida": ["azafrán", "vainilla", "jazmín"],
       "corazon": ["lavanda", "cedro", "ámbar"],
@@ -460,6 +495,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["afrutado", "fresco", "dulce"],
+    "ocasiones": ["calor", "diario", "citas"],
     "notas": {
       "salida": ["manzana", "lavanda", "bergamota"],
       "corazon": ["sandía", "cedro", "cálamo"],
@@ -473,6 +509,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["fresco", "cítrico", "acuático"],
+    "ocasiones": ["calor", "diario"],
     "notas": {
       "salida": ["artemisa", "naranja", "toronja"],
       "corazon": ["menta", "lavanda"],
@@ -486,6 +523,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["dulce", "afrutado"],
+    "ocasiones": ["noche", "citas"],
     "notas": {
       "salida": ["mandarina", "naranja", "salvia", "azafrán"],
       "corazon": ["caramelo", "haba tonka", "tagetes"],
@@ -499,6 +537,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["fresco", "cítrico", "afrutado"],
+    "ocasiones": ["diario", "calor"],
     "notas": {
       "salida": ["limón", "bergamota", "jengibre", "naranja", "menta"],
       "corazon": ["geranio", "enebro", "piña", "salvia", "bayas"],
@@ -512,6 +551,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["afrutado", "amaderado"],
+    "ocasiones": ["eventos", "noche"],
     "notas": {
       "salida": ["piña", "azafrán"],
       "corazon": ["bálsamo de abeto", "jazmín"],
@@ -525,6 +565,7 @@
     "tipo": "diseñador",
     "genero": "hombre",
     "familia": ["fresco", "aromático", "amaderado"],
+    "ocasiones": ["diario", "calor", "eventos"],
     "notas": {
       "salida": ["lavanda", "toronja", "manzana"],
       "corazon": ["geranio", "azahar", "salvia"],
@@ -538,6 +579,7 @@
     "tipo": "árabe",
     "genero": "mujer",
     "familia": ["dulce", "afrutado", "floral"],
+    "ocasiones": ["citas", "noche", "diario"],
     "notas": {
       "salida": ["toronja", "manzana", "granada"],
       "corazon": ["iris", "jazmín sambac", "cítricos"],
@@ -551,6 +593,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["fresco", "afrutado", "acuático"],
+    "ocasiones": ["calor", "diario"],
     "notas": {
       "salida": ["bergamota", "manzana", "pera", "limón", "piña", "canela"],
       "corazon": ["azahar", "ciruela", "cardamomo", "melón", "violeta"],
@@ -564,6 +607,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["fresco", "afrutado"],
+    "ocasiones": ["calor", "diario"],
     "notas": {
       "salida": ["manzana", "bergamota", "limón", "anís estrellado"],
       "corazon": ["notas marinas", "acorde helado", "ciruela", "azahar", "cardamomo"],
@@ -577,6 +621,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["afrutado", "fresco", "verde"],
+    "ocasiones": ["calor", "diario"],
     "notas": {
       "salida": ["hoja de higo", "agua de coco", "jengibre"],
       "corazon": ["higo", "coco", "menta"],
@@ -590,6 +635,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["cítrico", "fresco", "cremoso"],
+    "ocasiones": ["calor", "diario", "citas"],
     "notas": {
       "salida": ["lima", "coco", "bergamota", "mandarina"],
       "corazon": ["jengibre", "hibisco", "jazmín", "ylang-ylang"],
@@ -603,6 +649,7 @@
     "tipo": "árabe",
     "genero": "mujer",
     "familia": ["floral", "afrutado", "dulce"],
+    "ocasiones": ["citas", "noche", "diario"],
     "notas": {
       "salida": ["grosella negra", "bergamota", "pimienta rosa"],
       "corazon": ["jazmín", "violeta", "rosa", "frambuesa"],
@@ -616,6 +663,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["amaderado", "atalcado"],
+    "ocasiones": ["eventos", "diario"],
     "notas": {
       "salida": ["violeta", "cardamomo"],
       "corazon": ["iris", "ámbar"],
@@ -629,6 +677,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["afrutado", "fresco", "amaderado"],
+    "ocasiones": ["calor", "diario", "eventos"],
     "notas": {
       "salida": ["piña", "manzana", "bergamota", "flores blancas"],
       "corazon": ["abedul", "ámbar", "azahar"],
@@ -642,6 +691,7 @@
     "tipo": "árabe",
     "genero": "mujer",
     "familia": ["floral", "terroso", "especiado"],
+    "ocasiones": ["citas", "noche", "eventos"],
     "notas": {
       "salida": ["cítricos", "pimienta rosa"],
       "corazon": ["rosa", "especias"],
@@ -655,6 +705,7 @@
     "tipo": "árabe",
     "genero": "hombre",
     "familia": ["dulce", "gourmand", "especiado"],
+    "ocasiones": ["noche", "citas", "diario"],
     "notas": {
       "salida": ["cardamomo", "lavanda"],
       "corazon": ["pimienta negra", "especias"],
@@ -668,6 +719,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["fresco", "afrutado", "cítrico"],
+    "ocasiones": ["calor", "diario"],
     "notas": {
       "salida": ["pera", "toronja rosa", "bergamota", "mandarina"],
       "corazon": ["manzana", "cedro", "azahar"],
@@ -681,6 +733,7 @@
     "tipo": "diseñador",
     "genero": "hombre",
     "familia": ["dulce", "aromático", "amaderado"],
+    "ocasiones": ["noche", "citas", "eventos"],
     "notas": {
       "salida": ["vainilla"],
       "corazon": ["lavanda"],
@@ -694,6 +747,7 @@
     "tipo": "árabe",
     "genero": "unisex",
     "familia": ["afrutado", "especiado"],
+    "ocasiones": ["noche", "citas", "eventos"],
     "notas": {
       "salida": ["mango", "jengibre", "limón", "ruibarbo"],
       "corazon": ["jazmín", "pimienta rosa", "praliné", "violeta"],
@@ -707,6 +761,7 @@
     "tipo": "diseñador",
     "genero": "mujer",
     "familia": ["floral", "aromático"],
+    "ocasiones": ["eventos", "citas", "diario"],
     "notas": {
       "salida": ["mandarina", "lavanda", "grosella negra", "petitgrain"],
       "corazon": ["lavanda", "azahar", "jazmín"],

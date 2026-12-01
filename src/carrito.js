@@ -81,10 +81,10 @@ function notaEnvio(entrega) {
     const falta = ENVIO_GRATIS_DESDE - totalCarrito();
     return falta <= 0
       ? 'Tu envío en Mérida va gratis.'
-      : `Te faltan ${dinero(falta)} para envío gratis en Mérida. Si no, te digo el costo según tu zona.`;
+      : `Te faltan ${dinero(falta)} para envío gratis en Mérida. Si no, te decimos el costo según tu zona.`;
   }
-  if (entrega === 'republica') return 'El envío a otras ciudades tiene costo extra; te lo confirmo por WhatsApp. Pon tu ciudad en las notas.';
-  return 'Te paso la dirección por WhatsApp.';
+  if (entrega === 'republica') return 'El envío a otras ciudades tiene costo extra; te lo confirmamos por WhatsApp. Pon tu ciudad en las notas.';
+  return 'Te pasamos la dirección por WhatsApp.';
 }
 
 const frasesVacio = [
@@ -102,7 +102,7 @@ function pintarCuerpo() {
       <p class="carrito-vacio-titulo">${frase}</p>
       <p>Escoge un perfume, elige el tamaño y aparece aquí.</p>
       <a class="btn btn-verde" href="#catalogo" data-cerrar>Ir al catálogo</a>
-      <a class="btn-texto" href="${enlaceWhatsApp('Hola, tengo una duda sobre los perfumes.')}" target="_blank" rel="noopener">O pregúntame por WhatsApp</a>
+      <a class="btn-texto" href="${enlaceWhatsApp('Hola, tengo una duda sobre los perfumes.')}" target="_blank" rel="noopener">O pregúntanos por WhatsApp</a>
     </div>`;
     return;
   }
@@ -113,7 +113,7 @@ function pintarCuerpo() {
       <p>Total</p>
       <p class="carrito-total-valor">${dinero(totalCarrito())}</p>
     </div>
-    ${hayBajoPedido() ? `<p class="aviso-pedido">Llevas frascos bajo pedido: el total final te lo confirmo por WhatsApp.${TIEMPO_BAJO_PEDIDO ? ` Los consigo en ${esc(TIEMPO_BAJO_PEDIDO)}, a veces antes.` : ''}</p>` : ''}
+    ${hayBajoPedido() ? `<p class="aviso-pedido">Llevas frascos bajo pedido: el total final te lo confirmamos por WhatsApp.${TIEMPO_BAJO_PEDIDO ? ` Los conseguimos en ${esc(TIEMPO_BAJO_PEDIDO)}, a veces antes.` : ''}</p>` : ''}
     <form class="pedido" id="form-pedido" novalidate>
       <p class="pedido-titulo">Para mandar tu pedido</p>
       <label class="campo">
@@ -185,7 +185,7 @@ function pintarResumenes() {
   $('#barra-total').textContent = total;
   $('#barra-piezas').textContent = n ? `${n} ${n === 1 ? 'producto' : 'productos'}` : 'Tu pedido está vacío';
   const wa = $('#barra-whatsapp');
-  wa.querySelector('span').textContent = n ? 'Pedir por WhatsApp' : 'Escríbeme';
+  wa.querySelector('span').textContent = n ? 'Pedir por WhatsApp' : 'Escríbenos';
   wa.href = n ? '#pedido' : enlaceWhatsApp('Hola, tengo una duda sobre los perfumes.');
   if (n) wa.removeAttribute('target');
   else Object.assign(wa, { target: '_blank', rel: 'noopener' });

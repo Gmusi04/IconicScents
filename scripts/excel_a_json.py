@@ -13,7 +13,7 @@ Qué se toma del Excel cada vez que lo corres:
   - Discovery sets (precio, para quién, ocasión, perfumes) -> hoja "Discovery Sets"
   - Orden de "lo que más se lleva"                     -> hoja "Ventas" (solo el orden, no las cantidades)
 
-Marca, tipo, género, familia y notas NO vienen en el Excel: salen de
+Marca, tipo, género, familia, ocasiones y notas NO vienen en el Excel: salen de
 data/fichas.json (una ficha por perfume, con el mismo nombre que en el Excel).
 Un perfume con "ocultar": true en su ficha no se publica en la página.
 
@@ -165,6 +165,7 @@ def main():
             "tipo": ficha.get("tipo", ""),
             "genero": ficha.get("genero", ""),
             "familia": ficha.get("familia", []),
+            "ocasiones": ficha.get("ocasiones", []),
             "notas": ficha.get("notas"),
             "precios": precios,
             "mlDisponibles": iv.get("mlRestantes", 0) if n in inv else 0,

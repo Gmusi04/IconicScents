@@ -1,5 +1,5 @@
 // Portada, ocasiones, más vendidos, comparador de tamaños y discovery sets.
-import { MENSAJES_BARRA, NEGOCIO, PREMIUM_EXTRA, TAMANOS, TIEMPO_BAJO_PEDIDO, FORMAS_DE_PAGO, ENVIO_GRATIS_DESDE } from './config.js';
+import { OCASIONES, MENSAJES_BARRA, NEGOCIO, PREMIUM_EXTRA, TAMANOS, TIEMPO_BAJO_PEDIDO, FORMAS_DE_PAGO, ENVIO_GRATIS_DESDE } from './config.js';
 import { estado, precioDesde, unidadesStock, hayDecantDisponible, setDisponible, agregarSet, tamanoEnInventario } from './store.js';
 import { tarjeta, pintarPrecios } from './tarjeta.js';
 import { enlaceWhatsApp } from './whatsapp.js';
@@ -35,8 +35,8 @@ export function textosFijos() {
   document.querySelectorAll('[data-tiempo-pedido]').forEach(
     (e) =>
       (e.textContent = TIEMPO_BAJO_PEDIDO
-        ? `Normalmente lo consigo en ${TIEMPO_BAJO_PEDIDO}, a veces antes.`
-        : 'El tiempo de entrega te lo confirmo por WhatsApp según el perfume.'),
+        ? `Normalmente lo conseguimos en ${TIEMPO_BAJO_PEDIDO}, a veces antes.`
+        : 'El tiempo de entrega te lo confirmamos por WhatsApp según el perfume.'),
   );
   const pagos = FORMAS_DE_PAGO.length > 1 ? `${FORMAS_DE_PAGO.slice(0, -1).join(', ')} o ${FORMAS_DE_PAGO.at(-1)}` : FORMAS_DE_PAGO[0];
   document.querySelectorAll('[data-formas-pago]').forEach((e) => (e.textContent = pagos));
@@ -73,16 +73,14 @@ export const nombreCorto = (s) => s.nombre.replace(/\s+(Hombre|Mujer)$/, '');
 
 export function ocasiones(alElegir) {
   const cont = $('#ocasiones');
-  cont.innerHTML = estado.sets
-    .map((s, i) => {
-      return `<button type="button" class="ocasion ocasion-${i % 4}" data-ocasion="${s.id}">
-        <span class="ocasion-para">${esc(s.para === 'Hombre' ? 'Para él' : s.para === 'Mujer' ? 'Para ella' : s.para)}</span>
-        <span class="ocasion-nombre">${esc(nombreCorto(s))}</span>
-        <span class="ocasion-extra">${esc(s.ocasion)}</span>
-        <span class="ocasion-cuenta">${s.perfumes.length} perfumes <span aria-hidden="true">→</span></span>
+  cont.innerHTML = OCASIONES.map((o, i) => {
+    const n = estado.perfumes.filter((p) => (p.ocasiones ?? []).includes(o.id)).length;
+    return `<button type="button" class="ocasion ocasion-${i % 4}" data-ocasion="${o.id}">
+        <span class="ocasion-nombre">${esc(o.nombre)}</span>
+        <span class="ocasion-extra">${esc(o.texto)}</span>
+        <span class="ocasion-cuenta">${n} perfumes <span aria-hidden="true">→</span></span>
       </button>`;
-    })
-    .join('');
+  }).join('');
   cont.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ocasion]');
     if (b) alElegir(b.dataset.ocasion);

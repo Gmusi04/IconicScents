@@ -11,6 +11,10 @@
       "acuático",
       "cítrico"
     ],
+    "ocasiones": [
+      "diario",
+      "calor"
+    ],
     "notas": {
       "salida": [
         "menta",
@@ -54,6 +58,11 @@
       "dulce",
       "floral"
     ],
+    "ocasiones": [
+      "noche",
+      "citas",
+      "diario"
+    ],
     "notas": {
       "salida": [
         "mandarina",
@@ -93,6 +102,10 @@
       "dulce",
       "afrutado",
       "gourmand"
+    ],
+    "ocasiones": [
+      "noche",
+      "citas"
     ],
     "notas": {
       "salida": [
@@ -136,6 +149,11 @@
       "dulce",
       "amaderado"
     ],
+    "ocasiones": [
+      "noche",
+      "citas",
+      "eventos"
+    ],
     "notas": {
       "salida": [
         "piña",
@@ -177,6 +195,11 @@
       "cítrico",
       "fresco",
       "cremoso"
+    ],
+    "ocasiones": [
+      "calor",
+      "diario",
+      "citas"
     ],
     "notas": {
       "salida": [
@@ -221,6 +244,11 @@
       "verde",
       "afrutado"
     ],
+    "ocasiones": [
+      "eventos",
+      "calor",
+      "diario"
+    ],
     "notas": {
       "salida": [
         "manzana verde",
@@ -262,6 +290,11 @@
       "afrutado",
       "dulce",
       "floral"
+    ],
+    "ocasiones": [
+      "noche",
+      "citas",
+      "diario"
     ],
     "notas": {
       "salida": [
@@ -305,6 +338,10 @@
       "fresco",
       "cítrico"
     ],
+    "ocasiones": [
+      "calor",
+      "diario"
+    ],
     "notas": {
       "salida": [
         "mandarina",
@@ -339,6 +376,10 @@
       "afrutado",
       "dulce",
       "ámbar"
+    ],
+    "ocasiones": [
+      "noche",
+      "citas"
     ],
     "notas": {
       "salida": [
@@ -381,6 +422,10 @@
       "fresco",
       "cítrico"
     ],
+    "ocasiones": [
+      "diario",
+      "calor"
+    ],
     "notas": {
       "salida": [
         "jengibre",
@@ -421,6 +466,11 @@
       "especiado",
       "ámbar",
       "amaderado"
+    ],
+    "ocasiones": [
+      "noche",
+      "citas",
+      "eventos"
     ],
     "notas": {
       "salida": [
@@ -465,6 +515,11 @@
       "dulce",
       "amaderado"
     ],
+    "ocasiones": [
+      "noche",
+      "citas",
+      "eventos"
+    ],
     "notas": {
       "salida": [
         "pimienta rosa",
@@ -507,6 +562,11 @@
       "cítrico",
       "floral"
     ],
+    "ocasiones": [
+      "calor",
+      "diario",
+      "citas"
+    ],
     "notas": {
       "salida": [
         "cítricos",
@@ -545,6 +605,11 @@
     "familia": [
       "fresco",
       "cítrico"
+    ],
+    "ocasiones": [
+      "noche",
+      "diario",
+      "calor"
     ],
     "notas": {
       "salida": [
@@ -593,6 +658,11 @@
       "ahumado",
       "afrutado"
     ],
+    "ocasiones": [
+      "diario",
+      "eventos",
+      "noche"
+    ],
     "notas": {
       "salida": [
         "limón",
@@ -637,6 +707,11 @@
       "acuático",
       "afrutado"
     ],
+    "ocasiones": [
+      "eventos",
+      "calor",
+      "diario"
+    ],
     "notas": {
       "salida": [
         "notas marinas",
@@ -677,6 +752,11 @@
       "cítrico",
       "amaderado",
       "cuero"
+    ],
+    "ocasiones": [
+      "calor",
+      "diario",
+      "eventos"
     ],
     "notas": {
       "salida": [
@@ -726,6 +806,11 @@
       "afrutado",
       "dulce"
     ],
+    "ocasiones": [
+      "eventos",
+      "calor",
+      "diario"
+    ],
     "notas": {
       "salida": [
         "bergamota",
@@ -761,6 +846,11 @@
       "dulce",
       "afrutado",
       "floral"
+    ],
+    "ocasiones": [
+      "citas",
+      "noche",
+      "diario"
     ],
     "notas": {
       "salida": [
@@ -802,6 +892,10 @@
       "fresco",
       "afrutado",
       "acuático"
+    ],
+    "ocasiones": [
+      "calor",
+      "diario"
     ],
     "notas": {
       "salida": [
@@ -851,6 +945,10 @@
       "fresco",
       "afrutado"
     ],
+    "ocasiones": [
+      "calor",
+      "diario"
+    ],
     "notas": {
       "salida": [
         "manzana",
@@ -896,6 +994,10 @@
       "fresco",
       "verde"
     ],
+    "ocasiones": [
+      "calor",
+      "diario"
+    ],
     "notas": {
       "salida": [
         "hoja de higo",
@@ -936,6 +1038,11 @@
       "dulce",
       "atalcado",
       "especiado"
+    ],
+    "ocasiones": [
+      "noche",
+      "citas",
+      "eventos"
     ],
     "notas": {
       "salida": [
@@ -982,6 +1089,11 @@
       "cremoso",
       "afrutado"
     ],
+    "ocasiones": [
+      "citas",
+      "noche",
+      "diario"
+    ],
     "notas": {
       "salida": [
         "bergamota",
@@ -1021,6 +1133,11 @@
     "familia": [
       "dulce",
       "afrutado"
+    ],
+    "ocasiones": [
+      "calor",
+      "noche",
+      "citas"
     ],
     "notas": {
       "salida": [
@@ -1064,6 +1181,11 @@
       "afrutado",
       "cremoso"
     ],
+    "ocasiones": [
+      "calor",
+      "noche",
+      "citas"
+    ],
     "notas": {
       "salida": [
         "bayas",
@@ -1103,6 +1225,11 @@
     "familia": [
       "especiado",
       "aromático"
+    ],
+    "ocasiones": [
+      "noche",
+      "citas",
+      "eventos"
     ],
     "notas": {
       "salida": [
@@ -1147,6 +1274,10 @@
       "acuático",
       "afrutado"
     ],
+    "ocasiones": [
+      "calor",
+      "diario"
+    ],
     "notas": {
       "salida": [
         "naranja",
@@ -1186,6 +1317,11 @@
       "ámbar",
       "especiado",
       "dulce"
+    ],
+    "ocasiones": [
+      "noche",
+      "citas",
+      "eventos"
     ],
     "notas": {
       "salida": [
@@ -1230,6 +1366,11 @@
       "afrutado",
       "cítrico"
     ],
+    "ocasiones": [
+      "calor",
+      "diario",
+      "citas"
+    ],
     "notas": {
       "salida": [
         "bergamota",
@@ -1268,6 +1409,11 @@
       "fresco",
       "aromático",
       "amaderado"
+    ],
+    "ocasiones": [
+      "diario",
+      "eventos",
+      "calor"
     ],
     "notas": {
       "salida": [
@@ -1308,6 +1454,11 @@
     "familia": [
       "floral",
       "aromático"
+    ],
+    "ocasiones": [
+      "eventos",
+      "citas",
+      "diario"
     ],
     "notas": {
       "salida": [
@@ -1351,6 +1502,10 @@
       "dulce",
       "gourmand"
     ],
+    "ocasiones": [
+      "noche",
+      "citas"
+    ],
     "notas": {
       "salida": [
         "azahar",
@@ -1392,6 +1547,10 @@
       "fresco",
       "cítrico"
     ],
+    "ocasiones": [
+      "calor",
+      "diario"
+    ],
     "notas": {
       "salida": [
         "bergamota",
@@ -1431,6 +1590,10 @@
     "familia": [
       "amaderado",
       "aromático"
+    ],
+    "ocasiones": [
+      "eventos",
+      "diario"
     ],
     "notas": {
       "salida": [
@@ -1473,6 +1636,11 @@
       "fresco",
       "dulce"
     ],
+    "ocasiones": [
+      "calor",
+      "diario",
+      "citas"
+    ],
     "notas": {
       "salida": [
         "manzana",
@@ -1514,6 +1682,10 @@
       "cítrico",
       "acuático"
     ],
+    "ocasiones": [
+      "calor",
+      "diario"
+    ],
     "notas": {
       "salida": [
         "artemisa",
@@ -1552,6 +1724,10 @@
     "familia": [
       "dulce",
       "afrutado"
+    ],
+    "ocasiones": [
+      "noche",
+      "citas"
     ],
     "notas": {
       "salida": [
@@ -1594,6 +1770,10 @@
       "fresco",
       "cítrico",
       "afrutado"
+    ],
+    "ocasiones": [
+      "diario",
+      "calor"
     ],
     "notas": {
       "salida": [
@@ -1640,6 +1820,10 @@
       "afrutado",
       "amaderado"
     ],
+    "ocasiones": [
+      "eventos",
+      "noche"
+    ],
     "notas": {
       "salida": [
         "piña",
@@ -1679,6 +1863,11 @@
       "aromático",
       "amaderado"
     ],
+    "ocasiones": [
+      "diario",
+      "calor",
+      "eventos"
+    ],
     "notas": {
       "salida": [
         "lavanda",
@@ -1717,6 +1906,11 @@
       "floral",
       "afrutado",
       "dulce"
+    ],
+    "ocasiones": [
+      "citas",
+      "noche",
+      "diario"
     ],
     "notas": {
       "salida": [
@@ -1761,6 +1955,10 @@
       "floral",
       "afrutado"
     ],
+    "ocasiones": [
+      "citas",
+      "diario"
+    ],
     "notas": null,
     "precios": {
       "5": 90,
@@ -1781,6 +1979,10 @@
     "familia": [
       "amaderado",
       "atalcado"
+    ],
+    "ocasiones": [
+      "eventos",
+      "diario"
     ],
     "notas": {
       "salida": [
@@ -1818,6 +2020,11 @@
       "afrutado",
       "fresco",
       "amaderado"
+    ],
+    "ocasiones": [
+      "calor",
+      "diario",
+      "eventos"
     ],
     "notas": {
       "salida": [
@@ -1861,6 +2068,11 @@
       "terroso",
       "especiado"
     ],
+    "ocasiones": [
+      "citas",
+      "noche",
+      "eventos"
+    ],
     "notas": {
       "salida": [
         "cítricos",
@@ -1897,6 +2109,11 @@
       "dulce",
       "gourmand",
       "especiado"
+    ],
+    "ocasiones": [
+      "noche",
+      "citas",
+      "diario"
     ],
     "notas": {
       "salida": [
@@ -1937,6 +2154,10 @@
       "fresco",
       "afrutado",
       "cítrico"
+    ],
+    "ocasiones": [
+      "calor",
+      "diario"
     ],
     "notas": {
       "salida": [
@@ -1981,6 +2202,11 @@
       "aromático",
       "amaderado"
     ],
+    "ocasiones": [
+      "noche",
+      "citas",
+      "eventos"
+    ],
     "notas": {
       "salida": [
         "vainilla"
@@ -2015,6 +2241,10 @@
       "fresco",
       "verde",
       "acuático"
+    ],
+    "ocasiones": [
+      "diario",
+      "calor"
     ],
     "notas": {
       "salida": [
@@ -2054,6 +2284,11 @@
     "familia": [
       "afrutado",
       "especiado"
+    ],
+    "ocasiones": [
+      "noche",
+      "citas",
+      "eventos"
     ],
     "notas": {
       "salida": [
@@ -2099,6 +2334,10 @@
       "acuático",
       "almizclado"
     ],
+    "ocasiones": [
+      "calor",
+      "diario"
+    ],
     "notas": {
       "salida": [
         "toronja",
@@ -2137,6 +2376,11 @@
       "aromático",
       "fresco"
     ],
+    "ocasiones": [
+      "calor",
+      "diario",
+      "eventos"
+    ],
     "notas": {
       "salida": [
         "limón",
@@ -2172,6 +2416,10 @@
       "dulce",
       "afrutado",
       "cremoso"
+    ],
+    "ocasiones": [
+      "noche",
+      "citas"
     ],
     "notas": {
       "salida": [
@@ -2212,6 +2460,11 @@
       "dulce",
       "afrutado",
       "cremoso"
+    ],
+    "ocasiones": [
+      "calor",
+      "noche",
+      "citas"
     ],
     "notas": {
       "salida": [

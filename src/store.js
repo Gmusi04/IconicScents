@@ -153,7 +153,7 @@ export function agregarDecant(id, ml, premium) {
   const p = estado.porId.get(id);
   if (!p || !p.precios[ml]) return { ok: false, mensaje: 'Ese tamaño no está a la venta.' };
   if (mlLibres(p) < ml) {
-    return { ok: false, mensaje: `Ya no me queda suficiente ${p.nombre} para otro de ${ml} ml.` };
+    return { ok: false, mensaje: `Ya no nos queda suficiente ${p.nombre} para otro de ${ml} ml.` };
   }
   const frasco = tipoFrasco(p, ml);
   sumarLinea({ tipo: 'decant', id, ml, premium: frasco === 'vidrio' ? false : frasco === 'premium-incluido' || Boolean(premium) }, 1);
@@ -176,7 +176,7 @@ export function agregarFrasco(id, cantidad = 1) {
   if (stock > 0 && bajoPedido) {
     return {
       ok: true,
-      mensaje: `Tengo ${stock} en stock. ${bajoPedido === 1 ? 'El otro va' : `Los otros ${bajoPedido} van`} bajo pedido.`,
+      mensaje: `Tenemos ${stock} en stock. ${bajoPedido === 1 ? 'El otro va' : `Los otros ${bajoPedido} van`} bajo pedido.`,
     };
   }
   return { ok: true };
@@ -222,11 +222,11 @@ export function cambiarCantidad(clave, cantidad) {
       if (extra > 0) sumarLinea({ tipo: 'frasco', id: l.id, modo: 'pedido' }, extra);
       l.cantidad = Math.min(cantidad, max);
       avisar('cantidad');
-      return { ok: true, mensaje: `Solo tengo ${max} en stock; agregué el extra como bajo pedido.` };
+      return { ok: true, mensaje: `Solo tenemos ${max} en stock; el extra quedó como bajo pedido.` };
     }
     l.cantidad = Math.max(1, max);
     avisar('cantidad');
-    return { ok: false, mensaje: 'No me queda perfume para más de esos.' };
+    return { ok: false, mensaje: 'No nos queda perfume para más de esos.' };
   }
   l.cantidad = cantidad;
   avisar('cantidad');
