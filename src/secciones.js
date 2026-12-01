@@ -91,7 +91,7 @@ let generoVendidos = 'hombre';
 export function vendidos() {
   const fila = $('#fila-vendidos');
   const lista = estado.perfumes
-    .filter((p) => p.genero === generoVendidos && p.ranking && hayDecantDisponible(p))
+    .filter((p) => (p.genero === generoVendidos || p.genero === 'unisex') && p.ranking && hayDecantDisponible(p))
     .sort((a, b) => a.ranking - b.ranking)
     .slice(0, 8);
   fila.innerHTML = lista.map((p) => tarjeta(p, 'decant').replace(/view-transition-name: [^"]+/, '')).join('');

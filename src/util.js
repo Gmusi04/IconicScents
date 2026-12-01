@@ -26,7 +26,9 @@ export function fotoDe(p) {
 }
 
 export const TIPO_ETIQUETA = { 'diseñador': 'Diseñador', 'árabe': 'Árabe', nicho: 'Nicho' };
-export const GENERO_ETIQUETA = { hombre: 'Para él', mujer: 'Para ella' };
+export const GENERO_ETIQUETA = { hombre: 'Para él', mujer: 'Para ella', unisex: 'Unisex' };
+
+export const mayuscula = (t) => (t ? t[0].toUpperCase() + t.slice(1) : '');
 
 /* ---------- Avisos (toast) ---------- */
 let zonaAvisos;

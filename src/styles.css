@@ -838,6 +838,14 @@ main > section {
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
+.opciones-estilo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 12px;
+}
+.opciones-estilo .cuenta {
+  margin-left: 0;
+}
 .rango {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1121,6 +1129,12 @@ main > section {
     text-decoration-thickness: 1.5px;
   }
 }
+.tarjeta-familia {
+  font-size: 0.84rem;
+  color: var(--verde);
+  font-style: italic;
+  font-family: var(--serif);
+}
 .desde {
   font-size: 0.88rem;
   color: var(--gris);
@@ -1224,6 +1238,10 @@ main > section {
 }
 .frasco-incluido span {
   color: var(--dorado-texto);
+}
+.frasco-vidrio {
+  background: var(--papel);
+  color: var(--gris);
 }
 .config-pie {
   display: flex;
@@ -1471,7 +1489,7 @@ main > section {
     display: contents;
   }
   .rejilla .tarjeta-visual {
-    grid-row: 1 / span 4;
+    grid-row: 1 / span 5;
     grid-column: 1;
   }
   .rejilla .tarjeta-visual .visual {
@@ -1888,7 +1906,7 @@ main > section.como {
     gap: 64px;
   }
   .frascos-explica {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -2517,6 +2535,40 @@ dialog.cerrando::backdrop {
   font-size: 0.82rem;
   color: var(--gris);
   margin-top: 8px;
+}
+.modal-descripcion {
+  margin: 10px 0 14px;
+  color: #3b423c;
+}
+.piramide {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.piramide div {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+.piramide dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--dorado-texto);
+}
+.piramide dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.piramide dd span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--papel);
+  font-size: 0.85rem;
 }
 .modal-sets {
   list-style: none;

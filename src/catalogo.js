@@ -7,13 +7,15 @@ import {
   disponibleEnCatalogo,
 } from './store.js';
 import { tarjeta, pintarPrecios } from './tarjeta.js';
-import { slug, esc, dinero, sinMovimiento, bloquearScroll, TIPO_ETIQUETA, GENERO_ETIQUETA } from './util.js';
+import { slug, esc, dinero, sinMovimiento, bloquearScroll, mayuscula, TIPO_ETIQUETA, GENERO_ETIQUETA } from './util.js';
+import { ESTILOS_FILTRO } from './config.js';
 
 const f = {
   modo: 'decant',
   q: '',
   tipos: new Set(),
   generos: new Set(),
+  estilos: new Set(),
   disponibles: false,
   favoritos: false,
   min: null,
@@ -35,12 +37,14 @@ function enModo(p) {
 function coincide(p, ignorar) {
   if (!enModo(p)) return false;
   if (f.q) {
-    const texto = slug(`${p.nombre} ${p.marca} ${p.nombreExcel}`).replace(/-/g, ' ');
+    const notas = p.notas ? [...p.notas.salida, ...p.notas.corazon, ...p.notas.fondo].join(' ') : '';
+    const texto = slug(`${p.nombre} ${p.marca} ${p.nombreExcel} ${(p.familia ?? []).join(' ')} ${notas}`).replace(/-/g, ' ');
     const palabras = slug(f.q).split('-').filter(Boolean);
     if (!palabras.every((w) => texto.includes(w))) return false;
   }
   if (ignorar !== 'tipo' && f.tipos.size && !f.tipos.has(p.tipo)) return false;
   if (ignorar !== 'genero' && f.generos.size && !f.generos.has(p.genero)) return false;
+  if (ignorar !== 'estilo' && f.estilos.size && !(p.familia ?? []).some((x) => f.estilos.has(x))) return false;
   if (ignorar !== 'disponibles' && f.disponibles && !disponibleEnCatalogo(p, f.modo)) return false;
   if (ignorar !== 'favoritos' && f.favoritos && !estado.favoritos.has(p.id)) return false;
   const precio = precioDe(p);
@@ -80,7 +84,8 @@ function contar() {
     if (el) el.textContent = `(${n})`;
   };
   for (const t of ['diseñador', 'árabe', 'nicho']) poner(t, cuenta((p) => p.tipo === t, 'tipo'));
-  for (const g of ['hombre', 'mujer']) poner(g, cuenta((p) => p.genero === g, 'genero'));
+  for (const g of ['hombre', 'mujer', 'unisex']) poner(g, cuenta((p) => p.genero === g, 'genero'));
+  for (const e of ESTILOS_FILTRO) poner(`estilo-${e}`, cuenta((p) => (p.familia ?? []).includes(e), 'estilo'));
   poner('disponibles', cuenta((p) => disponibleEnCatalogo(p, f.modo), 'disponibles'));
   poner('favoritos', cuenta((p) => estado.favoritos.has(p.id), 'favoritos'));
 }
@@ -95,13 +100,14 @@ function chips() {
   }
   f.tipos.forEach((t) => c.push(chip(TIPO_ETIQUETA[t], `tipo:${t}`)));
   f.generos.forEach((g) => c.push(chip(GENERO_ETIQUETA[g], `genero:${g}`)));
+  f.estilos.forEach((e) => c.push(chip(mayuscula(e), `estilo:${e}`)));
   if (f.disponibles) c.push(chip('Solo disponibles', 'disponibles'));
   if (f.favoritos) c.push(chip('Mis favoritos', 'favoritos'));
   if (f.min != null) c.push(chip(`Desde ${dinero(f.min)}`, 'min'));
   if (f.max != null) c.push(chip(`Hasta ${dinero(f.max)}`, 'max'));
   if (c.length > 1) c.push(`<button type="button" class="chip chip-limpiar" data-quitar="todo">Quitar todo</button>`);
   $('#chips-activos').innerHTML = c.join('');
-  const activos = f.tipos.size + f.generos.size + f.disponibles + f.favoritos + (f.min != null) + (f.max != null);
+  const activos = f.tipos.size + f.generos.size + f.estilos.size + f.disponibles + f.favoritos + (f.min != null) + (f.max != null);
   const cont = $('#filtros-activos');
   cont.hidden = !activos;
   cont.textContent = activos;
@@ -162,6 +168,7 @@ function leerFormulario() {
   f.favoritos = d.has('favoritos');
   f.tipos = new Set(d.getAll('tipo'));
   f.generos = new Set(d.getAll('genero'));
+  f.estilos = new Set(d.getAll('estilo'));
   const num = (v) => (v === '' || v == null ? null : Math.max(0, Number(v)));
   f.min = num(d.get('min'));
   f.max = num(d.get('max'));
@@ -175,12 +182,13 @@ function escribirFormulario() {
   form.favoritos.checked = f.favoritos;
   form.querySelectorAll('[name="tipo"]').forEach((i) => (i.checked = f.tipos.has(i.value)));
   form.querySelectorAll('[name="genero"]').forEach((i) => (i.checked = f.generos.has(i.value)));
+  form.querySelectorAll('[name="estilo"]').forEach((i) => (i.checked = f.estilos.has(i.value)));
   form.min.value = f.min ?? '';
   form.max.value = f.max ?? '';
 }
 
 function limpiar() {
-  Object.assign(f, { q: '', tipos: new Set(), generos: new Set(), disponibles: false, favoritos: false, min: null, max: null, ocasion: null });
+  Object.assign(f, { q: '', tipos: new Set(), generos: new Set(), estilos: new Set(), disponibles: false, favoritos: false, min: null, max: null, ocasion: null });
   $('#buscar').value = '';
   escribirFormulario();
 }
@@ -221,6 +229,10 @@ export function verEnFrascos(id) {
 
 export function iniciarCatalogo() {
   const form = $('#filtros');
+  $('#opciones-estilo').innerHTML = ESTILOS_FILTRO.map(
+    (e) =>
+      `<label class="opcion"><input type="checkbox" name="estilo" value="${e}" /> <span>${mayuscula(e)}</span> <span class="cuenta" data-cuenta="estilo-${e}"></span></label>`,
+  ).join('');
   const velo = document.createElement('div');
   velo.className = 'velo';
   velo.addEventListener('click', () => {
@@ -288,6 +300,7 @@ export function iniciarCatalogo() {
     if (k === 'todo') limpiar();
     else if (k === 'tipo') f.tipos.delete(v);
     else if (k === 'genero') f.generos.delete(v);
+    else if (k === 'estilo') f.estilos.delete(v);
     else if (k === 'ocasion') f.ocasion = null;
     else f[k] = k === 'min' || k === 'max' ? null : false;
     escribirFormulario();

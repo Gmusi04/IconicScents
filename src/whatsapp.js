@@ -1,5 +1,5 @@
 import { NEGOCIO, PREMIUM_EXTRA } from './config.js';
-import { estado, precioLinea, totalCarrito, hayBajoPedido, premiumIncluido } from './store.js';
+import { estado, precioLinea, totalCarrito, hayBajoPedido, tipoFrasco } from './store.js';
 import { dinero } from './util.js';
 
 export const enlaceWhatsApp = (texto) =>
@@ -14,8 +14,10 @@ function describirLinea(l) {
   const p = estado.porId.get(l.id);
   const nombre = [p.marca, p.nombre].filter(Boolean).join(' ');
   if (l.tipo === 'decant') {
+    const tipo = tipoFrasco(p, l.ml);
     let frasco = 'frasco normal';
-    if (premiumIncluido(p)) frasco = 'frasco premium (incluido)';
+    if (tipo === 'vidrio') frasco = 'frasco de vidrio';
+    else if (tipo === 'premium-incluido') frasco = 'frasco premium (incluido)';
     else if (l.premium) frasco = `frasco premium (+${dinero(PREMIUM_EXTRA)})`;
     return [nombre, `   Decant ${l.ml} ml, ${frasco}`];
   }

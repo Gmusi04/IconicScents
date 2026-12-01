@@ -118,7 +118,7 @@
         <div class="buscador">
           <label class="sr" for="buscar">Buscar</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
-          <input id="buscar" type="search" placeholder="Busca por perfume o marca…" autocomplete="off" enterkeyhint="search" />
+          <input id="buscar" type="search" placeholder="Busca por perfume, marca o nota…" autocomplete="off" enterkeyhint="search" />
         </div>
 
         <div class="catalogo-barra">
@@ -162,6 +162,11 @@
                 <legend>Género</legend>
                 <label class="opcion"><input type="checkbox" name="genero" value="hombre" /> <span>Para él</span> <span class="cuenta" data-cuenta="hombre"></span></label>
                 <label class="opcion"><input type="checkbox" name="genero" value="mujer" /> <span>Para ella</span> <span class="cuenta" data-cuenta="mujer"></span></label>
+                <label class="opcion"><input type="checkbox" name="genero" value="unisex" /> <span>Unisex</span> <span class="cuenta" data-cuenta="unisex"></span></label>
+              </fieldset>
+              <fieldset>
+                <legend>Estilo</legend>
+                <div id="opciones-estilo" class="opciones-estilo"></div>
               </fieldset>
               <fieldset>
                 <legend>Precio <span class="leyenda-nota" id="nota-precio">(precio desde)</span></legend>
@@ -238,11 +243,15 @@
           <div class="frascos-explica">
             <div>
               <h3>Frasco normal</h3>
-              <p>El atomizador de siempre. Es el que llevan los árabes y los nicho si no pides otro.</p>
+              <p>El atomizador de siempre. Es el que llevan los árabes y los nicho en 5 y 10 ml si no pides otro.</p>
             </div>
             <div>
               <h3>Frasco premium</h3>
-              <p>Atomizador de aluminio, más bonito y resistente. En los de diseñador ya va incluido; en los demás suma <span data-premium-extra></span> por decant.</p>
+              <p>Atomizador de aluminio, más bonito y resistente, para 5 y 10 ml. En los de diseñador ya va incluido; en los demás suma <span data-premium-extra></span> por decant.</p>
+            </div>
+            <div>
+              <h3>30 ml</h3>
+              <p>El de 30 ml siempre va en frasco de vidrio, sin opción de aluminio.</p>
             </div>
           </div>
         </div>
@@ -276,7 +285,7 @@
           </details>
           <details>
             <summary>¿Qué diferencia hay entre el frasco normal y el premium?</summary>
-            <p>El perfume es el mismo. Cambia el atomizador: el premium es de aluminio y se ve y se siente mejor. En perfumes de diseñador ya va incluido.</p>
+            <p>El perfume es el mismo. Cambia el atomizador: el premium es de aluminio y se ve y se siente mejor. Se puede en 5 y 10 ml, y en perfumes de diseñador ya va incluido. El de 30 ml va en frasco de vidrio.</p>
           </details>
         </div>
       </section>

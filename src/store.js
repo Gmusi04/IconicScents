@@ -1,5 +1,5 @@
 // Estado de la tienda: catálogo, carrito y favoritos (guardados en localStorage).
-import { PREMIUM_EXTRA, PREMIUM_INCLUIDO_EN, ML_POR_PERFUME_EN_SET } from './config.js';
+import { PREMIUM_EXTRA, PREMIUM_INCLUIDO_EN, ML_POR_PERFUME_EN_SET, ML_SOLO_VIDRIO } from './config.js';
 
 const LS_CARRITO = 'iconic.carrito.v1';
 const LS_FAVS = 'iconic.favoritos.v1';
@@ -62,11 +62,18 @@ export function cargarDatos(perfumes, sets) {
 /* ---------- Reglas de precio ---------- */
 
 export const premiumIncluido = (p) => PREMIUM_INCLUIDO_EN.includes(p.tipo);
+export const soloVidrio = (ml) => ML_SOLO_VIDRIO.includes(Number(ml));
+
+// Qué frasco lleva un decant: 'vidrio' (30 ml), 'premium-incluido' (diseñador) o 'a-elegir'.
+export function tipoFrasco(p, ml) {
+  if (soloVidrio(ml)) return 'vidrio';
+  return premiumIncluido(p) ? 'premium-incluido' : 'a-elegir';
+}
 
 export function precioDecant(p, ml, premium) {
   const base = p.precios[ml];
   if (!base) return null;
-  return base + (premium && !premiumIncluido(p) ? PREMIUM_EXTRA : 0);
+  return base + (premium && tipoFrasco(p, ml) === 'a-elegir' ? PREMIUM_EXTRA : 0);
 }
 
 export function precioDesde(p) {
@@ -148,7 +155,8 @@ export function agregarDecant(id, ml, premium) {
   if (mlLibres(p) < ml) {
     return { ok: false, mensaje: `Ya no me queda suficiente ${p.nombre} para otro de ${ml} ml.` };
   }
-  sumarLinea({ tipo: 'decant', id, ml, premium: premiumIncluido(p) ? true : Boolean(premium) }, 1);
+  const frasco = tipoFrasco(p, ml);
+  sumarLinea({ tipo: 'decant', id, ml, premium: frasco === 'vidrio' ? false : frasco === 'premium-incluido' || Boolean(premium) }, 1);
   avisar('agregar');
   return { ok: true };
 }

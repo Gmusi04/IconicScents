@@ -7,7 +7,7 @@ import {
   totalCarrito,
   piezasCarrito,
   hayBajoPedido,
-  premiumIncluido,
+  tipoFrasco,
   cambiarCantidad,
   quitarLinea,
   maximoLinea,
@@ -39,7 +39,9 @@ function detalle(l) {
   }
   const p = estado.porId.get(l.id);
   if (l.tipo === 'decant') {
-    const frasco = premiumIncluido(p) ? 'frasco premium incluido' : l.premium ? 'frasco premium' : 'frasco normal';
+    const tipo = tipoFrasco(p, l.ml);
+    const frasco =
+      tipo === 'vidrio' ? 'frasco de vidrio' : tipo === 'premium-incluido' ? 'frasco premium incluido' : l.premium ? 'frasco premium' : 'frasco normal';
     return { titulo: p.nombre, marca: p.marca, sub: `Decant ${l.ml} ml · ${frasco}` };
   }
   return {

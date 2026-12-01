@@ -19,6 +19,12 @@ export const PREMIUM_INCLUIDO_EN = ['diseñador'];
 // Tamaños de decant que vendes, en ml.
 export const TAMANOS = [5, 10, 30];
 
+// Tamaños que solo van en frasco de vidrio (sin opción premium de aluminio).
+export const ML_SOLO_VIDRIO = [30];
+
+// Estilos que aparecen como filtro en el catálogo (salen de la "familia" de cada ficha).
+export const ESTILOS_FILTRO = ['fresco', 'dulce', 'afrutado', 'amaderado', 'especiado', 'floral', 'acuático', 'cítrico', 'aromático'];
+
 // ml que lleva cada perfume dentro de un discovery set.
 export const ML_POR_PERFUME_EN_SET = 5;
 

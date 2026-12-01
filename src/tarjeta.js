@@ -5,7 +5,7 @@ import {
   estado,
   precioDecant,
   precioDesde,
-  premiumIncluido,
+  tipoFrasco,
   tamanoEnInventario,
   hayDecantDisponible,
   tieneDecants,
@@ -15,7 +15,7 @@ import {
   agregarFrasco,
   alternarFavorito,
 } from './store.js';
-import { dinero, esc, fotoDe, ponerPrecio, aviso, volarAlCarrito, TIPO_ETIQUETA, GENERO_ETIQUETA } from './util.js';
+import { dinero, esc, fotoDe, ponerPrecio, aviso, volarAlCarrito, mayuscula, TIPO_ETIQUETA, GENERO_ETIQUETA } from './util.js';
 
 // Selección de cada perfume (tamaño y frasco), compartida entre tarjeta y modal.
 const selecciones = new Map();
@@ -51,6 +51,22 @@ export function botonFavorito(p) {
 }
 
 /* ---------- Configurador de decant ---------- */
+function frascoHTML(p, sel) {
+  const tipo = tipoFrasco(p, sel.ml);
+  if (tipo === 'vidrio') {
+    return `<p class="frasco-incluido frasco-vidrio">El de ${sel.ml} ml va en frasco de vidrio</p>`;
+  }
+  if (tipo === 'premium-incluido') {
+    return `<p class="frasco-incluido"><span aria-hidden="true">✦</span> Frasco premium incluido</p>`;
+  }
+  return `<div class="frasco-opciones" role="radiogroup" aria-label="Frasco">
+    <button type="button" role="radio" data-premium="0" aria-checked="${!sel.premium}">Normal</button>
+    <button type="button" role="radio" data-premium="1" aria-checked="${sel.premium}">Premium <small>+${dinero(PREMIUM_EXTRA)}</small></button>
+  </div>`;
+}
+
+export const familiaTexto = (p) => (p.familia ?? []).map(mayuscula).join(' · ');
+
 export function configDecant(p, { contexto = 'tarjeta' } = {}) {
   if (!tieneDecants(p)) return '';
   const sel = seleccion(p);
@@ -66,12 +82,7 @@ export function configDecant(p, { contexto = 'tarjeta' } = {}) {
     })
     .join('');
 
-  const frasco = premiumIncluido(p)
-    ? `<p class="frasco-incluido"><span aria-hidden="true">✦</span> Frasco premium incluido</p>`
-    : `<div class="frasco-opciones" role="radiogroup" aria-label="Frasco">
-        <button type="button" role="radio" data-premium="0" aria-checked="${!sel.premium}">Normal</button>
-        <button type="button" role="radio" data-premium="1" aria-checked="${sel.premium}">Premium <small>+${dinero(PREMIUM_EXTRA)}</small></button>
-      </div>`;
+  const frasco = `<div class="frasco-zona" data-frasco-zona="${tipoFrasco(p, sel.ml)}">${frascoHTML(p, sel)}</div>`;
 
   if (!disponible) {
     return `<div class="config config-agotado" data-config="${p.id}">
@@ -134,6 +145,7 @@ export function tarjeta(p, modo = 'decant') {
     <div class="tarjeta-cuerpo">
       <p class="tarjeta-marca">${esc(p.marca)}${p.marca && etiquetas(p) ? ' <span aria-hidden="true">/</span> ' : ''}<span class="tarjeta-tipo">${etiquetas(p)}</span></p>
       <h3 class="tarjeta-nombre"><button type="button" data-vista="${p.id}">${esc(p.nombre)}</button></h3>
+      ${p.familia?.length ? `<p class="tarjeta-familia">${esc(familiaTexto(p))}</p>` : ''}
       ${linea}
       ${modo === 'frasco' ? configFrasco(p) : configDecant(p)}
     </div>
@@ -146,6 +158,11 @@ export function refrescarConfigs(id) {
   const sel = seleccion(p);
   document.querySelectorAll(`[data-config="${id}"]`).forEach((c) => {
     c.querySelectorAll('[data-ml]').forEach((b) => b.setAttribute('aria-checked', String(+b.dataset.ml === sel.ml)));
+    const zona = c.querySelector('[data-frasco-zona]');
+    if (zona && zona.dataset.frascoZona !== tipoFrasco(p, sel.ml)) {
+      zona.dataset.frascoZona = tipoFrasco(p, sel.ml);
+      zona.innerHTML = frascoHTML(p, sel);
+    }
     c.querySelectorAll('[data-premium]').forEach((b) =>
       b.setAttribute('aria-checked', String((b.dataset.premium === '1') === sel.premium)),
     );

@@ -1,0 +1,708 @@
+{
+  "9am Femme": {
+    "id": "9am-femme",
+    "nombre": "9am Femme",
+    "marca": "Afnan",
+    "tipo": "árabe",
+    "genero": "mujer",
+    "familia": ["afrutado", "dulce", "floral"],
+    "notas": {
+      "salida": ["mandarina", "bergamota", "toronja"],
+      "corazon": ["grosella negra", "frambuesa"],
+      "fondo": ["ámbar", "almizcle", "naranja"]
+    }
+  },
+  "Aether Extrait": {
+    "id": "aether-extrait",
+    "nombre": "Aether Extrait",
+    "marca": "French Avenue",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["fresco", "verde", "afrutado"],
+    "notas": {
+      "salida": ["manzana verde", "bergamota", "mandarina"],
+      "corazon": ["cashmeran", "cedro", "petitgrain", "violeta"],
+      "fondo": ["musgo de roble", "almizcle", "maderas ambaradas"]
+    }
+  },
+  "Afnan 9am Dive": {
+    "id": "afnan-9am-dive",
+    "nombre": "9am Dive",
+    "marca": "Afnan",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["fresco", "acuático", "cítrico"],
+    "notas": {
+      "salida": ["menta", "grosella negra", "limón", "pimienta rosa"],
+      "corazon": ["manzana", "cedro", "incienso"],
+      "fondo": ["pachulí", "jengibre", "sándalo", "jazmín"]
+    }
+  },
+  "Afnan 9pm": {
+    "id": "afnan-9pm",
+    "nombre": "9pm",
+    "marca": "Afnan",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["dulce", "afrutado", "gourmand"],
+    "notas": {
+      "salida": ["manzana", "canela", "lavanda", "bergamota"],
+      "corazon": ["azahar", "lirio de los valles"],
+      "fondo": ["vainilla", "haba tonka", "ámbar", "pachulí"]
+    }
+  },
+  "Afnan 9pm Rebel": {
+    "id": "afnan-9pm-rebel",
+    "nombre": "9pm Rebel",
+    "marca": "Afnan",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["afrutado", "dulce", "amaderado"],
+    "notas": {
+      "salida": ["piña", "manzana verde", "mandarina"],
+      "corazon": ["vainilla", "cedro", "musgo de roble"],
+      "fondo": ["ámbar gris", "maderas secas", "almizcle", "caramelo"]
+    }
+  },
+  "Ahmed Al Maghribi Kaaf": {
+    "id": "ahmed-al-maghribi-kaaf",
+    "nombre": "Kaaf",
+    "marca": "Ahmed Al Maghribi",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["fresco", "acuático", "afrutado"],
+    "notas": {
+      "salida": ["naranja", "frutos rojos", "sandía"],
+      "corazon": ["jazmín", "lirio de los valles"],
+      "fondo": ["sándalo", "ambroxan", "almizcle blanco"]
+    }
+  },
+  "Arabiyat Prestige Marwa": {
+    "id": "arabiyat-prestige-marwa",
+    "nombre": "Marwa",
+    "marca": "Arabiyat Prestige",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["fresco", "cítrico"],
+    "notas": {
+      "salida": ["bergamota", "jengibre", "petitgrain"],
+      "corazon": ["té negro", "geranio", "incienso"],
+      "fondo": ["ambroxan", "almizcle", "madera de guayaco"]
+    }
+  },
+  "Armaf Island Bliss": {
+    "id": "armaf-island-bliss",
+    "nombre": "Island Bliss",
+    "marca": "Armaf",
+    "tipo": "árabe",
+    "genero": "mujer",
+    "familia": ["dulce", "afrutado", "cremoso"],
+    "notas": {
+      "salida": ["bayas", "notas verdes"],
+      "corazon": ["coco", "lactona", "azahar", "nenúfar"],
+      "fondo": ["haba tonka", "almizcle", "vainilla"]
+    }
+  },
+  "Bharara King": {
+    "id": "bharara-king",
+    "nombre": "King",
+    "marca": "Bharara",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["dulce", "afrutado", "cítrico"],
+    "notas": {
+      "salida": ["bergamota", "limón", "naranja"],
+      "corazon": ["notas afrutadas"],
+      "fondo": ["ámbar", "almizcle blanco", "vainilla"]
+    }
+  },
+  "Blue Artisan Teal": {
+    "id": "blue-artisan-teal",
+    "nombre": "Blue Artisan Teal",
+    "marca": "",
+    "tipo": "",
+    "genero": "hombre",
+    "familia": [],
+    "notas": null
+  },
+  "Bvlgari Aqva": {
+    "id": "bvlgari-aqva",
+    "nombre": "Aqva",
+    "marca": "Bvlgari",
+    "tipo": "diseñador",
+    "genero": "hombre",
+    "familia": ["acuático", "fresco", "cítrico"],
+    "notas": {
+      "salida": ["mandarina", "petitgrain"],
+      "corazon": ["algas marinas", "santolina"],
+      "fondo": ["ámbar mineral", "salvia"]
+    }
+  },
+  "Chanel Chance Eau Fraiche": {
+    "id": "chanel-chance-eau-fraiche",
+    "nombre": "Chance Eau Fraîche",
+    "marca": "Chanel",
+    "tipo": "diseñador",
+    "genero": "mujer",
+    "familia": ["fresco", "cítrico", "floral"],
+    "notas": {
+      "salida": ["cítricos", "cedro"],
+      "corazon": ["jazmín", "jacinto de agua", "pimienta rosa"],
+      "fondo": ["almizcle", "iris", "vetiver", "ámbar", "pachulí", "teca"]
+    }
+  },
+  "Club de Nuit Iconic": {
+    "id": "club-de-nuit-iconic",
+    "nombre": "Club de Nuit Iconic",
+    "marca": "Armaf",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["fresco", "cítrico"],
+    "notas": {
+      "salida": ["toronja", "limón", "menta", "cilantro", "pimienta rosa"],
+      "corazon": ["nuez moscada", "jengibre", "jazmín", "melón"],
+      "fondo": ["ámbar", "sándalo", "cedro", "ládano", "pachulí", "incienso"]
+    }
+  },
+  "Club de Nuit Intense": {
+    "id": "club-de-nuit-intense",
+    "nombre": "Club de Nuit Intense",
+    "marca": "Armaf",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["cítrico", "ahumado", "afrutado"],
+    "notas": {
+      "salida": ["limón", "bergamota", "grosella negra", "piña", "manzana"],
+      "corazon": ["abedul", "jazmín", "rosa"],
+      "fondo": ["ámbar gris", "almizcle", "pachulí", "vainilla"]
+    }
+  },
+  "Club de Nuit Milestone": {
+    "id": "club-de-nuit-milestone",
+    "nombre": "Club de Nuit Milestone",
+    "marca": "Armaf",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["fresco", "acuático", "afrutado"],
+    "notas": {
+      "salida": ["notas marinas", "frutos rojos", "bergamota"],
+      "corazon": ["sándalo", "violeta", "maderas blancas"],
+      "fondo": ["ambroxan", "almizcle", "vetiver"]
+    }
+  },
+  "Coach Signature": {
+    "id": "coach-signature",
+    "nombre": "Signature",
+    "marca": "Coach",
+    "tipo": "diseñador",
+    "genero": "mujer",
+    "familia": ["floral", "afrutado"],
+    "notas": null
+  },
+  "Eter Arabian Sky": {
+    "id": "eter-arabian-sky",
+    "nombre": "Eter Arabian Sky",
+    "marca": "Armaf",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["cítrico", "amaderado", "cuero"],
+    "notas": {
+      "salida": ["toronja", "bergamota", "limón", "naranja", "pimienta", "piña"],
+      "corazon": ["caramelo", "geranio", "lavanda", "ylang-ylang"],
+      "fondo": ["ámbar", "cedro", "cuero", "almizcle", "pachulí", "vetiver"]
+    }
+  },
+  "Forbidden Fruit": {
+    "id": "forbidden-fruit",
+    "nombre": "Forbidden Fruit",
+    "marca": "",
+    "tipo": "",
+    "genero": "",
+    "familia": [],
+    "notas": null
+  },
+  "Game of Spades King": {
+    "id": "game-of-spades-king",
+    "nombre": "Game of Spades King",
+    "marca": "Jo Milano",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["cítrico", "afrutado", "dulce"],
+    "notas": {
+      "salida": ["bergamota", "lima", "naranja"],
+      "corazon": ["notas afrutadas"],
+      "fondo": ["ámbar", "vainilla bourbon", "almizcle blanco"]
+    }
+  },
+  "Grey Vetiver": {
+    "ocultar": true
+  },
+  "Hooked Pour Femme": {
+    "id": "hooked-pour-femme",
+    "nombre": "Hooked Pour Femme",
+    "marca": "Rue Broca (Afnan)",
+    "tipo": "árabe",
+    "genero": "mujer",
+    "familia": ["floral", "cremoso", "afrutado"],
+    "notas": {
+      "salida": ["bergamota", "zarzamora", "pimienta rosa"],
+      "corazon": ["ciprés", "rosa", "maderas"],
+      "fondo": ["ámbar", "almizcle", "vetiver"]
+    }
+  },
+  "Khadlaj Island": {
+    "id": "khadlaj-island",
+    "nombre": "Island",
+    "marca": "Khadlaj",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["dulce", "afrutado"],
+    "notas": {
+      "salida": ["piña", "ciprés", "iris", "jengibre"],
+      "corazon": ["coco", "notas amaderadas"],
+      "fondo": ["haba tonka", "ámbar", "ámbar gris", "sándalo"]
+    }
+  },
+  "Lattafa Afeef": {
+    "id": "lattafa-afeef",
+    "nombre": "Afeef",
+    "marca": "Lattafa",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["afrutado", "dulce", "floral"],
+    "notas": {
+      "salida": ["bergamota", "durazno", "pimienta rosa"],
+      "corazon": ["jazmín", "azahar", "nardo"],
+      "fondo": ["ámbar", "pachulí", "praliné", "sándalo"]
+    }
+  },
+  "Lattafa Art of Universe": {
+    "id": "lattafa-art-of-universe",
+    "nombre": "Art of Universe",
+    "marca": "Lattafa Pride",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["afrutado", "fresco", "cítrico"],
+    "notas": {
+      "salida": ["jengibre", "mandarina", "menta", "bergamota"],
+      "corazon": ["pera", "azahar"],
+      "fondo": ["almizcle", "ámbar", "cedro"]
+    }
+  },
+  "Lattafa Asad": {
+    "id": "lattafa-asad",
+    "nombre": "Asad",
+    "marca": "Lattafa",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["especiado", "ámbar", "amaderado"],
+    "notas": {
+      "salida": ["pimienta negra", "piña", "tabaco"],
+      "corazon": ["café", "pachulí", "iris"],
+      "fondo": ["ámbar", "vainilla", "maderas secas", "benjuí", "ládano"]
+    }
+  },
+  "Lattafa Asad Elixir": {
+    "id": "lattafa-asad-elixir",
+    "nombre": "Asad Elixir",
+    "marca": "Lattafa",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["especiado", "dulce", "amaderado"],
+    "notas": {
+      "salida": ["pimienta rosa", "toronja", "azafrán"],
+      "corazon": ["vainilla", "cedro", "tabaco"],
+      "fondo": ["incienso", "ámbar", "cashmeran", "pachulí"]
+    }
+  },
+  "Lattafa His Confession": {
+    "id": "lattafa-his-confession",
+    "nombre": "His Confession",
+    "marca": "Lattafa",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["dulce", "atalcado", "especiado"],
+    "notas": {
+      "salida": ["canela", "mandarina", "lavanda"],
+      "corazon": ["iris", "mahonial", "benjuí", "ciprés"],
+      "fondo": ["incienso", "haba tonka", "vainilla", "ámbar", "cedro", "pachulí"]
+    }
+  },
+  "Lattafa Jasoor": {
+    "id": "lattafa-jasoor",
+    "nombre": "Jasoor",
+    "marca": "Lattafa",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["especiado", "aromático"],
+    "notas": {
+      "salida": ["cardamomo", "bergamota", "canela", "pimienta"],
+      "corazon": ["tabaco", "geranio", "lavanda"],
+      "fondo": ["haba tonka", "pachulí", "cuero", "vetiver"]
+    }
+  },
+  "Lattafa Khamrah": {
+    "id": "lattafa-khamrah",
+    "nombre": "Khamrah",
+    "marca": "Lattafa",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["ámbar", "especiado", "dulce"],
+    "notas": {
+      "salida": ["canela", "nuez moscada", "bergamota"],
+      "corazon": ["dátiles", "praliné", "nardo"],
+      "fondo": ["vainilla", "haba tonka", "maderas ambaradas", "mirra", "benjuí"]
+    }
+  },
+  "Lattafa Yara": {
+    "id": "lattafa-yara",
+    "nombre": "Yara",
+    "marca": "Lattafa",
+    "tipo": "árabe",
+    "genero": "mujer",
+    "familia": ["dulce", "afrutado", "cremoso"],
+    "notas": {
+      "salida": ["heliotropo", "orquídea", "mandarina"],
+      "corazon": ["notas gourmand", "frutas tropicales"],
+      "fondo": ["almizcle", "vainilla", "sándalo"]
+    }
+  },
+  "Lattafa Yara Tous": {
+    "id": "lattafa-yara-tous",
+    "nombre": "Yara Tous",
+    "marca": "Lattafa",
+    "tipo": "árabe",
+    "genero": "mujer",
+    "familia": ["dulce", "afrutado", "cremoso"],
+    "notas": {
+      "salida": ["mango", "coco", "maracuyá"],
+      "corazon": ["azahar", "heliotropo", "jazmín"],
+      "fondo": ["almizcle", "cashmeran", "vainilla"]
+    }
+  },
+  "Liquid Brun": {
+    "id": "liquid-brun",
+    "nombre": "Liquid Brun",
+    "marca": "French Avenue",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["dulce", "gourmand"],
+    "notas": {
+      "salida": ["azahar", "cardamomo", "canela", "bergamota"],
+      "corazon": ["vainilla bourbon", "elemí"],
+      "fondo": ["praliné", "almizcle", "ambroxan", "madera de guayaco"]
+    }
+  },
+  "Mancera Wave Musk": {
+    "id": "mancera-wave-musk",
+    "nombre": "Wave Musk",
+    "marca": "Mancera",
+    "tipo": "nicho",
+    "genero": "unisex",
+    "familia": ["fresco", "acuático", "almizclado"],
+    "notas": {
+      "salida": ["toronja", "hierbas", "grosella negra"],
+      "corazon": ["agua de mar", "madera flotante", "azahar", "sal"],
+      "fondo": ["almizcle blanco", "algas"]
+    }
+  },
+  "Mont Blanc Legend": {
+    "id": "mont-blanc-legend",
+    "nombre": "Legend",
+    "marca": "Montblanc",
+    "tipo": "diseñador",
+    "genero": "hombre",
+    "familia": ["fresco", "aromático", "amaderado"],
+    "notas": {
+      "salida": ["bergamota", "cítricos", "lavanda"],
+      "corazon": ["cedro blanco", "jazmín", "rosa"],
+      "fondo": ["evernyl", "haba tonka", "sándalo"]
+    }
+  },
+  "Nautica Voyage": {
+    "id": "nautica-voyage",
+    "nombre": "Voyage",
+    "marca": "Nautica",
+    "tipo": "diseñador",
+    "genero": "hombre",
+    "familia": ["fresco", "verde", "acuático"],
+    "notas": {
+      "salida": ["manzana", "hojas verdes"],
+      "corazon": ["loto", "mimosa"],
+      "fondo": ["musgo", "almizcle", "cedro", "ámbar"]
+    }
+  },
+  "Nitro Green": {
+    "id": "nitro-green",
+    "nombre": "Nitro Green",
+    "marca": "Dumont",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["amaderado", "aromático"],
+    "notas": {
+      "salida": ["azafrán", "vainilla", "jazmín"],
+      "corazon": ["lavanda", "cedro", "ámbar"],
+      "fondo": ["resina de abeto", "violeta", "notas terrosas"]
+    }
+  },
+  "Nitro Red": {
+    "id": "nitro-red",
+    "nombre": "Nitro Red",
+    "marca": "Dumont",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["afrutado", "fresco", "dulce"],
+    "notas": {
+      "salida": ["manzana", "lavanda", "bergamota"],
+      "corazon": ["sandía", "cedro", "cálamo"],
+      "fondo": ["ámbar", "pachulí", "sándalo"]
+    }
+  },
+  "Odyssey Aqua": {
+    "id": "odyssey-aqua",
+    "nombre": "Odyssey Aqua",
+    "marca": "Armaf",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["fresco", "cítrico", "acuático"],
+    "notas": {
+      "salida": ["artemisa", "naranja", "toronja"],
+      "corazon": ["menta", "lavanda"],
+      "fondo": ["ambroxan", "ciprés", "pachulí"]
+    }
+  },
+  "Odyssey Mandarin Sky": {
+    "id": "odyssey-mandarin-sky",
+    "nombre": "Odyssey Mandarin Sky",
+    "marca": "Armaf",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["dulce", "afrutado"],
+    "notas": {
+      "salida": ["mandarina", "naranja", "salvia", "azafrán"],
+      "corazon": ["caramelo", "haba tonka", "tagetes"],
+      "fondo": ["ambroxan", "cedro", "vetiver"]
+    }
+  },
+  "Odyssey Mega": {
+    "id": "odyssey-mega",
+    "nombre": "Odyssey Mega",
+    "marca": "Armaf",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["fresco", "cítrico", "afrutado"],
+    "notas": {
+      "salida": ["limón", "bergamota", "jengibre", "naranja", "menta"],
+      "corazon": ["geranio", "enebro", "piña", "salvia", "bayas"],
+      "fondo": ["cedro", "almizcle", "haba tonka", "vetiver"]
+    }
+  },
+  "Qaed al Fursan": {
+    "id": "qaed-al-fursan",
+    "nombre": "Qaed al Fursan",
+    "marca": "Lattafa",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["afrutado", "amaderado"],
+    "notas": {
+      "salida": ["piña", "azafrán"],
+      "corazon": ["bálsamo de abeto", "jazmín"],
+      "fondo": ["cedro", "ámbar", "oud"]
+    }
+  },
+  "Ralph’s Club": {
+    "id": "ralphs-club",
+    "nombre": "Ralph’s Club",
+    "marca": "Ralph Lauren",
+    "tipo": "diseñador",
+    "genero": "hombre",
+    "familia": ["fresco", "aromático", "amaderado"],
+    "notas": {
+      "salida": ["lavanda", "toronja", "manzana"],
+      "corazon": ["geranio", "azahar", "salvia"],
+      "fondo": ["cashmeran", "pachulí", "vetiver", "cedro"]
+    }
+  },
+  "Rasasi Hawas For Her": {
+    "id": "rasasi-hawas-for-her",
+    "nombre": "Hawas For Her",
+    "marca": "Rasasi",
+    "tipo": "árabe",
+    "genero": "mujer",
+    "familia": ["dulce", "afrutado", "floral"],
+    "notas": {
+      "salida": ["toronja", "manzana", "granada"],
+      "corazon": ["iris", "jazmín sambac", "cítricos"],
+      "fondo": ["praliné", "pachulí", "vetiver"]
+    }
+  },
+  "Rasasi Hawas For Him": {
+    "id": "rasasi-hawas-for-him",
+    "nombre": "Hawas For Him",
+    "marca": "Rasasi",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["fresco", "afrutado", "acuático"],
+    "notas": {
+      "salida": ["bergamota", "manzana", "pera", "limón", "piña", "canela"],
+      "corazon": ["azahar", "ciruela", "cardamomo", "melón", "violeta"],
+      "fondo": ["almizcle", "maderas ambaradas", "ámbar gris", "cedro", "pachulí", "sándalo"]
+    }
+  },
+  "Rasasi Hawas Ice": {
+    "id": "rasasi-hawas-ice",
+    "nombre": "Hawas Ice",
+    "marca": "Rasasi",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["fresco", "afrutado"],
+    "notas": {
+      "salida": ["manzana", "bergamota", "limón", "anís estrellado"],
+      "corazon": ["notas marinas", "acorde helado", "ciruela", "azahar", "cardamomo"],
+      "fondo": ["almizcle", "ámbar", "musgo", "madera flotante"]
+    }
+  },
+  "Rasasi Hawas Tropical": {
+    "id": "rasasi-hawas-tropical",
+    "nombre": "Hawas Tropical",
+    "marca": "Rasasi",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["afrutado", "fresco", "verde"],
+    "notas": {
+      "salida": ["hoja de higo", "agua de coco", "jengibre"],
+      "corazon": ["higo", "coco", "menta"],
+      "fondo": ["haba tonka", "sándalo", "almizcle"]
+    }
+  },
+  "Rayhaan Acuatica": {
+    "id": "rayhaan-acuatica",
+    "nombre": "Acuatica",
+    "marca": "Rayhaan",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["cítrico", "fresco", "cremoso"],
+    "notas": {
+      "salida": ["lima", "coco", "bergamota", "mandarina"],
+      "corazon": ["jengibre", "hibisco", "jazmín", "ylang-ylang"],
+      "fondo": ["almizcle", "caña de azúcar", "ron blanco"]
+    }
+  },
+  "Rome Pour Femme": {
+    "id": "rome-pour-femme",
+    "nombre": "Rome Pour Femme",
+    "marca": "Mast Perfume",
+    "tipo": "árabe",
+    "genero": "mujer",
+    "familia": ["floral", "afrutado", "dulce"],
+    "notas": {
+      "salida": ["grosella negra", "bergamota", "pimienta rosa"],
+      "corazon": ["jazmín", "violeta", "rosa", "frambuesa"],
+      "fondo": ["vainilla", "ámbar", "almizcle", "sándalo", "haba tonka"]
+    }
+  },
+  "Stallion 53": {
+    "id": "stallion-53",
+    "nombre": "Stallion 53",
+    "marca": "Emper",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["amaderado", "atalcado"],
+    "notas": {
+      "salida": ["violeta", "cardamomo"],
+      "corazon": ["iris", "ámbar"],
+      "fondo": ["sándalo", "cuero", "papiro", "ámbar"]
+    }
+  },
+  "Supremacy Collectors Edition": {
+    "id": "supremacy-collectors-edition",
+    "nombre": "Supremacy Collector’s Edition",
+    "marca": "Afnan",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["afrutado", "fresco", "amaderado"],
+    "notas": {
+      "salida": ["piña", "manzana", "bergamota", "flores blancas"],
+      "corazon": ["abedul", "ámbar", "azahar"],
+      "fondo": ["ámbar gris", "almizcle", "musgo de roble"]
+    }
+  },
+  "Tag Donna di Terra": {
+    "id": "tag-donna-di-terra",
+    "nombre": "Tag Donna di Terra",
+    "marca": "Armaf",
+    "tipo": "árabe",
+    "genero": "mujer",
+    "familia": ["floral", "terroso", "especiado"],
+    "notas": {
+      "salida": ["cítricos", "pimienta rosa"],
+      "corazon": ["rosa", "especias"],
+      "fondo": ["pachulí"]
+    }
+  },
+  "Tag Him Uomo Rosso": {
+    "id": "tag-him-uomo-rosso",
+    "nombre": "Tag Him Uomo Rosso",
+    "marca": "Armaf",
+    "tipo": "árabe",
+    "genero": "hombre",
+    "familia": ["dulce", "gourmand", "especiado"],
+    "notas": {
+      "salida": ["cardamomo", "lavanda"],
+      "corazon": ["pimienta negra", "especias"],
+      "fondo": ["haba tonka", "vainilla", "incienso", "pachulí"]
+    }
+  },
+  "Turathi Electric": {
+    "id": "turathi-electric",
+    "nombre": "Turathi Electric",
+    "marca": "Afnan",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["fresco", "afrutado", "cítrico"],
+    "notas": {
+      "salida": ["pera", "toronja rosa", "bergamota", "mandarina"],
+      "corazon": ["manzana", "cedro", "azahar"],
+      "fondo": ["ambrofix", "ámbar", "almizcle", "vainilla"]
+    }
+  },
+  "Valentino Born in Roma Intense": {
+    "id": "valentino-born-in-roma-intense",
+    "nombre": "Uomo Born in Roma Intense",
+    "marca": "Valentino",
+    "tipo": "diseñador",
+    "genero": "hombre",
+    "familia": ["dulce", "aromático", "amaderado"],
+    "notas": {
+      "salida": ["vainilla"],
+      "corazon": ["lavanda"],
+      "fondo": ["vetiver"]
+    }
+  },
+  "Vulcan Feu": {
+    "id": "vulcan-feu",
+    "nombre": "Vulcan Feu",
+    "marca": "French Avenue",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": ["afrutado", "especiado"],
+    "notas": {
+      "salida": ["mango", "jengibre", "limón", "ruibarbo"],
+      "corazon": ["jazmín", "pimienta rosa", "praliné", "violeta"],
+      "fondo": ["ámbar gris", "cedro", "musgo", "haba tonka"]
+    }
+  },
+  "YSL Libre EDP": {
+    "id": "ysl-libre-edp",
+    "nombre": "Libre EDP",
+    "marca": "Yves Saint Laurent",
+    "tipo": "diseñador",
+    "genero": "mujer",
+    "familia": ["floral", "aromático"],
+    "notas": {
+      "salida": ["mandarina", "lavanda", "grosella negra", "petitgrain"],
+      "corazon": ["lavanda", "azahar", "jazmín"],
+      "fondo": ["vainilla", "almizcle", "cedro", "ámbar gris"]
+    }
+  }
+}

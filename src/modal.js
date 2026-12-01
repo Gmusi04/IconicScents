@@ -1,9 +1,35 @@
 // Vista rápida de un perfume.
 import { estado, tieneDecants, tieneFrasco, premiumIncluido } from './store.js';
-import { visual, botonFavorito, configDecant, configFrasco, estadoFrasco, pintarPrecios } from './tarjeta.js';
+import { ML_SOLO_VIDRIO } from './config.js';
+import { visual, botonFavorito, configDecant, configFrasco, estadoFrasco, pintarPrecios, familiaTexto } from './tarjeta.js';
 import { esc, dinero, bloquearScroll, sinMovimiento, TIPO_ETIQUETA, GENERO_ETIQUETA } from './util.js';
 
 const $ = (s) => document.querySelector(s);
+
+const lista = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}` : xs[0] ?? '');
+
+// Una frase armada solo con las notas de la ficha, sin adornos.
+function descripcion(p) {
+  const n = p.notas;
+  if (!n) return '';
+  const partes = [];
+  if (n.salida?.length) partes.push(`Abre con ${lista(n.salida.slice(0, 3))}`);
+  if (n.corazon?.length) partes.push(`en el corazón lleva ${lista(n.corazon.slice(0, 3))}`);
+  if (n.fondo?.length) partes.push(`y termina en ${lista(n.fondo.slice(0, 3))}`);
+  return `${partes.join(', ').replace(', y termina', ' y termina')}.`;
+}
+
+function piramide(p) {
+  const n = p.notas;
+  if (!n) return '';
+  const fila = (titulo, xs) =>
+    xs?.length ? `<div><dt>${titulo}</dt><dd>${xs.map((x) => `<span>${esc(x)}</span>`).join('')}</dd></div>` : '';
+  return `<section class="modal-bloque" aria-label="Notas">
+    <h3>Notas</h3>
+    <p class="modal-descripcion">${esc(descripcion(p))}</p>
+    <dl class="piramide">${fila('Salida', n.salida)}${fila('Corazón', n.corazon)}${fila('Fondo', n.fondo)}</dl>
+  </section>`;
+}
 let abierto = false;
 let origen = null;
 
@@ -12,7 +38,8 @@ function contenido(p) {
   const datos = [
     p.marca && ['Marca', p.marca],
     TIPO_ETIQUETA[p.tipo] && ['Tipo', TIPO_ETIQUETA[p.tipo]],
-    GENERO_ETIQUETA[p.genero] && ['Para', GENERO_ETIQUETA[p.genero].replace('Para ', '')],
+    GENERO_ETIQUETA[p.genero] && ['Para', p.genero === 'unisex' ? 'Él y ella' : GENERO_ETIQUETA[p.genero].replace('Para ', '')],
+    p.familia?.length && ['Estilo', familiaTexto(p)],
   ].filter(Boolean);
   const pocos = tieneDecants(p) && p.mlDisponibles > 0 && p.mlDisponibles < 30;
 
@@ -26,8 +53,10 @@ function contenido(p) {
       ${tieneDecants(p) ? `<section class="modal-bloque" aria-label="Decant">
         <h3>Decant ${pocos ? '<span class="sello sello-pocos">Quedan pocos ml</span>' : ''}</h3>
         ${configDecant(p, { contexto: 'modal' })}
-        ${premiumIncluido(p) ? '' : '<p class="modal-nota">El frasco premium es de aluminio. Suma lo mismo en cualquier tamaño.</p>'}
+        <p class="modal-nota">${!p.precios[30] ? '' : premiumIncluido(p) ? 'En 5 y 10 ml el frasco premium de aluminio ya va incluido.' : 'El frasco premium es de aluminio y suma lo mismo en 5 o 10 ml.'} ${!p.precios[30] ? '' : ML_SOLO_VIDRIO.map((m) => `El de ${m} ml`).join(' y ')} va en frasco de vidrio.</p>
       </section>` : ''}
+
+      ${piramide(p)}
 
       ${tieneFrasco(p) ? `<section class="modal-bloque" aria-label="Frasco completo">
         <h3>Frasco completo ${estadoFrasco(p)}</h3>

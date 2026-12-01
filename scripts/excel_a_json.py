@@ -13,8 +13,12 @@ Qué se toma del Excel cada vez que lo corres:
   - Discovery sets (precio, para quién, ocasión, perfumes) -> hoja "Discovery Sets"
   - Orden de "lo que más se lleva"                     -> hoja "Ventas" (solo el orden, no las cantidades)
 
-Qué NO se pisa: si ya editaste a mano marca, tipo, genero o nombre en
-perfumes.json, el script respeta lo que pusiste.
+Marca, tipo, género, familia y notas NO vienen en el Excel: salen de
+data/fichas.json (una ficha por perfume, con el mismo nombre que en el Excel).
+Un perfume con "ocultar": true en su ficha no se publica en la página.
+
+Nunca se publica nada de las hojas de compras, deudas, pendientes, ventas por
+cliente ni consignación: de "Ventas" solo se usa el orden de lo más vendido.
 """
 
 import json
@@ -29,74 +33,7 @@ import openpyxl
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "public" / "data"
 
-# Marca y tipo de cada perfume. El Excel no trae estos datos, así que salen de
-# tu catálogo anterior o del propio nombre. Los que dicen None no los conozco
-# con seguridad: llénalos tú en perfumes.json.
-# formato: "Nombre en Excel": (marca, nombre a mostrar, tipo)
-MARCAS = {
-    "9am Femme": ("Afnan", "9am Femme", "árabe"),
-    "Aether Extrait": ("French Avenue", "Aether Extrait", "árabe"),
-    "Afnan 9am Dive": ("Afnan", "9am Dive", "árabe"),
-    "Afnan 9pm": ("Afnan", "9pm", "árabe"),
-    "Afnan 9pm Rebel": ("Afnan", "9pm Rebel", "árabe"),
-    "Ahmed Al Maghribi Kaaf": ("Ahmed Al Maghribi", "Kaaf", "árabe"),
-    "Arabiyat Prestige Marwa": ("Arabiyat Prestige", "Marwa", "árabe"),
-    "Armaf Island Bliss": ("Armaf", "Island Bliss", "árabe"),
-    "Bharara King": ("Bharara", "King", "árabe"),
-    "Blue Artisan Teal": (None, "Blue Artisan Teal", None),
-    "Bvlgari Aqva": ("Bvlgari", "Aqva", "diseñador"),
-    "Chanel Chance Eau Fraiche": ("Chanel", "Chance Eau Fraîche", "diseñador"),
-    "Club de Nuit Iconic": ("Armaf", "Club de Nuit Iconic", "árabe"),
-    "Club de Nuit Intense": ("Armaf", "Club de Nuit Intense", "árabe"),
-    "Club de Nuit Milestone": ("Armaf", "Club de Nuit Milestone", "árabe"),
-    "Coach Signature": ("Coach", "Signature", "diseñador"),
-    "Eter Arabian Sky": (None, "Eter Arabian Sky", None),
-    "Forbidden Fruit": (None, "Forbidden Fruit", None),
-    "Game of Spades King": ("Jo Milano", "Game of Spades King", "árabe"),
-    "Grey Vetiver": ("Tom Ford", "Grey Vetiver", "diseñador"),
-    "Hooked Pour Femme": (None, "Hooked Pour Femme", None),
-    "Khadlaj Island": ("Khadlaj", "Island", "árabe"),
-    "Lattafa Afeef": ("Lattafa", "Afeef", "árabe"),
-    "Lattafa Art of Universe": ("Lattafa", "Art of Universe", "árabe"),
-    "Lattafa Asad": ("Lattafa", "Asad", "árabe"),
-    "Lattafa Asad Elixir": ("Lattafa", "Asad Elixir", "árabe"),
-    "Lattafa His Confession": ("Lattafa", "His Confession", "árabe"),
-    "Lattafa Jasoor": ("Lattafa", "Jasoor", "árabe"),
-    "Lattafa Khamrah": ("Lattafa", "Khamrah", "árabe"),
-    "Lattafa Yara": ("Lattafa", "Yara", "árabe"),
-    "Lattafa Yara Tous": ("Lattafa", "Yara Tous", "árabe"),
-    "Liquid Brun": ("French Avenue", "Liquid Brun", "árabe"),
-    "Mancera Wave Musk": ("Mancera", "Wave Musk", "nicho"),
-    "Mont Blanc Legend": ("Montblanc", "Legend", "diseñador"),
-    "Nautica Voyage": ("Nautica", "Voyage", "diseñador"),
-    "Nitro Green": ("Dumont", "Nitro Green", "árabe"),
-    "Nitro Red": ("Dumont", "Nitro Red", "árabe"),
-    "Odyssey Aqua": ("Armaf", "Odyssey Aqua", "árabe"),
-    "Odyssey Mandarin Sky": ("Armaf", "Odyssey Mandarin Sky", "árabe"),
-    "Odyssey Mega": ("Armaf", "Odyssey Mega", "árabe"),
-    "Qaed al Fursan": ("Lattafa", "Qaed al Fursan", "árabe"),
-    "Ralph’s Club": ("Ralph Lauren", "Ralph’s Club", "diseñador"),
-    "Rasasi Hawas For Her": ("Rasasi", "Hawas For Her", "árabe"),
-    "Rasasi Hawas For Him": ("Rasasi", "Hawas For Him", "árabe"),
-    "Rasasi Hawas Ice": ("Rasasi", "Hawas Ice", "árabe"),
-    "Rasasi Hawas Tropical": ("Rasasi", "Hawas Tropical", "árabe"),
-    "Rayhaan Acuatica": ("Rayhaan", "Acuatica", "árabe"),
-    "Rome Pour Femme": ("MP", "Rome Pour Femme", "árabe"),
-    "Stallion 53": (None, "Stallion 53", None),
-    "Supremacy Collectors Edition": ("Afnan", "Supremacy Collector’s Edition", "árabe"),
-    "Tag Donna di Terra": ("Armaf", "Tag Donna di Terra", "árabe"),
-    "Tag Him Uomo Rosso": ("Armaf", "Tag Him Uomo Rosso", "árabe"),
-    "Turathi Electric": ("Afnan", "Turathi Electric", "árabe"),
-    "Valentino Born in Roma Intense": ("Valentino", "Born in Roma Intense", "diseñador"),
-    "Vulcan Feu": ("French Avenue", "Vulcan Feu", "árabe"),
-    "YSL Libre EDP": ("Yves Saint Laurent", "Libre EDP", "diseñador"),
-}
-
-# Género solo cuando el propio nombre lo dice.
-GENERO_EN_NOMBRE = [
-    (r"\b(femme|for her|donna)\b", "mujer"),
-    (r"\b(for him|uomo)\b", "hombre"),
-]
+FICHAS = RAIZ / "data" / "fichas.json"
 
 
 def slug(texto):
@@ -201,22 +138,14 @@ def main():
     sets = leer_discovery(wb)
     ranking = leer_ranking(wb)
 
-    previo = {}
-    ruta = SALIDA / "perfumes.json"
-    if ruta.exists():
-        for p in json.loads(ruta.read_text(encoding="utf-8")):
-            previo[p["nombreExcel"]] = p
-
-    genero_set = {}
-    for s in sets:
-        g = {"Hombre": "hombre", "Mujer": "mujer"}.get(s["para"])
-        for p in s["perfumes"]:
-            if g:
-                genero_set.setdefault(p["nombreExcel"], g)
+    fichas = json.loads(FICHAS.read_text(encoding="utf-8")) if FICHAS.exists() else {}
 
     nombres = list(dict.fromkeys(list(lista) + list(inv) + list(stock)))
     perfumes, faltantes = [], []
     for n in nombres:
+        ficha = fichas.get(n, {})
+        if ficha.get("ocultar"):
+            continue
         lp, iv, st = lista.get(n, {}), inv.get(n, {}), stock.get(n, {})
         precios = {
             "5": lp.get("5") or iv.get("5"),
@@ -225,47 +154,44 @@ def main():
         }
         precios = {k: v for k, v in precios.items() if v}
         completo = lp.get("completo") or st.get("precio") or iv.get("completo")
+        if not precios and not completo:
+            continue
 
-        marca, nombre, tipo = MARCAS.get(n, (None, n, None))
-        genero = None
-        for patron, g in GENERO_EN_NOMBRE:
-            if re.search(patron, n, re.I):
-                genero = g
-        genero = genero or genero_set.get(n)
-
-        viejo = previo.get(n, {})
         p = {
-            "id": viejo.get("id") or slug(n),
+            "id": ficha.get("id") or slug(n),
             "nombreExcel": n,
-            "nombre": viejo.get("nombre") or nombre,
-            "marca": viejo.get("marca") or marca or "",
-            "tipo": viejo.get("tipo") or tipo or "",
-            "genero": viejo.get("genero") or genero or "",
+            "nombre": ficha.get("nombre") or n,
+            "marca": ficha.get("marca", ""),
+            "tipo": ficha.get("tipo", ""),
+            "genero": ficha.get("genero", ""),
+            "familia": ficha.get("familia", []),
+            "notas": ficha.get("notas"),
             "precios": precios,
             "mlDisponibles": iv.get("mlRestantes", 0) if n in inv else 0,
             "frascoCompleto": {"precio": completo, "unidades": st.get("unidades", 0)} if completo else None,
             "ranking": (ranking.index(n) + 1) if n in ranking else None,
         }
-        if not precios and not completo:
-            continue
         perfumes.append(p)
-        falta = [k for k in ("marca", "tipo", "genero") if not p[k]]
-        if falta:
-            faltantes.append(f"  {n}: falta {', '.join(falta)}")
+        if not ficha:
+            faltantes.append(f"  {n}: no tiene ficha en data/fichas.json (sale sin marca ni notas)")
+        else:
+            falta = [k for k in ("marca", "tipo", "genero", "notas") if not p[k]]
+            if falta:
+                faltantes.append(f"  {n}: falta {', '.join(falta)}")
 
     perfumes.sort(key=lambda p: p["nombre"].lower())
     ids = {p["nombreExcel"]: p["id"] for p in perfumes}
     for s in sets:
-        s["perfumes"] = [ids.get(p["nombreExcel"], slug(p["nombreExcel"])) for p in s["perfumes"]]
+        s["perfumes"] = [ids[p["nombreExcel"]] for p in s["perfumes"] if p["nombreExcel"] in ids]
 
     SALIDA.mkdir(parents=True, exist_ok=True)
-    ruta.write_text(json.dumps(perfumes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (SALIDA / "perfumes.json").write_text(json.dumps(perfumes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (SALIDA / "discovery-sets.json").write_text(
         json.dumps(sets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"{len(perfumes)} perfumes y {len(sets)} discovery sets guardados en {SALIDA}")
     if faltantes:
-        print("Datos que no vienen en el Excel (llénalos en perfumes.json si quieres):")
+        print("Revisa estas fichas en data/fichas.json:")
         print("\n".join(faltantes))
 
 

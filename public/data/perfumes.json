@@ -5,7 +5,31 @@
     "nombre": "9am Dive",
     "marca": "Afnan",
     "tipo": "árabe",
-    "genero": "hombre",
+    "genero": "unisex",
+    "familia": [
+      "fresco",
+      "acuático",
+      "cítrico"
+    ],
+    "notas": {
+      "salida": [
+        "menta",
+        "grosella negra",
+        "limón",
+        "pimienta rosa"
+      ],
+      "corazon": [
+        "manzana",
+        "cedro",
+        "incienso"
+      ],
+      "fondo": [
+        "pachulí",
+        "jengibre",
+        "sándalo",
+        "jazmín"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -25,6 +49,27 @@
     "marca": "Afnan",
     "tipo": "árabe",
     "genero": "mujer",
+    "familia": [
+      "afrutado",
+      "dulce",
+      "floral"
+    ],
+    "notas": {
+      "salida": [
+        "mandarina",
+        "bergamota",
+        "toronja"
+      ],
+      "corazon": [
+        "grosella negra",
+        "frambuesa"
+      ],
+      "fondo": [
+        "ámbar",
+        "almizcle",
+        "naranja"
+      ]
+    },
     "precios": {
       "5": 90,
       "10": 160,
@@ -43,7 +88,30 @@
     "nombre": "9pm",
     "marca": "Afnan",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "dulce",
+      "afrutado",
+      "gourmand"
+    ],
+    "notas": {
+      "salida": [
+        "manzana",
+        "canela",
+        "lavanda",
+        "bergamota"
+      ],
+      "corazon": [
+        "azahar",
+        "lirio de los valles"
+      ],
+      "fondo": [
+        "vainilla",
+        "haba tonka",
+        "ámbar",
+        "pachulí"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -62,7 +130,30 @@
     "nombre": "9pm Rebel",
     "marca": "Afnan",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "unisex",
+    "familia": [
+      "afrutado",
+      "dulce",
+      "amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "piña",
+        "manzana verde",
+        "mandarina"
+      ],
+      "corazon": [
+        "vainilla",
+        "cedro",
+        "musgo de roble"
+      ],
+      "fondo": [
+        "ámbar gris",
+        "maderas secas",
+        "almizcle",
+        "caramelo"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -81,7 +172,31 @@
     "nombre": "Acuatica",
     "marca": "Rayhaan",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "cítrico",
+      "fresco",
+      "cremoso"
+    ],
+    "notas": {
+      "salida": [
+        "lima",
+        "coco",
+        "bergamota",
+        "mandarina"
+      ],
+      "corazon": [
+        "jengibre",
+        "hibisco",
+        "jazmín",
+        "ylang-ylang"
+      ],
+      "fondo": [
+        "almizcle",
+        "caña de azúcar",
+        "ron blanco"
+      ]
+    },
     "precios": {
       "5": 120,
       "10": 210,
@@ -100,7 +215,30 @@
     "nombre": "Aether Extrait",
     "marca": "French Avenue",
     "tipo": "árabe",
-    "genero": "hombre",
+    "genero": "unisex",
+    "familia": [
+      "fresco",
+      "verde",
+      "afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "manzana verde",
+        "bergamota",
+        "mandarina"
+      ],
+      "corazon": [
+        "cashmeran",
+        "cedro",
+        "petitgrain",
+        "violeta"
+      ],
+      "fondo": [
+        "musgo de roble",
+        "almizcle",
+        "maderas ambaradas"
+      ]
+    },
     "precios": {
       "5": 120,
       "10": 210,
@@ -119,7 +257,30 @@
     "nombre": "Afeef",
     "marca": "Lattafa",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "unisex",
+    "familia": [
+      "afrutado",
+      "dulce",
+      "floral"
+    ],
+    "notas": {
+      "salida": [
+        "bergamota",
+        "durazno",
+        "pimienta rosa"
+      ],
+      "corazon": [
+        "jazmín",
+        "azahar",
+        "nardo"
+      ],
+      "fondo": [
+        "ámbar",
+        "pachulí",
+        "praliné",
+        "sándalo"
+      ]
+    },
     "precios": {
       "5": 120,
       "10": 210,
@@ -139,6 +300,25 @@
     "marca": "Bvlgari",
     "tipo": "diseñador",
     "genero": "hombre",
+    "familia": [
+      "acuático",
+      "fresco",
+      "cítrico"
+    ],
+    "notas": {
+      "salida": [
+        "mandarina",
+        "petitgrain"
+      ],
+      "corazon": [
+        "algas marinas",
+        "santolina"
+      ],
+      "fondo": [
+        "ámbar mineral",
+        "salvia"
+      ]
+    },
     "precios": {
       "5": 120,
       "10": 240,
@@ -152,9 +332,31 @@
     "id": "lattafa-art-of-universe",
     "nombreExcel": "Lattafa Art of Universe",
     "nombre": "Art of Universe",
-    "marca": "Lattafa",
+    "marca": "Lattafa Pride",
     "tipo": "árabe",
     "genero": "hombre",
+    "familia": [
+      "afrutado",
+      "fresco",
+      "cítrico"
+    ],
+    "notas": {
+      "salida": [
+        "jengibre",
+        "mandarina",
+        "menta",
+        "bergamota"
+      ],
+      "corazon": [
+        "pera",
+        "azahar"
+      ],
+      "fondo": [
+        "almizcle",
+        "ámbar",
+        "cedro"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -173,7 +375,31 @@
     "nombre": "Asad",
     "marca": "Lattafa",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "especiado",
+      "ámbar",
+      "amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "pimienta negra",
+        "piña",
+        "tabaco"
+      ],
+      "corazon": [
+        "café",
+        "pachulí",
+        "iris"
+      ],
+      "fondo": [
+        "ámbar",
+        "vainilla",
+        "maderas secas",
+        "benjuí",
+        "ládano"
+      ]
+    },
     "precios": {
       "5": 90,
       "10": 160,
@@ -192,7 +418,30 @@
     "nombre": "Asad Elixir",
     "marca": "Lattafa",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "especiado",
+      "dulce",
+      "amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "pimienta rosa",
+        "toronja",
+        "azafrán"
+      ],
+      "corazon": [
+        "vainilla",
+        "cedro",
+        "tabaco"
+      ],
+      "fondo": [
+        "incienso",
+        "ámbar",
+        "cashmeran",
+        "pachulí"
+      ]
+    },
     "precios": {
       "5": 110,
       "10": 190,
@@ -212,6 +461,8 @@
     "marca": "",
     "tipo": "",
     "genero": "hombre",
+    "familia": [],
+    "notas": null,
     "precios": {
       "5": 100,
       "10": 200,
@@ -222,31 +473,36 @@
     "ranking": null
   },
   {
-    "id": "valentino-born-in-roma-intense",
-    "nombreExcel": "Valentino Born in Roma Intense",
-    "nombre": "Born in Roma Intense",
-    "marca": "Valentino",
-    "tipo": "diseñador",
-    "genero": "",
-    "precios": {
-      "5": 240,
-      "10": 480,
-      "30": 1200
-    },
-    "mlDisponibles": 100,
-    "frascoCompleto": {
-      "precio": 3000,
-      "unidades": 0
-    },
-    "ranking": null
-  },
-  {
     "id": "chanel-chance-eau-fraiche",
     "nombreExcel": "Chanel Chance Eau Fraiche",
     "nombre": "Chance Eau Fraîche",
     "marca": "Chanel",
     "tipo": "diseñador",
-    "genero": "",
+    "genero": "mujer",
+    "familia": [
+      "fresco",
+      "cítrico",
+      "floral"
+    ],
+    "notas": {
+      "salida": [
+        "cítricos",
+        "cedro"
+      ],
+      "corazon": [
+        "jazmín",
+        "jacinto de agua",
+        "pimienta rosa"
+      ],
+      "fondo": [
+        "almizcle",
+        "iris",
+        "vetiver",
+        "ámbar",
+        "pachulí",
+        "teca"
+      ]
+    },
     "precios": {
       "5": 150,
       "10": 270,
@@ -263,6 +519,33 @@
     "marca": "Armaf",
     "tipo": "árabe",
     "genero": "hombre",
+    "familia": [
+      "fresco",
+      "cítrico"
+    ],
+    "notas": {
+      "salida": [
+        "toronja",
+        "limón",
+        "menta",
+        "cilantro",
+        "pimienta rosa"
+      ],
+      "corazon": [
+        "nuez moscada",
+        "jengibre",
+        "jazmín",
+        "melón"
+      ],
+      "fondo": [
+        "ámbar",
+        "sándalo",
+        "cedro",
+        "ládano",
+        "pachulí",
+        "incienso"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -281,7 +564,32 @@
     "nombre": "Club de Nuit Intense",
     "marca": "Armaf",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "cítrico",
+      "ahumado",
+      "afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "limón",
+        "bergamota",
+        "grosella negra",
+        "piña",
+        "manzana"
+      ],
+      "corazon": [
+        "abedul",
+        "jazmín",
+        "rosa"
+      ],
+      "fondo": [
+        "ámbar gris",
+        "almizcle",
+        "pachulí",
+        "vainilla"
+      ]
+    },
     "precios": {
       "5": 80,
       "10": 150,
@@ -300,7 +608,29 @@
     "nombre": "Club de Nuit Milestone",
     "marca": "Armaf",
     "tipo": "árabe",
-    "genero": "hombre",
+    "genero": "unisex",
+    "familia": [
+      "fresco",
+      "acuático",
+      "afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "notas marinas",
+        "frutos rojos",
+        "bergamota"
+      ],
+      "corazon": [
+        "sándalo",
+        "violeta",
+        "maderas blancas"
+      ],
+      "fondo": [
+        "ambroxan",
+        "almizcle",
+        "vetiver"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -317,9 +647,38 @@
     "id": "eter-arabian-sky",
     "nombreExcel": "Eter Arabian Sky",
     "nombre": "Eter Arabian Sky",
-    "marca": "",
-    "tipo": "",
-    "genero": "",
+    "marca": "Armaf",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": [
+      "cítrico",
+      "amaderado",
+      "cuero"
+    ],
+    "notas": {
+      "salida": [
+        "toronja",
+        "bergamota",
+        "limón",
+        "naranja",
+        "pimienta",
+        "piña"
+      ],
+      "corazon": [
+        "caramelo",
+        "geranio",
+        "lavanda",
+        "ylang-ylang"
+      ],
+      "fondo": [
+        "ámbar",
+        "cedro",
+        "cuero",
+        "almizcle",
+        "pachulí",
+        "vetiver"
+      ]
+    },
     "precios": {
       "5": 120,
       "10": 210,
@@ -339,6 +698,8 @@
     "marca": "",
     "tipo": "",
     "genero": "",
+    "familia": [],
+    "notas": null,
     "precios": {
       "5": 130,
       "10": 260
@@ -353,7 +714,27 @@
     "nombre": "Game of Spades King",
     "marca": "Jo Milano",
     "tipo": "árabe",
-    "genero": "hombre",
+    "genero": "unisex",
+    "familia": [
+      "cítrico",
+      "afrutado",
+      "dulce"
+    ],
+    "notas": {
+      "salida": [
+        "bergamota",
+        "lima",
+        "naranja"
+      ],
+      "corazon": [
+        "notas afrutadas"
+      ],
+      "fondo": [
+        "ámbar",
+        "vainilla bourbon",
+        "almizcle blanco"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 200,
@@ -364,27 +745,34 @@
     "ranking": 33
   },
   {
-    "id": "grey-vetiver",
-    "nombreExcel": "Grey Vetiver",
-    "nombre": "Grey Vetiver",
-    "marca": "Tom Ford",
-    "tipo": "diseñador",
-    "genero": "",
-    "precios": {
-      "5": 250,
-      "10": 500
-    },
-    "mlDisponibles": 10,
-    "frascoCompleto": null,
-    "ranking": null
-  },
-  {
     "id": "rasasi-hawas-for-her",
     "nombreExcel": "Rasasi Hawas For Her",
     "nombre": "Hawas For Her",
     "marca": "Rasasi",
     "tipo": "árabe",
     "genero": "mujer",
+    "familia": [
+      "dulce",
+      "afrutado",
+      "floral"
+    ],
+    "notas": {
+      "salida": [
+        "toronja",
+        "manzana",
+        "granada"
+      ],
+      "corazon": [
+        "iris",
+        "jazmín sambac",
+        "cítricos"
+      ],
+      "fondo": [
+        "praliné",
+        "pachulí",
+        "vetiver"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -404,6 +792,36 @@
     "marca": "Rasasi",
     "tipo": "árabe",
     "genero": "hombre",
+    "familia": [
+      "fresco",
+      "afrutado",
+      "acuático"
+    ],
+    "notas": {
+      "salida": [
+        "bergamota",
+        "manzana",
+        "pera",
+        "limón",
+        "piña",
+        "canela"
+      ],
+      "corazon": [
+        "azahar",
+        "ciruela",
+        "cardamomo",
+        "melón",
+        "violeta"
+      ],
+      "fondo": [
+        "almizcle",
+        "maderas ambaradas",
+        "ámbar gris",
+        "cedro",
+        "pachulí",
+        "sándalo"
+      ]
+    },
     "precios": {
       "5": 110,
       "10": 190,
@@ -422,7 +840,32 @@
     "nombre": "Hawas Ice",
     "marca": "Rasasi",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "fresco",
+      "afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "manzana",
+        "bergamota",
+        "limón",
+        "anís estrellado"
+      ],
+      "corazon": [
+        "notas marinas",
+        "acorde helado",
+        "ciruela",
+        "azahar",
+        "cardamomo"
+      ],
+      "fondo": [
+        "almizcle",
+        "ámbar",
+        "musgo",
+        "madera flotante"
+      ]
+    },
     "precios": {
       "5": 120,
       "10": 210,
@@ -442,6 +885,28 @@
     "marca": "Rasasi",
     "tipo": "árabe",
     "genero": "hombre",
+    "familia": [
+      "afrutado",
+      "fresco",
+      "verde"
+    ],
+    "notas": {
+      "salida": [
+        "hoja de higo",
+        "agua de coco",
+        "jengibre"
+      ],
+      "corazon": [
+        "higo",
+        "coco",
+        "menta"
+      ],
+      "fondo": [
+        "haba tonka",
+        "sándalo",
+        "almizcle"
+      ]
+    },
     "precios": {
       "5": 120,
       "10": 210,
@@ -461,6 +926,32 @@
     "marca": "Lattafa",
     "tipo": "árabe",
     "genero": "hombre",
+    "familia": [
+      "dulce",
+      "atalcado",
+      "especiado"
+    ],
+    "notas": {
+      "salida": [
+        "canela",
+        "mandarina",
+        "lavanda"
+      ],
+      "corazon": [
+        "iris",
+        "mahonial",
+        "benjuí",
+        "ciprés"
+      ],
+      "fondo": [
+        "incienso",
+        "haba tonka",
+        "vainilla",
+        "ámbar",
+        "cedro",
+        "pachulí"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -477,9 +968,31 @@
     "id": "hooked-pour-femme",
     "nombreExcel": "Hooked Pour Femme",
     "nombre": "Hooked Pour Femme",
-    "marca": "",
-    "tipo": "",
+    "marca": "Rue Broca (Afnan)",
+    "tipo": "árabe",
     "genero": "mujer",
+    "familia": [
+      "floral",
+      "cremoso",
+      "afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "bergamota",
+        "zarzamora",
+        "pimienta rosa"
+      ],
+      "corazon": [
+        "ciprés",
+        "rosa",
+        "maderas"
+      ],
+      "fondo": [
+        "ámbar",
+        "almizcle",
+        "vetiver"
+      ]
+    },
     "precios": {
       "5": 90,
       "10": 160,
@@ -498,7 +1011,29 @@
     "nombre": "Island",
     "marca": "Khadlaj",
     "tipo": "árabe",
-    "genero": "hombre",
+    "genero": "unisex",
+    "familia": [
+      "dulce",
+      "afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "piña",
+        "ciprés",
+        "iris",
+        "jengibre"
+      ],
+      "corazon": [
+        "coco",
+        "notas amaderadas"
+      ],
+      "fondo": [
+        "haba tonka",
+        "ámbar",
+        "ámbar gris",
+        "sándalo"
+      ]
+    },
     "precios": {
       "5": 110,
       "10": 190,
@@ -518,6 +1053,28 @@
     "marca": "Armaf",
     "tipo": "árabe",
     "genero": "mujer",
+    "familia": [
+      "dulce",
+      "afrutado",
+      "cremoso"
+    ],
+    "notas": {
+      "salida": [
+        "bayas",
+        "notas verdes"
+      ],
+      "corazon": [
+        "coco",
+        "lactona",
+        "azahar",
+        "nenúfar"
+      ],
+      "fondo": [
+        "haba tonka",
+        "almizcle",
+        "vainilla"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -536,7 +1093,30 @@
     "nombre": "Jasoor",
     "marca": "Lattafa",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "especiado",
+      "aromático"
+    ],
+    "notas": {
+      "salida": [
+        "cardamomo",
+        "bergamota",
+        "canela",
+        "pimienta"
+      ],
+      "corazon": [
+        "tabaco",
+        "geranio",
+        "lavanda"
+      ],
+      "fondo": [
+        "haba tonka",
+        "pachulí",
+        "cuero",
+        "vetiver"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -555,7 +1135,28 @@
     "nombre": "Kaaf",
     "marca": "Ahmed Al Maghribi",
     "tipo": "árabe",
-    "genero": "hombre",
+    "genero": "unisex",
+    "familia": [
+      "fresco",
+      "acuático",
+      "afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "naranja",
+        "frutos rojos",
+        "sandía"
+      ],
+      "corazon": [
+        "jazmín",
+        "lirio de los valles"
+      ],
+      "fondo": [
+        "sándalo",
+        "ambroxan",
+        "almizcle blanco"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -574,7 +1175,31 @@
     "nombre": "Khamrah",
     "marca": "Lattafa",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "unisex",
+    "familia": [
+      "ámbar",
+      "especiado",
+      "dulce"
+    ],
+    "notas": {
+      "salida": [
+        "canela",
+        "nuez moscada",
+        "bergamota"
+      ],
+      "corazon": [
+        "dátiles",
+        "praliné",
+        "nardo"
+      ],
+      "fondo": [
+        "vainilla",
+        "haba tonka",
+        "maderas ambaradas",
+        "mirra",
+        "benjuí"
+      ]
+    },
     "precios": {
       "5": 90,
       "10": 160,
@@ -593,7 +1218,27 @@
     "nombre": "King",
     "marca": "Bharara",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "dulce",
+      "afrutado",
+      "cítrico"
+    ],
+    "notas": {
+      "salida": [
+        "bergamota",
+        "limón",
+        "naranja"
+      ],
+      "corazon": [
+        "notas afrutadas"
+      ],
+      "fondo": [
+        "ámbar",
+        "almizcle blanco",
+        "vainilla"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -612,7 +1257,29 @@
     "nombre": "Legend",
     "marca": "Montblanc",
     "tipo": "diseñador",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "fresco",
+      "aromático",
+      "amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "bergamota",
+        "cítricos",
+        "lavanda"
+      ],
+      "corazon": [
+        "cedro blanco",
+        "jazmín",
+        "rosa"
+      ],
+      "fondo": [
+        "evernyl",
+        "haba tonka",
+        "sándalo"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -631,7 +1298,30 @@
     "nombre": "Libre EDP",
     "marca": "Yves Saint Laurent",
     "tipo": "diseñador",
-    "genero": "",
+    "genero": "mujer",
+    "familia": [
+      "floral",
+      "aromático"
+    ],
+    "notas": {
+      "salida": [
+        "mandarina",
+        "lavanda",
+        "grosella negra",
+        "petitgrain"
+      ],
+      "corazon": [
+        "lavanda",
+        "azahar",
+        "jazmín"
+      ],
+      "fondo": [
+        "vainilla",
+        "almizcle",
+        "cedro",
+        "ámbar gris"
+      ]
+    },
     "precios": {
       "5": 220,
       "10": 440,
@@ -650,7 +1340,29 @@
     "nombre": "Liquid Brun",
     "marca": "French Avenue",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "unisex",
+    "familia": [
+      "dulce",
+      "gourmand"
+    ],
+    "notas": {
+      "salida": [
+        "azahar",
+        "cardamomo",
+        "canela",
+        "bergamota"
+      ],
+      "corazon": [
+        "vainilla bourbon",
+        "elemí"
+      ],
+      "fondo": [
+        "praliné",
+        "almizcle",
+        "ambroxan",
+        "madera de guayaco"
+      ]
+    },
     "precios": {
       "5": 110,
       "10": 200,
@@ -669,7 +1381,28 @@
     "nombre": "Marwa",
     "marca": "Arabiyat Prestige",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "unisex",
+    "familia": [
+      "fresco",
+      "cítrico"
+    ],
+    "notas": {
+      "salida": [
+        "bergamota",
+        "jengibre",
+        "petitgrain"
+      ],
+      "corazon": [
+        "té negro",
+        "geranio",
+        "incienso"
+      ],
+      "fondo": [
+        "ambroxan",
+        "almizcle",
+        "madera de guayaco"
+      ]
+    },
     "precios": {
       "5": 140,
       "10": 250,
@@ -689,6 +1422,27 @@
     "marca": "Dumont",
     "tipo": "árabe",
     "genero": "hombre",
+    "familia": [
+      "amaderado",
+      "aromático"
+    ],
+    "notas": {
+      "salida": [
+        "azafrán",
+        "vainilla",
+        "jazmín"
+      ],
+      "corazon": [
+        "lavanda",
+        "cedro",
+        "ámbar"
+      ],
+      "fondo": [
+        "resina de abeto",
+        "violeta",
+        "notas terrosas"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -707,7 +1461,29 @@
     "nombre": "Nitro Red",
     "marca": "Dumont",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "afrutado",
+      "fresco",
+      "dulce"
+    ],
+    "notas": {
+      "salida": [
+        "manzana",
+        "lavanda",
+        "bergamota"
+      ],
+      "corazon": [
+        "sandía",
+        "cedro",
+        "cálamo"
+      ],
+      "fondo": [
+        "ámbar",
+        "pachulí",
+        "sándalo"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -726,7 +1502,28 @@
     "nombre": "Odyssey Aqua",
     "marca": "Armaf",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "fresco",
+      "cítrico",
+      "acuático"
+    ],
+    "notas": {
+      "salida": [
+        "artemisa",
+        "naranja",
+        "toronja"
+      ],
+      "corazon": [
+        "menta",
+        "lavanda"
+      ],
+      "fondo": [
+        "ambroxan",
+        "ciprés",
+        "pachulí"
+      ]
+    },
     "precios": {
       "5": 80,
       "10": 140,
@@ -745,7 +1542,29 @@
     "nombre": "Odyssey Mandarin Sky",
     "marca": "Armaf",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "dulce",
+      "afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "mandarina",
+        "naranja",
+        "salvia",
+        "azafrán"
+      ],
+      "corazon": [
+        "caramelo",
+        "haba tonka",
+        "tagetes"
+      ],
+      "fondo": [
+        "ambroxan",
+        "cedro",
+        "vetiver"
+      ]
+    },
     "precios": {
       "5": 90,
       "10": 160,
@@ -765,6 +1584,33 @@
     "marca": "Armaf",
     "tipo": "árabe",
     "genero": "hombre",
+    "familia": [
+      "fresco",
+      "cítrico",
+      "afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "limón",
+        "bergamota",
+        "jengibre",
+        "naranja",
+        "menta"
+      ],
+      "corazon": [
+        "geranio",
+        "enebro",
+        "piña",
+        "salvia",
+        "bayas"
+      ],
+      "fondo": [
+        "cedro",
+        "almizcle",
+        "haba tonka",
+        "vetiver"
+      ]
+    },
     "precios": {
       "5": 90,
       "10": 160,
@@ -783,7 +1629,26 @@
     "nombre": "Qaed al Fursan",
     "marca": "Lattafa",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "unisex",
+    "familia": [
+      "afrutado",
+      "amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "piña",
+        "azafrán"
+      ],
+      "corazon": [
+        "bálsamo de abeto",
+        "jazmín"
+      ],
+      "fondo": [
+        "cedro",
+        "ámbar",
+        "oud"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -803,6 +1668,29 @@
     "marca": "Ralph Lauren",
     "tipo": "diseñador",
     "genero": "hombre",
+    "familia": [
+      "fresco",
+      "aromático",
+      "amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "lavanda",
+        "toronja",
+        "manzana"
+      ],
+      "corazon": [
+        "geranio",
+        "azahar",
+        "salvia"
+      ],
+      "fondo": [
+        "cashmeran",
+        "pachulí",
+        "vetiver",
+        "cedro"
+      ]
+    },
     "precios": {
       "5": 90,
       "10": 180,
@@ -816,9 +1704,34 @@
     "id": "rome-pour-femme",
     "nombreExcel": "Rome Pour Femme",
     "nombre": "Rome Pour Femme",
-    "marca": "MP",
+    "marca": "Mast Perfume",
     "tipo": "árabe",
     "genero": "mujer",
+    "familia": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "notas": {
+      "salida": [
+        "grosella negra",
+        "bergamota",
+        "pimienta rosa"
+      ],
+      "corazon": [
+        "jazmín",
+        "violeta",
+        "rosa",
+        "frambuesa"
+      ],
+      "fondo": [
+        "vainilla",
+        "ámbar",
+        "almizcle",
+        "sándalo",
+        "haba tonka"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -837,7 +1750,12 @@
     "nombre": "Signature",
     "marca": "Coach",
     "tipo": "diseñador",
-    "genero": "",
+    "genero": "mujer",
+    "familia": [
+      "floral",
+      "afrutado"
+    ],
+    "notas": null,
     "precios": {
       "5": 90,
       "10": 180,
@@ -851,9 +1769,29 @@
     "id": "stallion-53",
     "nombreExcel": "Stallion 53",
     "nombre": "Stallion 53",
-    "marca": "",
-    "tipo": "",
-    "genero": "",
+    "marca": "Emper",
+    "tipo": "árabe",
+    "genero": "unisex",
+    "familia": [
+      "amaderado",
+      "atalcado"
+    ],
+    "notas": {
+      "salida": [
+        "violeta",
+        "cardamomo"
+      ],
+      "corazon": [
+        "iris",
+        "ámbar"
+      ],
+      "fondo": [
+        "sándalo",
+        "cuero",
+        "papiro",
+        "ámbar"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 200,
@@ -869,7 +1807,30 @@
     "nombre": "Supremacy Collector’s Edition",
     "marca": "Afnan",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "hombre",
+    "familia": [
+      "afrutado",
+      "fresco",
+      "amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "piña",
+        "manzana",
+        "bergamota",
+        "flores blancas"
+      ],
+      "corazon": [
+        "abedul",
+        "ámbar",
+        "azahar"
+      ],
+      "fondo": [
+        "ámbar gris",
+        "almizcle",
+        "musgo de roble"
+      ]
+    },
     "precios": {
       "5": 130,
       "10": 220,
@@ -889,6 +1850,24 @@
     "marca": "Armaf",
     "tipo": "árabe",
     "genero": "mujer",
+    "familia": [
+      "floral",
+      "terroso",
+      "especiado"
+    ],
+    "notas": {
+      "salida": [
+        "cítricos",
+        "pimienta rosa"
+      ],
+      "corazon": [
+        "rosa",
+        "especias"
+      ],
+      "fondo": [
+        "pachulí"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -908,6 +1887,27 @@
     "marca": "Armaf",
     "tipo": "árabe",
     "genero": "hombre",
+    "familia": [
+      "dulce",
+      "gourmand",
+      "especiado"
+    ],
+    "notas": {
+      "salida": [
+        "cardamomo",
+        "lavanda"
+      ],
+      "corazon": [
+        "pimienta negra",
+        "especias"
+      ],
+      "fondo": [
+        "haba tonka",
+        "vainilla",
+        "incienso",
+        "pachulí"
+      ]
+    },
     "precios": {
       "5": 90,
       "10": 160,
@@ -926,7 +1926,31 @@
     "nombre": "Turathi Electric",
     "marca": "Afnan",
     "tipo": "árabe",
-    "genero": "mujer",
+    "genero": "unisex",
+    "familia": [
+      "fresco",
+      "afrutado",
+      "cítrico"
+    ],
+    "notas": {
+      "salida": [
+        "pera",
+        "toronja rosa",
+        "bergamota",
+        "mandarina"
+      ],
+      "corazon": [
+        "manzana",
+        "cedro",
+        "azahar"
+      ],
+      "fondo": [
+        "ambrofix",
+        "ámbar",
+        "almizcle",
+        "vainilla"
+      ]
+    },
     "precios": {
       "5": 110,
       "10": 200,
@@ -940,12 +1964,68 @@
     "ranking": null
   },
   {
+    "id": "valentino-born-in-roma-intense",
+    "nombreExcel": "Valentino Born in Roma Intense",
+    "nombre": "Uomo Born in Roma Intense",
+    "marca": "Valentino",
+    "tipo": "diseñador",
+    "genero": "hombre",
+    "familia": [
+      "dulce",
+      "aromático",
+      "amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "vainilla"
+      ],
+      "corazon": [
+        "lavanda"
+      ],
+      "fondo": [
+        "vetiver"
+      ]
+    },
+    "precios": {
+      "5": 240,
+      "10": 480,
+      "30": 1200
+    },
+    "mlDisponibles": 100,
+    "frascoCompleto": {
+      "precio": 3000,
+      "unidades": 0
+    },
+    "ranking": null
+  },
+  {
     "id": "nautica-voyage",
     "nombreExcel": "Nautica Voyage",
     "nombre": "Voyage",
     "marca": "Nautica",
     "tipo": "diseñador",
     "genero": "hombre",
+    "familia": [
+      "fresco",
+      "verde",
+      "acuático"
+    ],
+    "notas": {
+      "salida": [
+        "manzana",
+        "hojas verdes"
+      ],
+      "corazon": [
+        "loto",
+        "mimosa"
+      ],
+      "fondo": [
+        "musgo",
+        "almizcle",
+        "cedro",
+        "ámbar"
+      ]
+    },
     "precios": {
       "5": 80,
       "10": 140,
@@ -964,7 +2044,31 @@
     "nombre": "Vulcan Feu",
     "marca": "French Avenue",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "unisex",
+    "familia": [
+      "afrutado",
+      "especiado"
+    ],
+    "notas": {
+      "salida": [
+        "mango",
+        "jengibre",
+        "limón",
+        "ruibarbo"
+      ],
+      "corazon": [
+        "jazmín",
+        "pimienta rosa",
+        "praliné",
+        "violeta"
+      ],
+      "fondo": [
+        "ámbar gris",
+        "cedro",
+        "musgo",
+        "haba tonka"
+      ]
+    },
     "precios": {
       "5": 100,
       "10": 180,
@@ -983,7 +2087,29 @@
     "nombre": "Wave Musk",
     "marca": "Mancera",
     "tipo": "nicho",
-    "genero": "hombre",
+    "genero": "unisex",
+    "familia": [
+      "fresco",
+      "acuático",
+      "almizclado"
+    ],
+    "notas": {
+      "salida": [
+        "toronja",
+        "hierbas",
+        "grosella negra"
+      ],
+      "corazon": [
+        "agua de mar",
+        "madera flotante",
+        "azahar",
+        "sal"
+      ],
+      "fondo": [
+        "almizcle blanco",
+        "algas"
+      ]
+    },
     "precios": {
       "5": 180,
       "10": 360,
@@ -999,7 +2125,28 @@
     "nombre": "Yara",
     "marca": "Lattafa",
     "tipo": "árabe",
-    "genero": "",
+    "genero": "mujer",
+    "familia": [
+      "dulce",
+      "afrutado",
+      "cremoso"
+    ],
+    "notas": {
+      "salida": [
+        "heliotropo",
+        "orquídea",
+        "mandarina"
+      ],
+      "corazon": [
+        "notas gourmand",
+        "frutas tropicales"
+      ],
+      "fondo": [
+        "almizcle",
+        "vainilla",
+        "sándalo"
+      ]
+    },
     "precios": {
       "5": 90,
       "10": 160,
@@ -1019,6 +2166,28 @@
     "marca": "Lattafa",
     "tipo": "árabe",
     "genero": "mujer",
+    "familia": [
+      "dulce",
+      "afrutado",
+      "cremoso"
+    ],
+    "notas": {
+      "salida": [
+        "mango",
+        "coco",
+        "maracuyá"
+      ],
+      "corazon": [
+        "azahar",
+        "heliotropo",
+        "jazmín"
+      ],
+      "fondo": [
+        "almizcle",
+        "cashmeran",
+        "vainilla"
+      ]
+    },
     "precios": {
       "5": 90,
       "10": 160,
