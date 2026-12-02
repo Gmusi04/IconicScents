@@ -1,5 +1,5 @@
 // Portada, ocasiones, frascos completos, comparador de tamaños y discovery sets.
-import { OCASIONES, MENSAJES_BARRA, NEGOCIO, PREMIUM_EXTRA, TAMANOS, TIEMPO_BAJO_PEDIDO, FORMAS_DE_PAGO, ENVIO_GRATIS_DESDE } from './config.js';
+import { PORTADA_PERFUMES, OCASIONES, MENSAJES_BARRA, NEGOCIO, PREMIUM_EXTRA, TAMANOS, TIEMPO_BAJO_PEDIDO, FORMAS_DE_PAGO, ENVIO_GRATIS_DESDE } from './config.js';
 import { estado, precioDesde, unidadesStock, hayDecantDisponible, setDisponible, agregarSet, tamanoEnInventario, tieneFrasco } from './store.js';
 import { tarjeta, pintarPrecios } from './tarjeta.js';
 import { enlaceWhatsApp } from './whatsapp.js';
@@ -53,19 +53,13 @@ export function textosFijos() {
 
 /* ---------- Ficha de la portada ---------- */
 export function portada() {
-  const conDecant = estado.perfumes.filter(hayDecantDisponible);
-  $('#dato-perfumes').textContent = estado.perfumes.length;
-  $('#dato-desde').textContent = dinero(Math.min(...conDecant.map(precioDesde)));
-  $('#dato-sets').textContent = estado.sets.length;
-  const sellados = estado.perfumes.filter((p) => unidadesStock(p) > 0);
-  $('#lista-sellados').innerHTML = sellados.length
-    ? sellados
-        .map(
-          (p) =>
-            `<li><button type="button" data-vista="${p.id}"><span>${esc(p.nombre)}</span><span class="sellado-precio">${dinero(p.frascoCompleto.precio)}</span></button></li>`,
-        )
-        .join('')
-    : '<li class="sin-sellados">Ahorita todo es bajo pedido.</li>';
+  $('#portada-fila').innerHTML = PORTADA_PERFUMES.map((id) => estado.porId.get(id))
+    .filter((p) => p && fotoDe(p))
+    .map(
+      (p) =>
+        `<li><button type="button" data-vista="${p.id}" aria-label="Ver ${esc(p.marca)} ${esc(p.nombre)}"><img src="${fotoDe(p)}" alt="" decoding="async"></button></li>`,
+    )
+    .join('');
 }
 
 /* ---------- Ocasiones (salen de los discovery sets) ---------- */

@@ -397,154 +397,102 @@ main > section {
 }
 
 /* ---------- Portada ---------- */
-.portada {
-  display: grid;
-  gap: 40px;
-  padding-top: clamp(28px, 6vw, 70px) !important;
+main > section.portada {
+  max-width: none;
+  background: var(--negro);
+  color: var(--fondo);
+  text-align: center;
+  padding: clamp(48px, 8vw, 96px) var(--margen) 0;
+  overflow: hidden;
+}
+.portada .antetitulo {
+  color: var(--dorado);
 }
 .portada h1 {
-  font-size: clamp(2.9rem, 10.5vw, 6.4rem);
-  line-height: 0.94;
+  font-size: clamp(2.9rem, 9vw, 6.4rem);
+  line-height: 0.96;
   font-weight: 350;
   letter-spacing: -0.03em;
-  margin: 16px 0 24px;
-  color: var(--negro);
+  margin: 16px auto 22px;
+  max-width: 12em;
+  color: var(--fondo);
   text-wrap: balance;
 }
 .portada h1 em {
   font-style: italic;
   font-weight: 300;
-  color: var(--tinta);
+  color: var(--dorado);
   display: block;
 }
 .portada-intro {
   max-width: 34em;
+  margin: 0 auto;
   font-size: 1.06rem;
-  color: #3a3a3a;
+  color: rgb(255 255 255 / 0.75);
 }
 .portada-acciones {
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 22px;
+  gap: 14px;
   margin-top: 28px;
   flex-wrap: wrap;
 }
-
-.ficha {
-  position: relative;
-  background: var(--blanco);
-  border: 1px solid var(--negro);
-  padding: 26px 24px 22px;
-  box-shadow: 8px 8px 0 var(--papel-hondo);
+.portada .btn-dorado {
+  margin-top: 0;
 }
-.ficha::before {
-  content: '';
-  position: absolute;
-  inset: 6px;
-  border: 1px solid var(--dorado);
-  opacity: 0.55;
-  pointer-events: none;
-}
-.ficha-titulo {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.5rem;
-  color: var(--negro);
-  margin-bottom: 14px;
-}
-.ficha-datos {
-  margin: 0;
-  display: grid;
-  gap: 8px;
-}
-.ficha-datos div {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 0.92rem;
-}
-.ficha-datos dt {
-  flex: none;
-  color: var(--gris);
-}
-.ficha-datos dd {
-  margin: 0 0 0 auto;
-  font-family: var(--serif);
-  font-size: 1.3rem;
-  color: var(--tinta);
-  font-variant-numeric: lining-nums;
-  order: 2;
-}
-.ficha-datos div::before {
-  content: '';
-  order: 1;
-  flex: 1;
-  border-bottom: 1px dotted var(--linea);
-  transform: translateY(-4px);
-}
-.ficha-sellados {
-  margin-top: 22px;
-  border-top: 1px solid var(--linea);
-  padding-top: 16px;
-}
-.ficha-sub {
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--dorado-texto);
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-.lista-sellados {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.lista-sellados button {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0;
-  text-align: left;
-  border-bottom: 1px solid var(--papel);
-  font-size: 0.95rem;
-}
-.lista-sellados li:last-child button {
-  border-bottom: 0;
-}
-.sellado-precio {
-  font-variant-numeric: tabular-nums;
-  color: var(--gris);
+.portada .btn-linea {
+  border-color: var(--fondo);
+  color: var(--fondo);
 }
 @media (hover: hover) {
-  .lista-sellados button:hover span:first-child {
+  .portada .btn-linea:hover {
+    background: var(--fondo);
     color: var(--negro);
-    text-decoration: underline;
-    text-decoration-color: var(--dorado);
-    text-underline-offset: 3px;
   }
 }
-.sin-sellados {
-  color: var(--gris);
-  font-size: 0.92rem;
+.portada :focus-visible {
+  outline-color: var(--dorado);
 }
-.cargando-linea {
-  height: 18px;
-  border-radius: 6px;
-  background: var(--papel);
-  animation: pulso 1.2s ease-in-out infinite alternate;
+.portada-fila {
+  list-style: none;
+  margin: clamp(36px, 6vw, 56px) auto 0;
+  padding: 0;
+  max-width: var(--ancho);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(6px, 1.6vw, 22px);
 }
-
-@media (min-width: 900px) {
-  .portada {
-    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.75fr);
-    align-items: end;
-    gap: 64px;
+.portada-fila li {
+  flex: 1;
+  max-width: 190px;
+}
+.portada-fila button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 3 / 3.4;
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+}
+.portada-fila li:nth-child(even) button {
+  aspect-ratio: 3 / 4;
+}
+.portada-fila img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  transition: transform 0.4s var(--sale);
+}
+@media (hover: hover) {
+  .portada-fila button:hover img {
+    transform: translateY(-6px);
   }
-  .ficha {
-    margin-bottom: 12px;
-    transform: rotate(0.6deg);
+}
+@media (max-width: 600px) {
+  .portada-fila li:nth-child(n + 5) {
+    display: none;
   }
 }
 

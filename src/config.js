@@ -22,6 +22,16 @@ export const TAMANOS = [5, 10, 30];
 // Tamaños que solo van en frasco de vidrio (sin opción premium de aluminio).
 export const ML_SOLO_VIDRIO = [30];
 
+// Perfumes que salen en la fila de fotos de la portada (por su id en perfumes.json).
+export const PORTADA_PERFUMES = [
+  'lattafa-khamrah',
+  'rasasi-hawas-ice',
+  'ysl-libre-edp',
+  'valentino-born-in-roma-intense',
+  'afnan-9pm',
+  'lattafa-yara',
+];
+
 // Ocasiones: cada perfume trae las suyas en data/fichas.json ("ocasiones").
 export const OCASIONES = [
   { id: 'diario', nombre: 'Día a día y oficina', texto: 'Para llevar de diario sin cansar a nadie.' },
