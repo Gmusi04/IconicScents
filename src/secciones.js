@@ -89,25 +89,22 @@ export function ocasiones(alElegir) {
 
 /* ---------- Frascos completos destacados ---------- */
 export function frascosDestacados(alVerTodos) {
-  const fila = $('#fila-frascos');
-  const todos = estado.perfumes
-    .filter(tieneFrasco)
-    .sort(
-      (a, b) =>
-        (unidadesStock(b) > 0) - (unidadesStock(a) > 0) ||
-        (a.ranking ?? 999) - (b.ranking ?? 999) ||
-        a.nombre.localeCompare(b.nombre, 'es'),
-    );
+  const todos = estado.perfumes.filter(tieneFrasco);
+  const enStock = todos
+    .filter((p) => unidadesStock(p) > 0)
+    .sort((a, b) => (a.ranking ?? 999) - (b.ranking ?? 999) || a.nombre.localeCompare(b.nombre, 'es'));
   $('#total-frascos').textContent = todos.length;
-  fila.innerHTML =
-    todos
-      .slice(0, 10)
-      .map((p) => tarjeta(p, 'frasco').replace(/view-transition-name: [^"]+/, ''))
-      .join('') +
-    `<button type="button" class="ver-todos-frascos" data-ver-todos-frascos>
-      <span class="ver-todos-num">${todos.length}</span>
-      <span>Ver todos los frascos completos <span aria-hidden="true">→</span></span>
-    </button>`;
+  $('#frascos-stock').textContent = `${enStock.length} ${enStock.length === 1 ? 'frasco sellado' : 'frascos sellados'}`;
+  $('#fila-frascos').innerHTML = enStock
+    .map((p) => {
+      const foto = fotoDe(p);
+      return `<li><button type="button" class="frasco-mini" data-vista="${p.id}" aria-label="${esc(p.nombre)}, ${dinero(p.frascoCompleto.precio)}">
+        <span class="frasco-mini-foto">${foto ? `<img src="${foto}" alt="" loading="lazy" decoding="async">` : `<span class="frasco-mini-placa">${esc(p.nombre)}</span>`}</span>
+        <span class="frasco-mini-nombre">${esc(p.nombre)}</span>
+        <span class="frasco-mini-precio">${dinero(p.frascoCompleto.precio)}</span>
+      </button></li>`;
+    })
+    .join('');
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-ver-todos-frascos]')) alVerTodos();
   });

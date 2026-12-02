@@ -89,14 +89,15 @@
 
       <!-- Frascos completos -->
       <section class="frascos" id="frascos" aria-labelledby="t-frascos">
-        <div class="seccion-cabeza seccion-cabeza-fila">
-          <div>
+        <div class="frascos-panel">
+          <div class="frascos-texto">
             <p class="antetitulo">Sellados y originales</p>
             <h2 id="t-frascos">Frascos completos</h2>
+            <p class="frascos-resumen"><strong id="frascos-stock"></strong> listos para entregar hoy. Los demás los conseguimos bajo pedido.</p>
+            <button type="button" class="btn btn-dorado" data-ver-todos-frascos>Ver los <span id="total-frascos"></span> frascos</button>
           </div>
-          <button type="button" class="btn btn-linea" data-ver-todos-frascos>Ver los <span id="total-frascos"></span> frascos</button>
+          <ul class="frascos-mosaico" id="fila-frascos" aria-label="Frascos en stock"></ul>
         </div>
-        <div class="carrusel carrusel-tarjetas" id="fila-frascos" tabindex="0" aria-label="Frascos completos, desliza para ver más"></div>
       </section>
 
       <!-- Catálogo -->
