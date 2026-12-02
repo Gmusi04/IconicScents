@@ -3,10 +3,10 @@ import '@fontsource-variable/fraunces/opsz-italic.css';
 import '@fontsource-variable/instrument-sans/index.css';
 import { cargarDatos, alCambiar } from './store.js';
 import { activarTarjetas, refrescarFavoritos } from './tarjeta.js';
-import { iniciarCatalogo, pintar, filtrarPorOcasion, verEnFrascos, filtroFavoritosActivo } from './catalogo.js';
+import { iniciarCatalogo, pintar, filtrarPorOcasion, verEnFrascos, filtroFavoritosActivo, cambiarModo } from './catalogo.js';
 import { iniciarCarrito, abrirCarrito, cerrarCarrito } from './carrito.js';
 import { iniciarModal, abrirVista, cerrarVista, vistaAbierta } from './modal.js';
-import { barraMensajes, textosFijos, portada, ocasiones, iniciarVendidos, comparador, iniciarSets, sets } from './secciones.js';
+import { barraMensajes, textosFijos, portada, ocasiones, frascosDestacados, comparador, iniciarSets, sets } from './secciones.js';
 
 const rejilla = document.getElementById('rejilla');
 
@@ -57,7 +57,10 @@ async function iniciar() {
 
   portada();
   ocasiones(filtrarPorOcasion);
-  iniciarVendidos();
+  frascosDestacados(() => {
+    cambiarModo('frasco');
+    document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+  });
   iniciarCatalogo();
   comparador();
   iniciarSets();

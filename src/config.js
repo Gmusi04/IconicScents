@@ -48,7 +48,7 @@ export const ENVIO_GRATIS_DESDE = 500;
 
 export const MENSAJES_BARRA = [
   'Envío gratis en Mérida desde $500',
-  'También envío a toda la República',
+  'Enviamos a toda la República',
   'Pagas por transferencia, en efectivo o con terminal',
   'Decants de 5, 10 y 30 ml rellenados a mano',
 ];

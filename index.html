@@ -38,7 +38,8 @@
         <span>ICONIC SCENTS</span>
       </a>
       <nav class="nav" aria-label="Principal">
-        <a href="#catalogo">Catálogo</a>
+        <a href="#catalogo">Decants</a>
+        <a href="#frascos">Frascos completos</a>
         <a href="#sets">Discovery sets</a>
         <a href="#como-funciona">Cómo funciona</a>
         <a href="#preguntas">Preguntas</a>
@@ -57,13 +58,10 @@
         <div class="portada-texto">
           <p class="antetitulo">Decants y frascos · Mérida, Yucatán</p>
           <h1>Tu próximo perfume, <em>primero en 5&nbsp;ml.</em></h1>
-          <p class="portada-intro">
-            En Iconic Scents tenemos decants de 5, 10 y 30 ml de perfumes de diseñador, árabes y nicho, y también frascos
-            completos. Armas tu pedido aquí, nos lo mandas por WhatsApp y ahí mismo quedamos en el pago y la entrega.
-          </p>
+          <p class="portada-intro">Decants de 5, 10 y 30 ml y frascos completos. Pides aquí y pagas por WhatsApp.</p>
           <div class="portada-acciones">
-            <a class="btn btn-verde" href="#catalogo">Ver perfumes</a>
-            <a class="btn-texto" href="#como-funciona">¿Cómo pido?</a>
+            <a class="btn btn-verde" href="#catalogo">Ver decants</a>
+            <a class="btn btn-linea" href="#frascos" data-ir-frascos>Frascos completos</a>
           </div>
         </div>
 
@@ -85,24 +83,20 @@
       <section class="ocasiones" aria-labelledby="t-ocasiones">
         <div class="seccion-cabeza">
           <h2 id="t-ocasiones">¿Para cuándo lo quieres?</h2>
-          <p>Escoge el momento y te enseñamos los perfumes que mejor le van.</p>
         </div>
         <div class="carrusel" id="ocasiones" tabindex="0" aria-label="Ocasiones, desliza para ver más"></div>
       </section>
 
-      <!-- Más vendidos -->
-      <section class="vendidos" aria-labelledby="t-vendidos">
+      <!-- Frascos completos -->
+      <section class="frascos" id="frascos" aria-labelledby="t-frascos">
         <div class="seccion-cabeza seccion-cabeza-fila">
           <div>
-            <h2 id="t-vendidos">Los que más se llevan</h2>
-            <p>Ordenados según lo que más piden nuestros clientes en decant.</p>
+            <p class="antetitulo">Sellados y originales</p>
+            <h2 id="t-frascos">Frascos completos</h2>
           </div>
-          <div class="pestanas" role="tablist" aria-label="Más vendidos por género">
-            <button role="tab" aria-selected="true" aria-controls="fila-vendidos" data-genero="hombre">Para él</button>
-            <button role="tab" aria-selected="false" aria-controls="fila-vendidos" data-genero="mujer">Para ella</button>
-          </div>
+          <button type="button" class="btn btn-linea" data-ver-todos-frascos>Ver los <span id="total-frascos"></span> frascos</button>
         </div>
-        <div class="carrusel carrusel-tarjetas" id="fila-vendidos" role="tabpanel" tabindex="0"></div>
+        <div class="carrusel carrusel-tarjetas" id="fila-frascos" tabindex="0" aria-label="Frascos completos, desliza para ver más"></div>
       </section>
 
       <!-- Catálogo -->
@@ -198,10 +192,7 @@
         <div class="comparador-texto">
           <p class="antetitulo">Tamaños</p>
           <h2 id="t-comparador">¿Cuánto rinde un decant de 5, 10 y 30&nbsp;ml?</h2>
-          <p>
-            Un 10 ml es el doble de un 5 ml, y un 30 ml equivale a seis de 5 ml. Cuántos días te dure depende de cuántas
-            veces te pongas, así que no te prometemos números. Lo que sí te enseñamos es cuánto pagas por cada mililitro.
-          </p>
+          <p>Un 10 ml es el doble de un 5 ml; un 30 ml, seis veces. Entre más grande, más barato sale cada mililitro.</p>
           <label class="campo">
             <span>Compara con</span>
             <select id="comparador-perfume"></select>
@@ -213,9 +204,13 @@
       <!-- Discovery sets -->
       <section class="sets" id="sets" aria-labelledby="t-sets">
         <div class="seccion-cabeza">
-          <p class="antetitulo">Cajitas para probar varios</p>
+          <p class="antetitulo">Varios perfumes en 5 ml</p>
           <h2 id="t-sets">Discovery sets</h2>
-          <p>Varios perfumes en 5 ml cada uno, a mejor precio que comprándolos por separado. Van en atomizador normal.</p>
+        </div>
+        <div class="pestanas sets-pestanas" role="tablist" aria-label="Discovery sets por género">
+          <button role="tab" aria-selected="true" data-sets-para="">Todos</button>
+          <button role="tab" aria-selected="false" data-sets-para="Hombre">Para él</button>
+          <button role="tab" aria-selected="false" data-sets-para="Mujer">Para ella</button>
         </div>
         <div class="sets-lista" id="sets-lista" tabindex="0" aria-label="Discovery sets, desliza para ver más"></div>
       </section>
@@ -227,17 +222,17 @@
           <li>
             <span class="paso-num" aria-hidden="true">1</span>
             <h3>Arma tu pedido</h3>
-            <p>Escoge el tamaño y el frasco en cada perfume y ve llenando tu carrito. Se queda guardado aunque cierres la página.</p>
+            <p>Escoge tamaño y frasco, y agrégalo al carrito.</p>
           </li>
           <li>
             <span class="paso-num" aria-hidden="true">2</span>
             <h3>Mándalo por WhatsApp</h3>
-            <p>Pones tu nombre y si pasas a recoger, te lo llevamos en Mérida o te lo enviamos a otra ciudad. El botón te abre WhatsApp con todo el pedido ya escrito.</p>
+            <p>El botón abre WhatsApp con tu pedido ya escrito.</p>
           </li>
           <li>
             <span class="paso-num" aria-hidden="true">3</span>
             <h3>Pagas y recibes</h3>
-            <p>Por WhatsApp te confirmamos que todo está y quedamos en el pago (transferencia, efectivo o terminal) y en la entrega. Aquí en la página no se cobra nada.</p>
+            <p>Transferencia, efectivo o terminal. Recoges, te lo llevamos o te lo enviamos.</p>
           </li>
         </ol>
         <div class="como-notas">
@@ -248,17 +243,17 @@
             <div>
               <div class="frasco-foto"><img src="frascos/frasco-normal.jpg" alt="Frascos normales de vidrio con atomizador negro, de 5 y 10 ml" loading="lazy" width="197" height="527" /></div>
               <h3>Frasco normal</h3>
-              <p>El atomizador de siempre. Es el que llevan los árabes y los nicho en 5 y 10 ml si no pides otro.</p>
+              <p>Vidrio con atomizador. 5 y 10 ml.</p>
             </div>
             <div>
               <div class="frasco-foto"><img src="frascos/frasco-premium.jpg" alt="Frascos premium de aluminio: rojo de 5 ml y dorado de 10 ml" loading="lazy" width="271" height="510" /></div>
               <h3>Frasco premium</h3>
-              <p>Atomizador de aluminio, más bonito y resistente, para 5 y 10 ml. En los de diseñador ya va incluido; en los demás suma <span data-premium-extra></span> por decant.</p>
+              <p>Aluminio, 5 y 10 ml. Incluido en diseñador; en los demás, +<span data-premium-extra></span>.</p>
             </div>
             <div>
               <div class="frasco-foto"><img src="frascos/frasco-30ml.jpg" alt="Frasco de vidrio esmerilado de 30 ml con tapa negra" loading="lazy" width="246" height="517" /></div>
               <h3>Frasco de 30 ml</h3>
-              <p>El de 30 ml siempre va en frasco de vidrio, sin opción de aluminio.</p>
+              <p>Siempre en vidrio esmerilado.</p>
             </div>
           </div>
         </div>
@@ -270,27 +265,27 @@
         <div class="acordeon">
           <details>
             <summary>¿Hacen envíos?</summary>
-            <p>Sí. Puedes pasar a recoger o te lo llevamos dentro de Mérida, y desde <span data-envio-gratis></span> el envío en Mérida es gratis. En pedidos menores te decimos el costo según tu zona. También enviamos a toda la República con costo extra, que te confirmamos por WhatsApp según tu ciudad.</p>
+            <p>Sí. En Mérida es gratis desde <span data-envio-gratis></span>; en pedidos menores te decimos el costo. También enviamos a toda la República con costo extra.</p>
           </details>
           <details>
             <summary>¿Cómo pago?</summary>
-            <p>Puedes pagar por <span data-formas-pago></span>. Lo acordamos por WhatsApp: la página no cobra ni te pide datos de tarjeta, solo arma el mensaje con tu pedido. Ya en el chat te confirmamos que hay de todo y te pasamos los datos.</p>
+            <p>Por <span data-formas-pago></span>, por WhatsApp. La página no cobra ni pide datos de tarjeta.</p>
           </details>
           <details>
             <summary>¿Cuánto me dura un decant?</summary>
-            <p>Depende de cuántas veces al día te pongas y de cuántas atomizaciones uses, por eso no te doy un número. Para que el perfume se conserve, guárdalo bien cerrado, lejos del sol y de lugares calientes como el carro.</p>
+            <p>Depende de cuánto te pongas. Guárdalo cerrado, lejos del sol y del calor.</p>
           </details>
           <details>
             <summary>¿Qué significa “bajo pedido”?</summary>
-            <p>Que ese frasco completo no lo tenemos ahorita, pero lo conseguimos en cuanto nos lo pides. <span data-tiempo-pedido></span> El precio que ves es de referencia y te lo confirmamos por WhatsApp antes de que pagues.</p>
+            <p>Que no lo tenemos ahorita y lo conseguimos para ti. <span data-tiempo-pedido></span> El precio final te lo confirmamos por WhatsApp.</p>
           </details>
           <details>
             <summary>¿Los decants son del perfume original?</summary>
-            <p>Sí. Salen directo de frascos originales que compro, y los paso a cada atomizador con jeringa.</p>
+            <p>Sí. Los rellenamos con jeringa directo de frascos originales.</p>
           </details>
           <details>
             <summary>¿Qué diferencia hay entre el frasco normal y el premium?</summary>
-            <p>El perfume es el mismo. Cambia el atomizador: el premium es de aluminio y se ve y se siente mejor. Se puede en 5 y 10 ml, y en perfumes de diseñador ya va incluido. El de 30 ml va en frasco de vidrio.</p>
+            <p>El perfume es el mismo; cambia el atomizador. El de 30 ml va en vidrio.</p>
           </details>
         </div>
       </section>
@@ -299,7 +294,7 @@
       <section class="contacto" id="contacto" aria-labelledby="t-contacto">
         <div class="contacto-texto">
           <h2 id="t-contacto">¿Dudas? Escríbenos.</h2>
-          <p>Si no sabes cuál escoger, cuéntanos qué te gusta y te recomendamos. Respondemos por WhatsApp y por Instagram.</p>
+          <p>Cuéntanos qué te gusta y te recomendamos.</p>
           <ul class="contacto-lista">
             <li>
               <a href="#" data-whatsapp-directo>
@@ -320,8 +315,7 @@
           </ul>
         </div>
         <a class="fotos-ig" href="#" data-instagram target="_blank" rel="noopener" aria-label="Ver más fotos en Instagram">
-          <img src="fotos/ig-1.jpg" alt="Foto de Iconic Scents en Instagram" loading="lazy" width="600" height="800" />
-          <img src="fotos/ig-2.jpg" alt="" loading="lazy" width="600" height="800" />
+          <img src="fotos/ig-2.jpg" alt="Foto de Iconic Scents en Instagram" loading="lazy" width="600" height="800" />
           <img src="fotos/ig-3.jpg" alt="" loading="lazy" width="600" height="800" />
         </a>
       </section>

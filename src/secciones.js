@@ -1,9 +1,9 @@
-// Portada, ocasiones, más vendidos, comparador de tamaños y discovery sets.
+// Portada, ocasiones, frascos completos, comparador de tamaños y discovery sets.
 import { OCASIONES, MENSAJES_BARRA, NEGOCIO, PREMIUM_EXTRA, TAMANOS, TIEMPO_BAJO_PEDIDO, FORMAS_DE_PAGO, ENVIO_GRATIS_DESDE } from './config.js';
-import { estado, precioDesde, unidadesStock, hayDecantDisponible, setDisponible, agregarSet, tamanoEnInventario } from './store.js';
+import { estado, precioDesde, unidadesStock, hayDecantDisponible, setDisponible, agregarSet, tamanoEnInventario, tieneFrasco } from './store.js';
 import { tarjeta, pintarPrecios } from './tarjeta.js';
 import { enlaceWhatsApp } from './whatsapp.js';
-import { dinero, esc, aviso, volarAlCarrito, sinMovimiento, ponerPrecio } from './util.js';
+import { dinero, esc, aviso, volarAlCarrito, sinMovimiento, ponerPrecio, fotoDe } from './util.js';
 
 const $ = (s) => document.querySelector(s);
 const pesosConDecimal = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0, maximumFractionDigits: 1 });
@@ -87,36 +87,30 @@ export function ocasiones(alElegir) {
   });
 }
 
-/* ---------- Más vendidos, por género ---------- */
-let generoVendidos = 'hombre';
-export function vendidos() {
-  const fila = $('#fila-vendidos');
-  const lista = estado.perfumes
-    .filter((p) => (p.genero === generoVendidos || p.genero === 'unisex') && p.ranking && hayDecantDisponible(p))
-    .sort((a, b) => a.ranking - b.ranking)
-    .slice(0, 8);
-  fila.innerHTML = lista.map((p) => tarjeta(p, 'decant').replace(/view-transition-name: [^"]+/, '')).join('');
-  pintarPrecios(fila);
-  fila.scrollLeft = 0;
-}
-export function iniciarVendidos() {
-  document.querySelectorAll('[data-genero]').forEach((b) =>
-    b.addEventListener('click', () => {
-      generoVendidos = b.dataset.genero;
-      document.querySelectorAll('[data-genero]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-      vendidos();
-    }),
-  );
-  const tabs = [...document.querySelectorAll('[data-genero]')];
-  tabs.forEach((t, i) =>
-    t.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const sig = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-      sig.focus();
-      sig.click();
-    }),
-  );
-  vendidos();
+/* ---------- Frascos completos destacados ---------- */
+export function frascosDestacados(alVerTodos) {
+  const fila = $('#fila-frascos');
+  const todos = estado.perfumes
+    .filter(tieneFrasco)
+    .sort(
+      (a, b) =>
+        (unidadesStock(b) > 0) - (unidadesStock(a) > 0) ||
+        (a.ranking ?? 999) - (b.ranking ?? 999) ||
+        a.nombre.localeCompare(b.nombre, 'es'),
+    );
+  $('#total-frascos').textContent = todos.length;
+  fila.innerHTML =
+    todos
+      .slice(0, 10)
+      .map((p) => tarjeta(p, 'frasco').replace(/view-transition-name: [^"]+/, ''))
+      .join('') +
+    `<button type="button" class="ver-todos-frascos" data-ver-todos-frascos>
+      <span class="ver-todos-num">${todos.length}</span>
+      <span>Ver todos los frascos completos <span aria-hidden="true">→</span></span>
+    </button>`;
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-ver-todos-frascos]')) alVerTodos();
+  });
 }
 
 /* ---------- Comparador de tamaños ---------- */
@@ -184,37 +178,58 @@ export function comparador() {
 }
 
 /* ---------- Discovery sets ---------- */
+let setsPara = '';
+
+// Collage con las fotos de los perfumes del set.
+function collage(perfumes) {
+  const fotos = perfumes.map((p) => ({ p, foto: fotoDe(p) }));
+  return `<div class="set-collage set-collage-${Math.min(fotos.length, 5)}" aria-hidden="true">${fotos
+    .map(({ p, foto }) =>
+      foto
+        ? `<img src="${foto}" alt="" loading="lazy" decoding="async">`
+        : `<span class="set-collage-placa">${esc(p.nombre)}</span>`,
+    )
+    .join('')}</div>`;
+}
+
 export function sets() {
   const cont = $('#sets-lista');
   cont.innerHTML = estado.sets
+    .filter((s) => !setsPara || s.para === setsPara)
     .map((s) => {
       const hay = setDisponible(s);
       const ahorro = (s.precioSeparado ?? 0) - s.precio;
-      const perfumes = s.perfumes
-        .map((id) => estado.porId.get(id))
-        .filter(Boolean)
-        .map((p) => `<li><button type="button" data-vista="${p.id}">${esc(p.nombre)}</button>${p.marca ? `<span>${esc(p.marca)}</span>` : ''}</li>`)
-        .join('');
+      const perfumes = s.perfumes.map((id) => estado.porId.get(id)).filter(Boolean);
+      const para = s.para === 'Hombre' ? 'Para él' : s.para === 'Mujer' ? 'Para ella' : s.para;
       return `<article class="set${hay ? '' : ' set-agotado'}" id="set-${s.id}">
-        <p class="set-para">${esc(s.para === 'Hombre' ? 'Para él' : s.para === 'Mujer' ? 'Para ella' : s.para)} · ${esc(s.ocasion)}</p>
-        <h3 class="set-nombre">${esc(nombreCorto(s))}</h3>
-        <ul class="set-perfumes">${perfumes}</ul>
-        <div class="set-pie">
-          <div class="set-precios">
-            <p class="set-precio">${dinero(s.precio)}</p>
-            ${ahorro > 0 ? `<p class="set-separado">Por separado <s>${dinero(s.precioSeparado)}</s></p>` : ''}
+        ${collage(perfumes)}
+        <div class="set-cuerpo">
+          <p class="set-para">${esc(para)} · ${perfumes.length} perfumes de 5 ml</p>
+          <h3 class="set-nombre">${esc(nombreCorto(s))}</h3>
+          <ul class="set-perfumes">${perfumes
+            .map((p) => `<li><button type="button" data-vista="${p.id}">${esc(p.nombre)}</button></li>`)
+            .join('')}</ul>
+          <div class="set-pie">
+            <p class="set-precio">${dinero(s.precio)}${ahorro > 0 ? ` <s>${dinero(s.precioSeparado)}</s>` : ''}</p>
+            ${ahorro > 0 ? `<span class="sello sello-ahorro">Ahorras ${dinero(ahorro)}</span>` : ''}
           </div>
-          ${ahorro > 0 ? `<span class="sello sello-ahorro">Ahorras ${dinero(ahorro)}</span>` : ''}
+          ${hay
+            ? `<button type="button" class="btn btn-verde btn-set" data-agregar-set="${s.id}">Agregar set</button>`
+            : `<button type="button" class="btn btn-set" disabled>Agotado por ahora</button>`}
         </div>
-        ${hay
-          ? `<button type="button" class="btn btn-verde btn-set" data-agregar-set="${s.id}">Agregar set</button>`
-          : `<button type="button" class="btn btn-set" disabled>Agotado por ahora</button>`}
       </article>`;
     })
     .join('');
 }
 
 export function iniciarSets() {
+  document.querySelectorAll('[data-sets-para]').forEach((b) =>
+    b.addEventListener('click', () => {
+      setsPara = b.dataset.setsPara;
+      document.querySelectorAll('[data-sets-para]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      sets();
+    }),
+  );
   $('#sets-lista').addEventListener('click', (e) => {
     const b = e.target.closest('[data-agregar-set]');
     if (!b) return;
